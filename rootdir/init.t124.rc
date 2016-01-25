@@ -54,9 +54,11 @@ on post-fs-data
 
 on boot
     # update foreground cpuset now that processors are up
-    write /dev/cpuset/foreground/cpus 0-3
+    # reserve CPU 3 for the top app
+    write /dev/cpuset/foreground/cpus 0-2
     write /dev/cpuset/background/cpus 0
     write /dev/cpuset/system-background/cpus 0-1
+    write /dev/cpuset/top-app/cpus 0-3
 
     # UART device
     chmod 0660 /dev/ttyHS2

@@ -28,3 +28,6 @@ genfscon sysfs /devices/platform/tegra-ehci.1                                u:o
 # Light and proximity sensors
 genfscon sysfs /devices/platform/7000c000.i2c/i2c-0/0-0010/iio:device0         u:object_r:sysfs_iio:s0
 genfscon sysfs /devices/platform/7000c400.i2c/i2c-1/1-0044/iio:device1         u:object_r:sysfs_iio:s0
+
+# GPU memory, read by memtrack
+genfscon debugfs /nvmap                                                      u:object_r:debugfs_nvmap:s0

@@ -1,0 +1,8 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# The stock HAL reads each process's GPU memory from nvmap.
+allow hal_memtrack_default debugfs_nvmap:dir r_dir_perms;
+allow hal_memtrack_default debugfs_nvmap:file r_file_perms;

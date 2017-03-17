@@ -1,0 +1,8 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# The nvmap client library looks up its own handles in debugfs. Keep the
+# search that the generic debugfs label allows to all domains.
+allow domain debugfs_nvmap:dir search;

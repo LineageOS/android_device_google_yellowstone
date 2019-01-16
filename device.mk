@@ -188,6 +188,9 @@ PRODUCT_PACKAGES += \
     init.yellowstone.rc \
     ueventd.yellowstone.rc
 
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/rootdir/fstab.yellowstone:$(TARGET_COPY_OUT_RAMDISK)/fstab.yellowstone
+
 # RenderScript
 PRODUCT_PACKAGES += \
     android.hardware.renderscript@1.0-impl

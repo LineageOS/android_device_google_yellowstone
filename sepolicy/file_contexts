@@ -100,6 +100,9 @@
 /(vendor|system/vendor)/bin/ss_status                    u:object_r:tee_exec:s0
 /(vendor|system/vendor)/bin/tlk_daemon                   u:object_r:tee_exec:s0
 
+# Gatekeeper
+/(vendor|system/vendor)/bin/hw/android\.hardware\.gatekeeper@1\.0-service\.software    u:object_r:hal_gatekeeper_default_exec:s0
+
 # HALs
 /(vendor|system/vendor)/bin/hw/android\.hardware\.light@2\.0-service\.yellowstone    u:object_r:hal_light_default_exec:s0
 

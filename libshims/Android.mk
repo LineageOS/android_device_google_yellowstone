@@ -47,6 +47,14 @@ LOCAL_32_BIT_ONLY := true
 include $(BUILD_SHARED_LIBRARY)
 
 include $(CLEAR_VARS)
+LOCAL_SRC_FILES := libbinder_interface.cpp
+LOCAL_SHARED_LIBRARIES := libbinder libutils
+LOCAL_MODULE := libshim_binder
+LOCAL_MODULE_TAGS := optional
+LOCAL_VENDOR_MODULE := true
+include $(BUILD_SHARED_LIBRARY)
+
+include $(CLEAR_VARS)
 LOCAL_MODULE           := libw
 LOCAL_SRC_FILES_32     := intrinsics_shim.s
 LOCAL_SRC_FILES_64     := intrinsics_shim.cpp

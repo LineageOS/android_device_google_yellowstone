@@ -87,3 +87,6 @@ service sensorhubd /system/bin/sensorhubd
     user root
     # camera: /dev/sh_misc, which the camera HAL also writes
     group system camera
+
+on property:apexd.status=ready
+    mount none /system/etc/swcodec/ld.config.txt /apex/com.android.media.swcodec/etc/ld.config.txt bind

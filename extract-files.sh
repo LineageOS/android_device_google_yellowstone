@@ -71,6 +71,9 @@ function blob_fixup() {
             grep -q nvos_shim_cond_timedwait "${2}" || "${PATCHELF_0_18}" --rename-dynamic-symbols <(echo 'pthread_cond_timedwait nvos_shim_cond_timedwait') "${2}"
             grep -q libshim_nvos.so "${2}" || "${PATCHELF_0_18}" --add-needed libshim_nvos.so "${2}"
             ;;
+        vendor/lib/hw/audio.primary.tegra.so)
+            grep -q libprocessgroup.so "${2}" || "${PATCHELF_0_18}" --add-needed libprocessgroup.so "${2}"
+            ;;
         vendor/lib/camera-kk/libnvgr.so|vendor/lib/camera-kk/libnvmm_camera_v3.so)
             grep -q libshim_camera.so "${2}" || "${PATCHELF_0_18}" --add-needed libshim_camera.so "${2}"
             ;;

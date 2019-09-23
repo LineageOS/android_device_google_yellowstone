@@ -1,7 +1,7 @@
 # All unpinned blobs are extracted from google/tango/yellowstone:4.4.2/KOT49H.161129/161129002:user/release-keys
 
 # Audio - from NVIDIA/foster_e_hdd/foster:9/PPR1.180610.011/4079208_2740.7538:user/release-keys
-vendor/lib/hw/audio.primary.tegra.so|b5f4cfcafe18d7eaed707e6aecb927c87bab43ed
+vendor/lib/hw/audio.primary.tegra.so|b5f4cfcafe18d7eaed707e6aecb927c87bab43ed|6c0abb91466cc10d111dd1d729e3b23abb1e74fb
 vendor/lib/soundfx/libnvvisualizer.so|8109f71bfb5558759beafa41c24ed8bb09d7d30c
 vendor/lib/libim501.so|65c228a4344d62e5184f03ad015d52af7ecab5d3
 vendor/lib/libnvaudiofx.so|e451486f04e222ec6befaa48f818851df25b08de

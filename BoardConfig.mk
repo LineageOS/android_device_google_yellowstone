@@ -60,6 +60,9 @@ TARGET_KERNEL_CONFIG := yellowstone_defconfig
 BOARD_KERNEL_IMAGE_NAME := zImage
 BOARD_RAMDISK_USE_XZ := true
 
+# Legacy memfd
+TARGET_HAS_MEMFD_BACKPORT := true
+
 # Lineage Hardware
 BOARD_HARDWARE_CLASS := $(DEVICE_PATH)/lineagehw
 

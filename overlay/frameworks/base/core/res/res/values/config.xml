@@ -75,9 +75,6 @@
         <item>250</item>
     </integer-array>
 
-    <!-- Button backlight -->
-    <integer name="config_buttonBrightnessSettingDefault">0</integer>
-
     <!-- Screen brightness used to dim the screen when the user activity
          timeout expires.  May be less than the minimum allowed brightness setting
          that can be set by the user. -->

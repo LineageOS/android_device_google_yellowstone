@@ -28,8 +28,7 @@ PRODUCT_PACKAGES += \
     libtinycompress \
     libxml2 \
     tinycap \
-    tinyplay \
-    xaplay
+    tinyplay
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/audio/audio_effects.conf:$(TARGET_COPY_OUT_VENDOR)/etc/audio_effects.conf \
@@ -182,13 +181,11 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     fstab.yellowstone \
     init.communications.rc \
-    init.hdcp.rc \
     init.icera.rc \
     init.icera.common.rc \
     init.icera.tablet.rc \
     init.nv_dev_board.usb.rc \
     init.t124.rc \
-    init.t124_emmc.rc \
     init.tlk.rc \
     init.yellowstone.rc \
     ueventd.yellowstone.rc

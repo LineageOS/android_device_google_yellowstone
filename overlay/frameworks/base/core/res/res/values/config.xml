@@ -199,4 +199,7 @@
     <string-array name="config_usbHostBlacklist" translatable="false">
         <item>/dev/bus/usb/004</item>
     </string-array>
+
+    <!-- AOSP WFD -->
+    <bool name="config_enableWifiDisplay">true</bool>
 </resources>

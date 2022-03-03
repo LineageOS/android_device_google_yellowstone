@@ -30,6 +30,8 @@ PRODUCT_PROPERTY_OVERRIDES += \
 # Use glcomposer as the default compositor
 # Don't preload OpenGL in Zygote, the Tegra drivers do not like it
 PRODUCT_PROPERTY_OVERRIDES += \
+    debug.sf.disable_backpressure=0 \
+    debug.sf.enable_gl_backpressure=1 \
     persist.tegra.compositor=glcomposer \
     ro.opengles.version=196610 \
     ro.zygote.disable_gl_preload=true

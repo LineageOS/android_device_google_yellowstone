@@ -184,8 +184,7 @@ PRODUCT_PACKAGES += \
     rild
 
 # RRO
-PRODUCT_ENFORCE_RRO_TARGETS := \
-    framework-res
+PRODUCT_ENFORCE_RRO_TARGETS := *
 
 # Seccomp
 PRODUCT_COPY_FILES += \

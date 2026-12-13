@@ -45,6 +45,7 @@
 /dev/nvhost-isp(\.1)?           u:object_r:camera_device:s0
 /dev/nvhost-ctrl-isp(\.1)?      u:object_r:camera_device:s0
 /data/nvcam(/.*)?               u:object_r:camera_data_file:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.camera\.provider@2\.4-service\.yellowstone    u:object_r:hal_camera_default_exec:s0
 
 # CPU and EMC frequency constraints (PM QoS style nodes)
 /dev/constraint_.*              u:object_r:tegra_cpu_device:s0

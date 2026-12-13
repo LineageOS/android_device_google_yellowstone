@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+
+# Broadcom GPS daemon
+type glgps, domain;
+type glgps_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(glgps)
+net_domain(glgps)
+wakelock_use(glgps)
+
+allow glgps gps_device:chr_file rw_file_perms;
+allow glgps gps_data_file:dir create_dir_perms;
+allow glgps gps_data_file:{ file fifo_file } create_file_perms;
+allow glgps sysfs_gpio:dir r_dir_perms;
+allow glgps sysfs_gpio:file rw_file_perms;

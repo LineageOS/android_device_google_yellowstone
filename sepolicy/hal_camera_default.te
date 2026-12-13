@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+
+# The stock camera stack in /vendor/lib/camera-kk
+allow hal_camera_default { gpu_device nvhost_vic_device }:chr_file rw_file_perms;
+r_dir_file(hal_camera_default, sysfs_tegra_info)
+r_dir_file(hal_camera_default, sysfs_nvhost)
+allow hal_camera_default camera_data_file:dir create_dir_perms;
+allow hal_camera_default camera_data_file:file create_file_perms;
+unix_socket_connect(hal_camera_default, phs, ussrd)
+
+# libsensor, for the gyro that drives video stabilisation
+binder_use(hal_camera_default)
+binder_call(hal_camera_default, system_server)
+allow hal_camera_default sensorservice_service:service_manager find;

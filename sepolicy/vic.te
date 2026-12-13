@@ -1,0 +1,5 @@
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+
+# VIC runs without the gather filter, so only these may submit to it.
+allow { surfaceflinger hal_graphics_composer mediacodec } nvhost_vic_device:chr_file rw_file_perms;

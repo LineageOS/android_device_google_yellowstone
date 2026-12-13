@@ -1,0 +1,6 @@
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+
+type hwcomposer_service, service_manager_type;
+type phs_service, service_manager_type;
+type touch_service, service_manager_type;

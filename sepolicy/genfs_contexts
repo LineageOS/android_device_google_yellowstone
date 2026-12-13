@@ -14,7 +14,6 @@ genfscon sysfs /devices/platform/7000c400.i2c/i2c-1/1-0055/power_supply      u:o
 genfscon sysfs /devices/platform/7000c400.i2c/i2c-1/1-006a/power_supply      u:object_r:sysfs_batteryinfo:s0
 genfscon sysfs /devices/platform/6000d000.gpio/gpio                          u:object_r:sysfs_gpio:s0
 genfscon sysfs /devices/platform/bluedroid_pm/rfkill/rfkill0/state            u:object_r:sysfs_bluetooth_writable:s0
-genfscon sysfs /devices/platform/sdhci-tegra.3/mmc_host/mmc0/mmc0:0001/block/mmcblk0/queue  u:object_r:sysfs_io_sched_tuneable:s0
 genfscon sysfs /devices/platform/tegra-udc.0/gadget/lun0                     u:object_r:sysfs_android_usb:s0
 genfscon sysfs /class/thermal                                                u:object_r:sysfs_thermal:s0
 genfscon sysfs /devices/virtual/thermal                                      u:object_r:sysfs_thermal:s0

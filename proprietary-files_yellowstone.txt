@@ -2,19 +2,50 @@
 vendor/firmware/bcm43341.hcd
 
 # Camera
-#lib/hw/camera.tegra.so
+lib/hw/camera.tegra.so:vendor/lib/camera-kk/camera.tegra.so
+lib/libcamera_metadata.so:vendor/lib/camera-kk/libcamera_metadata.so
 lib/libcxsparse.so
+lib/libcxsparse.so:vendor/lib/camera-kk/libcxsparse.so
 lib/libjpegnv.so
+lib/libjpegnv.so:vendor/lib/camera-kk/libjpegnv.so
+lib/libopencv24_tegra.so:vendor/lib/camera-kk/libopencv24_tegra.so
 lib/libpowerservice_client.so
+lib/libpowerservice_client.so:vendor/lib/camera-kk/libpowerservice_client.so
+lib/libtbb.so:vendor/lib/camera-kk/libtbb.so
 vendor/lib/libardrv_dynamic.so
+vendor/lib/libardrv_dynamic.so:vendor/lib/camera-kk/libardrv_dynamic.so
+vendor/lib/libcuda.so:vendor/lib/camera-kk/libcuda.so
+vendor/lib/libfcamdng.so:vendor/lib/camera-kk/libfcamdng.so
+vendor/lib/libnvavp.so:vendor/lib/camera-kk/libnvavp.so
 vendor/lib/libnvcam_imageencoder.so
+vendor/lib/libnvcam_imageencoder.so:vendor/lib/camera-kk/libnvcam_imageencoder.so
 vendor/lib/libnvcamerahdr.so
+vendor/lib/libnvcamerahdr.so:vendor/lib/camera-kk/libnvcamerahdr.so
 vendor/lib/libnvcamerahdr_v3.so|50fcc2753435f2ac3be40d36493309a70777d10f
+vendor/lib/libnvcamerahdr_v3.so:vendor/lib/camera-kk/libnvcamerahdr_v3.so
 vendor/lib/libnvcameratools.so
+vendor/lib/libnvcms.so:vendor/lib/camera-kk/libnvcms.so
 vendor/lib/libnvcontrol_jni.so
+vendor/lib/libnvddk_2d_v2.so:vendor/lib/camera-kk/libnvddk_2d_v2.so
+vendor/lib/libnvddk_vic.so:vendor/lib/camera-kk/libnvddk_vic.so
+vendor/lib/libnvfusebypass.so:vendor/lib/camera-kk/libnvfusebypass.so
+vendor/lib/libnvgr.so:vendor/lib/camera-kk/libnvgr.so
 vendor/lib/libnvisp_v3.so
-vendor/lib/libpowerservice.so
+vendor/lib/libnvisp_v3.so:vendor/lib/camera-kk/libnvisp_v3.so
+vendor/lib/libnvmm.so:vendor/lib/camera-kk/libnvmm.so
+vendor/lib/libnvmm_camera_v3.so:vendor/lib/camera-kk/libnvmm_camera_v3.so
+vendor/lib/libnvmm_utils.so:vendor/lib/camera-kk/libnvmm_utils.so
+vendor/lib/libnvodm_imager.so:vendor/lib/camera-kk/libnvodm_imager.so
+vendor/lib/libnvodm_query.so:vendor/lib/camera-kk/libnvodm_query.so
+vendor/lib/libnvos.so:vendor/lib/camera-kk/libnvos.so
+vendor/lib/libnvrm.so:vendor/lib/camera-kk/libnvrm.so
+vendor/lib/libnvrm_graphics.so:vendor/lib/camera-kk/libnvrm_graphics.so
 vendor/lib/libnvsm.so
+vendor/lib/libnvsm.so:vendor/lib/camera-kk/libnvsm.so
+vendor/lib/libnvtvmr.so:vendor/lib/camera-kk/libnvtvmr.so
+vendor/lib/libnvvicsi_v3.so:vendor/lib/camera-kk/libnvvicsi_v3.so
+vendor/lib/libphs.so:vendor/lib/camera-kk/libphs.so
+vendor/lib/libpowerservice.so
 
 # LBH
 bin/init_lbh.sh
@@ -25,19 +56,19 @@ vendor/firmware/bcm43341/BCM43341NFCB0_002.001.009.0031.0059_Generic_PreI2C_NCD_
 
 # RIL Firmware (Icera)
 etc/ril_atc.config
+vendor/firmware/icera/nvidia-e1729-nala/productConfig.bin
+vendor/firmware/icera/nvidia-e1729/productConfig.bin
 vendor/firmware/icera/loader.wrapped
 vendor/firmware/icera/modem.wrapped
 vendor/firmware/icera/secondary_boot.wrapped
-vendor/firmware/icera/nvidia-e1729/productConfig.bin
-vendor/firmware/icera/nvidia-e1729-nala/productConfig.bin
 
 # Sensor
 bin/sensorhubd
 bin/sh_updater
-lib/sensors.tegra.so
 lib/libmplmpu.so|bec3d1934cbd2b366c49894e09dec93f6118a2cb
 lib/libsensors.base.so
 lib/libsensors.iio.lights.so
+lib/sensors.tegra.so
 vendor/indelible/sensor_hub_tgt.bin
 
 # Tango

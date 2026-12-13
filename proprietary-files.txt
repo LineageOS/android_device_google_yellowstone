@@ -96,11 +96,8 @@ vendor/lib/libphs.so
 
 # RIL (Icera)
 vendor/bin/crash-check-arm
-vendor/bin/downloader
 vendor/bin/icera_log_serial_arm
 vendor/bin/icera-crashlogs
-vendor/bin/icera-feedback
-vendor/bin/icera-loader
 vendor/bin/icera-switcherd
 vendor/bin/modemnic
 vendor/lib/libril-icera.so

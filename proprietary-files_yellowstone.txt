@@ -23,13 +23,8 @@ bin/init_lbh.sh
 vendor/firmware/bcm43341/BCM43341NFCB0_002.001.009.0031.0059_Generic_I2C_NCD_Signed_configdata.ncd
 vendor/firmware/bcm43341/BCM43341NFCB0_002.001.009.0031.0059_Generic_PreI2C_NCD_Signed_configdata.._.ncd
 
-# RIL Firmware (Icera)
+# RIL (Icera)
 etc/ril_atc.config
-vendor/firmware/icera/loader.wrapped
-vendor/firmware/icera/modem.wrapped
-vendor/firmware/icera/secondary_boot.wrapped
-vendor/firmware/icera/nvidia-e1729/productConfig.bin
-vendor/firmware/icera/nvidia-e1729-nala/productConfig.bin
 
 # Sensor
 bin/sensorhubd

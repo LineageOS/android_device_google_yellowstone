@@ -73,11 +73,8 @@ on post-fs-data
     symlink /system/etc/libnfc-brcm.conf /data/nfc/libnfc-brcm.conf
     symlink /system/etc/libnfc-brcm-20791b04.conf /data/nfc/libnfc-brcm-20791b04.conf
 
-    # Create directory for tango_service
-    mkdir /data/system 0775 system system
-    mkdir /data/system/lib 0775 system system
-
     # Set /persist permissions
+    restorecon_recursive /mnt/vendor/persist
     chown system system /mnt/vendor/persist
     chmod 0771 /mnt/vendor/persist
 
@@ -85,11 +82,13 @@ on post-fs-data
 service watchdogd /sbin/watchdogd 10 110
     class core
     user root
+    seclabel u:r:watchdogd:s0
 
 # Sensor service
 service sensorhubd /system/bin/sensorhubd
     class main
     user root
+    group system
 
 # Tagno service
 service tango_service /system/bin/tango_service

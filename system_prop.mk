@@ -32,6 +32,10 @@ PRODUCT_PROPERTY_OVERRIDES += \
 PRODUCT_PROPERTY_OVERRIDES += \
     drm.service.enabled=true
 
+# GPS
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.hardware.gps=brcm
+
 # GL
 # Use glcomposer as the default compositor
 # Don't preload OpenGL in Zygote, the Tegra drivers do not like it

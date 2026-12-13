@@ -55,6 +55,7 @@ PRODUCT_PACKAGES += \
     libshim_camera \
     libshim_nvgr \
     libshim_nvos \
+    ApertureOverlayYellowstone \
     Camera2
 
 PRODUCT_COPY_FILES += \

@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+
+genfscon sysfs /module/tegra_fuse/parameters                                 u:object_r:sysfs_tegra_info:s0
+genfscon sysfs /devices/soc0                                                 u:object_r:sysfs_tegra_info:s0
+genfscon sysfs /devices/platform/host1x/capabilities                         u:object_r:sysfs_nvhost:s0
+genfscon sysfs /devices/platform/host1x/syncpt                               u:object_r:sysfs_nvhost:s0
+genfscon sysfs /devices/platform/pwm-backlight/backlight/pwm-backlight       u:object_r:sysfs_backlight:s0
+genfscon sysfs /devices/platform/sdhci-tegra.0/mmc_host/mmc2/mmc2:0001/mmc2:0001:2/net  u:object_r:sysfs_net:s0
+genfscon sysfs /module/bcmdhd/parameters/firmware_path                       u:object_r:sysfs_wlan_fwpath:s0
+genfscon sysfs /devices/platform/sdhci-tegra.3/mmc_host/mmc0/mmc0:0001/block/mmcblk0/stat  u:object_r:sysfs_disk_stat:s0
+genfscon sysfs /devices/platform/psy_extcon.29/power_supply                    u:object_r:sysfs_batteryinfo:s0
+genfscon sysfs /devices/platform/7000c400.i2c/i2c-1/1-0055/power_supply      u:object_r:sysfs_batteryinfo:s0
+genfscon sysfs /devices/platform/7000c400.i2c/i2c-1/1-006a/power_supply      u:object_r:sysfs_batteryinfo:s0
+genfscon sysfs /devices/platform/6000d000.gpio/gpio                          u:object_r:sysfs_gpio:s0
+genfscon sysfs /devices/platform/bluedroid_pm/rfkill/rfkill0/state            u:object_r:sysfs_bluetooth_writable:s0
+genfscon sysfs /devices/platform/sdhci-tegra.3/mmc_host/mmc0/mmc0:0001/block/mmcblk0/queue  u:object_r:sysfs_io_sched_tuneable:s0
+genfscon sysfs /devices/platform/tegra-udc.0/gadget/lun0                     u:object_r:sysfs_android_usb:s0
+genfscon sysfs /class/thermal                                                u:object_r:sysfs_thermal:s0
+genfscon sysfs /devices/virtual/thermal                                      u:object_r:sysfs_thermal:s0
+genfscon sysfs /devices/platform/host1x/tegradc.0                            u:object_r:sysfs_tegradc:s0
+genfscon sysfs /devices/platform/host1x/tegradc.1                            u:object_r:sysfs_tegradc:s0
+genfscon sysfs /kernel/tegra_gpu                                             u:object_r:sysfs_tegra_gpu:s0
+genfscon sysfs /devices/platform/host1x/gk20a.0/load                         u:object_r:sysfs_tegra_gpu:s0

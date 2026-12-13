@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+
+allow system_server sensorhub_device:chr_file rw_file_perms;
+allow system_server gps_data_file:dir rw_dir_perms;
+allow system_server gps_data_file:fifo_file create_file_perms;
+get_prop(system_server, sensorhub_prop)
+unix_socket_connect(system_server, gps, glgps)
+allow system_server tegra_cpu_device:chr_file rw_file_perms;
+
+allow hal_light_default sysfs_backlight:dir r_dir_perms;
+allow hal_light_default sysfs_backlight:file rw_file_perms;
+
+allow hal_nfc_default nfc_data_file:dir r_dir_perms;
+allow hal_nfc_default nfc_data_file:{ file lnk_file } r_file_perms;
+
+# /persist links to /mnt/vendor/persist: Bluetooth reads its address there
+# and the in-process sensors HAL its calibration.
+typeattribute bluetooth system_writes_mnt_vendor_violators;
+typeattribute system_server system_writes_mnt_vendor_violators;
+allow { hal_wifi_default bluetooth system_server } mnt_vendor_file:dir search;
+allow system_server persist_file:dir search;
+allow system_server persist_file:file r_file_perms;
+allow hal_wifi_default persist_file:dir search;
+allow hal_wifi_default persist_file:file r_file_perms;
+allow bluetooth persist_file:dir search;
+allow bluetooth persist_file:file r_file_perms;
+
+allow init mnt_vendor_file:dir mounton;
+allow init pstorefs:dir mounton;
+# /mnt/sdcard
+allow init tmpfs:lnk_file create;
+
+# The DRM HALs register with vndservicemanager.
+vndbinder_use(hal_drm_default)
+
+allow vendor_init { nfc_data_file camera_data_file gps_data_file }:dir create_dir_perms;
+allow vendor_init system_data_file:dir { add_name write };
+allow vendor_init persist_file:dir create_dir_perms;
+allow vendor_init persist_file:file { getattr setattr };
+allow vendor_init touch_data_file:dir create_dir_perms;
+allow vendor_init tmpfs:dir create_dir_perms;

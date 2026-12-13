@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+
+# Raydium touch daemon
+type rm_ts, domain;
+type rm_ts_exec, exec_type, file_type;
+init_daemon_domain(rm_ts)
+binder_use(rm_ts)
+binder_service(rm_ts)
+
+allow rm_ts touch_device:chr_file rw_file_perms;
+allow rm_ts { input_device uhid_device }:chr_file rw_file_perms;
+allow rm_ts input_device:dir r_dir_perms;
+allow rm_ts self:netlink_kobject_uevent_socket create_socket_perms_no_ioctl;
+r_dir_file(rm_ts, sysfs_batteryinfo)
+allow rm_ts { mnt_vendor_file persist_file }:dir search;
+allow rm_ts touch_data_file:dir create_dir_perms;
+allow rm_ts touch_data_file:file create_file_perms;
+allow rm_ts touch_service:service_manager add;

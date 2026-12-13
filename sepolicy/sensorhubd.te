@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+
+# Sensor hub daemon: talks to the hub MCU over ttyTHS0 and can reflash it
+# with sh_updater, which drives the MCU reset and boot GPIOs.
+type sensorhubd, domain;
+type sensorhubd_exec, exec_type, file_type;
+init_daemon_domain(sensorhubd)
+
+allow sensorhubd sensorhub_device:chr_file rw_file_perms;
+allow sensorhubd sensorhubd_exec:file rx_file_perms;
+allow sensorhubd sysfs_gpio:dir r_dir_perms;
+allow sensorhubd sysfs_gpio:file rw_file_perms;
+allow sensorhubd vendor_file:file r_file_perms;
+set_prop(sensorhubd, sensorhub_prop)

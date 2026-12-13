@@ -1,0 +1,103 @@
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+
+# Block devices
+/dev/block/mmcblk0rpmb                            u:object_r:rpmb_device:s0
+/dev/block/platform/sdhci-tegra\.3/by-name/APP    u:object_r:system_block_device:s0
+/dev/block/platform/sdhci-tegra\.3/by-name/CAC    u:object_r:cache_block_device:s0
+/dev/block/platform/sdhci-tegra\.3/by-name/LNX    u:object_r:boot_block_device:s0
+/dev/block/platform/sdhci-tegra\.3/by-name/MDA    u:object_r:metadata_block_device:s0
+/dev/block/platform/sdhci-tegra\.3/by-name/MSC    u:object_r:misc_block_device:s0
+/dev/block/platform/sdhci-tegra\.3/by-name/PES    u:object_r:persist_block_device:s0
+/dev/block/platform/sdhci-tegra\.3/by-name/SOS    u:object_r:recovery_block_device:s0
+/dev/block/platform/sdhci-tegra\.3/by-name/UDA    u:object_r:userdata_block_device:s0
+/dev/block/platform/sdhci-tegra\.3/by-name/USP    u:object_r:recovery_block_device:s0
+
+# Persist
+/mnt/vendor/persist(/.*)?       u:object_r:persist_file:s0
+
+# Graphics and multimedia engines
+/dev/nvmap                      u:object_r:gpu_device:s0
+/dev/nvhost-ctrl                u:object_r:gpu_device:s0
+/dev/nvhost-gpu                 u:object_r:gpu_device:s0
+/dev/nvhost-as-gpu              u:object_r:gpu_device:s0
+/dev/nvhost-ctrl-gpu            u:object_r:gpu_device:s0
+/dev/nvhost-dbg-gpu             u:object_r:gpu_device:s0
+/dev/nvhost-prof-gpu            u:object_r:gpu_device:s0
+/dev/nvhost-tsg-gpu             u:object_r:gpu_device:s0
+/dev/nvhost-msenc               u:object_r:video_device:s0
+/dev/nvhost-tsec                u:object_r:tsec_device:s0
+/dev/tegra_dc_[0-9]+            u:object_r:graphics_device:s0
+/dev/tegra_dc_ctrl              u:object_r:graphics_device:s0
+# The gather filter is off for VIC (see the kernel's
+# TEGRA_GRHOST_LEGACY_CAMERA_GATHERS), so it is kept from apps.
+/dev/nvhost-vic                 u:object_r:nvhost_vic_device:s0
+
+# Camera
+/dev/ov4682                     u:object_r:camera_device:s0
+/dev/ov7251                     u:object_r:camera_device:s0
+/dev/ov9762                     u:object_r:camera_device:s0
+/dev/cam_ts[0-9]+               u:object_r:camera_device:s0
+/dev/mipi-cal                   u:object_r:camera_device:s0
+/dev/torch                      u:object_r:camera_device:s0
+/dev/nvhost-vi                  u:object_r:camera_device:s0
+/dev/nvhost-ctrl-vi             u:object_r:camera_device:s0
+/dev/nvhost-isp(\.1)?           u:object_r:camera_device:s0
+/dev/nvhost-ctrl-isp(\.1)?      u:object_r:camera_device:s0
+/data/nvcam(/.*)?               u:object_r:camera_data_file:s0
+
+# CPU and EMC frequency constraints (PM QoS style nodes)
+/dev/constraint_.*              u:object_r:tegra_cpu_device:s0
+/dev/(cpu|gpu)_freq_(min|max)   u:object_r:tegra_cpu_device:s0
+/dev/emc_freq_min               u:object_r:tegra_cpu_device:s0
+/dev/(max|min)_online_cpus      u:object_r:tegra_cpu_device:s0
+/dev/max_(cpu|gpu)_power        u:object_r:tegra_cpu_device:s0
+
+# Sensor hub
+/dev/sh_.*                      u:object_r:sensorhub_device:s0
+/dev/ttyTHS0                    u:object_r:sensorhub_device:s0
+/system/bin/sensorhubd          u:object_r:sensorhubd_exec:s0
+/system/bin/sh_updater          u:object_r:sensorhubd_exec:s0
+
+# GPS
+/dev/ttyTHS1                    u:object_r:gps_device:s0
+/dev/socket/gps                 u:object_r:gps_socket:s0
+/data/system/gps(/.*)?          u:object_r:gps_data_file:s0
+/(vendor|system/vendor)/bin/glgps_nvidiaTegra2android    u:object_r:glgps_exec:s0
+
+# Modem
+/dev/ttyACM[0-9]+               u:object_r:radio_device:s0
+/dev/at_modem                   u:object_r:radio_device:s0
+/dev/log_modem                  u:object_r:radio_device:s0
+/data/rfs(/.*)?                 u:object_r:modem_data_file:s0
+/(vendor|system/vendor)/bin/icera-switcherd              u:object_r:icera_switcherd_exec:s0
+
+# NFC
+/dev/bcm2079x                   u:object_r:nfc_device:s0
+/data/nfc(/.*)?                 u:object_r:nfc_data_file:s0
+
+# Touch
+/dev/raydium_ts                 u:object_r:touch_device:s0
+/system/bin/rm_ts_server        u:object_r:rm_ts_exec:s0
+/mnt/vendor/persist/touchscreen(/.*)?   u:object_r:touch_data_file:s0
+
+# Performance (PHS)
+/dev/socket/phsd                u:object_r:phs_socket:s0
+/data/misc/phs(/.*)?            u:object_r:phs_data_file:s0
+/(vendor|system/vendor)/bin/ussrd                        u:object_r:ussrd_exec:s0
+/(vendor|system/vendor)/bin/ussr_setup\.sh               u:object_r:ussr_setup_exec:s0
+
+# Trusted OS
+/dev/tlk_device                 u:object_r:tee_device:s0
+/data/tlk(/.*)?                 u:object_r:tee_data_file:s0
+/data/ss(/.*)?                  u:object_r:tee_data_file:s0
+/(vendor|system/vendor)/bin/tlk_daemon                   u:object_r:tee_exec:s0
+
+# HALs
+/(vendor|system/vendor)/bin/hw/android\.hardware\.light@2\.0-service\.yellowstone    u:object_r:hal_light_default_exec:s0
+
+# Watchdog
+/dev/watchdog[0-9]*             u:object_r:watchdog_device:s0
+
+# Bluetooth
+/dev/ttyTHS2                    u:object_r:hci_attach_dev:s0

@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+
+# Icera modem USB mode switching
+type icera_switcherd, domain;
+type icera_switcherd_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(icera_switcherd)
+
+allow icera_switcherd usb_device:dir r_dir_perms;
+allow icera_switcherd usb_device:chr_file rw_file_perms;
+allow icera_switcherd radio_device:chr_file rw_file_perms;
+allow icera_switcherd device:dir r_dir_perms;
+set_prop(icera_switcherd, radio_prop)
+
+allow rild radio_device:chr_file rw_file_perms;
+allow rild modem_data_file:dir create_dir_perms;
+allow rild modem_data_file:file create_file_perms;
+allow rild modem_data_file:lnk_file create_file_perms;
+allow rild proc_cmdline:file r_file_perms;
+# The Icera RIL runs helper scripts.
+allow rild { shell_exec toolbox_exec }:file rx_file_perms;

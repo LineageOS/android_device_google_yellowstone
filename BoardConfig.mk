@@ -87,6 +87,9 @@ TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/rootdir/fstab.yellowstone
 # Releasetools
 TARGET_RELEASETOOLS_EXTENSIONS := $(DEVICE_PATH)/releasetools
 
+# SELinux
+BOARD_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy
+
 # Shims
 TARGET_LD_SHIM_LIBS := /system/lib/libcutils.so|/system/lib/libcutils_shim.so:/system/vendor/bin/glgps_nvidiaTegra2android|libsensor.so
 

@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+
+type nvhost_vic_device, dev_type;
+type sensorhub_device, dev_type;
+type touch_device, dev_type;
+type gps_device, dev_type;
+type tsec_device, dev_type;
+type tegra_cpu_device, dev_type;
+type persist_block_device, dev_type;
+type rpmb_device, dev_type;

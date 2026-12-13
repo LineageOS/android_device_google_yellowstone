@@ -48,6 +48,15 @@ PRODUCT_PACKAGES += \
     libbt-vendor
 
 # Camera
+PRODUCT_PACKAGES += \
+    android.hardware.camera.provider@2.4-impl \
+    android.hardware.camera.provider@2.4-service \
+    camera.yellowstone \
+    libshim_camera \
+    libshim_nvgr \
+    libshim_nvos \
+    Snap
+
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/camera/model_frontal.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/model_frontal.xml \
     $(LOCAL_PATH)/camera/nvcamera.conf:$(TARGET_COPY_OUT_SYSTEM)/etc/nvcamera.conf

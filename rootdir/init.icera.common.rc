@@ -47,8 +47,8 @@ on post-fs-data
 
 # Crashlogs service
 service icera-crashlogs /vendor/bin/icera-crashlogs
-    user root
-    group root
+    user radio
+    group radio log
     disabled
     oneshot
 

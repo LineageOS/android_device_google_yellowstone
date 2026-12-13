@@ -19,3 +19,37 @@ allow rild modem_data_file:lnk_file create_file_perms;
 allow rild proc_cmdline:file r_file_perms;
 # The Icera RIL runs helper scripts.
 allow rild { shell_exec toolbox_exec }:file rx_file_perms;
+
+# Modem firmware update (icera-loader script and the downloader it runs)
+type icera_loader, domain;
+type icera_loader_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(icera_loader)
+
+allow icera_loader { shell_exec toolbox_exec vendor_toolbox_exec system_file vendor_file }:file rx_file_perms;
+allow icera_loader radio_device:chr_file rw_file_perms;
+allow icera_loader device:dir r_dir_perms;
+allow icera_loader modem_data_file:dir rw_dir_perms;
+allow icera_loader modem_data_file:file create_file_perms;
+allow icera_loader modem_data_file:lnk_file r_file_perms;
+# USB autosuspend on the modem, and its power GPIO
+allow icera_loader sysfs_modem_usb:dir r_dir_perms;
+allow icera_loader sysfs_modem_usb:file rw_file_perms;
+allow icera_loader sysfs_gpio:dir r_dir_perms;
+allow icera_loader sysfs_gpio:file rw_file_perms;
+# Stops RIL and the switcher while flashing
+set_prop(icera_loader, radio_prop)
+set_prop(icera_loader, ctl_start_prop)
+set_prop(icera_loader, ctl_stop_prop)
+
+# Collects logs when the modem crashes
+type icera_crashlogs, domain;
+type icera_crashlogs_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(icera_crashlogs)
+
+allow icera_crashlogs { shell_exec toolbox_exec system_file logcat_exec }:file rx_file_perms;
+allow icera_crashlogs radio_device:chr_file rw_file_perms;
+allow icera_crashlogs modem_data_file:dir { rw_dir_perms setattr };
+allow icera_crashlogs modem_data_file:file create_file_perms;
+read_logd(icera_crashlogs)
+allow icera_crashlogs kernel:system syslog_read;
+set_prop(icera_crashlogs, radio_prop)

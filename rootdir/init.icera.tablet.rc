@@ -32,12 +32,14 @@ service icera-switcher /vendor/bin/icera-switcherd
 # Icera firmware update
 service icera-loader /vendor/bin/icera-loader /dev/ttyACM0
     class main
-    user root
-    group radio
+    user radio
+    group radio system
     disabled
     oneshot
 
 on property:gsm.modem.update=1
+    # The loader keeps the modem out of USB autosuspend while it flashes.
+    chown radio system /sys/devices/platform/tegra-ehci.1/usb4/4-1/power/control
     start icera-loader
 
 on property:ril.testmode=2

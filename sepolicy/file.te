@@ -4,6 +4,7 @@
 type sysfs_tegra_info, fs_type, sysfs_type;
 type sysfs_nvhost, fs_type, sysfs_type;
 type sysfs_tegra_gpu, sysfs_type, fs_type;
+type sysfs_modem_usb, sysfs_type, fs_type;
 type sysfs_tegradc, sysfs_type, fs_type;
 type sysfs_gpio, fs_type, sysfs_type;
 type sysfs_backlight, fs_type, sysfs_type;

@@ -71,6 +71,8 @@
 /dev/log_modem                  u:object_r:radio_device:s0
 /data/rfs(/.*)?                 u:object_r:modem_data_file:s0
 /(vendor|system/vendor)/bin/icera-switcherd              u:object_r:icera_switcherd_exec:s0
+/(vendor|system/vendor)/bin/icera-loader                 u:object_r:icera_loader_exec:s0
+/(vendor|system/vendor)/bin/icera-crashlogs              u:object_r:icera_crashlogs_exec:s0
 
 # NFC
 /dev/bcm2079x                   u:object_r:nfc_device:s0

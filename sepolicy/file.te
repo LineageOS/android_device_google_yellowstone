@@ -10,9 +10,11 @@ type sysfs_backlight, fs_type, sysfs_type;
 type sysfs_gps, fs_type, sysfs_type;
 
 type persist_file, file_type;
-type gps_data_file, file_type, data_file_type;
-type modem_data_file, file_type, data_file_type;
-type phs_data_file, file_type, data_file_type;
+# Paths hardcoded in the blobs, outside /data/vendor
+type gps_data_file, file_type, data_file_type, core_data_file_type;
+type modem_data_file, file_type, data_file_type, core_data_file_type;
+type phs_data_file, file_type, data_file_type, core_data_file_type;
+type tlk_data_file, file_type, data_file_type, core_data_file_type;
 type touch_data_file, file_type;
 type phs_tmpfs, file_type;
 

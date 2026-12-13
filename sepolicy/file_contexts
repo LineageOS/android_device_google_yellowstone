@@ -89,8 +89,8 @@
 
 # Trusted OS
 /dev/tlk_device                 u:object_r:tee_device:s0
-/data/tlk(/.*)?                 u:object_r:tee_data_file:s0
-/data/ss(/.*)?                  u:object_r:tee_data_file:s0
+/data/tlk(/.*)?                 u:object_r:tlk_data_file:s0
+/data/ss(/.*)?                  u:object_r:tlk_data_file:s0
 /(vendor|system/vendor)/bin/tlk_daemon                   u:object_r:tee_exec:s0
 
 # HALs

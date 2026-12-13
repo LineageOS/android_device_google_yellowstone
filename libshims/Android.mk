@@ -25,3 +25,33 @@ LOCAL_SHARED_LIBRARIES := liblog
 LOCAL_MODULE := libshim_zw
 LOCAL_MODULE_TAGS := optional
 include $(BUILD_SHARED_LIBRARY)
+
+# Shims for the stock camera stack in /vendor/lib/camera-kk
+include $(CLEAR_VARS)
+LOCAL_SRC_FILES := camera_shim.cpp
+LOCAL_SHARED_LIBRARIES := libcamera_metadata libdl liblog libsensor libui libutils
+LOCAL_MODULE := libshim_camera
+LOCAL_MODULE_RELATIVE_PATH := camera-kk
+LOCAL_MODULE_TAGS := optional
+LOCAL_VENDOR_MODULE := true
+LOCAL_32_BIT_ONLY := true
+include $(BUILD_SHARED_LIBRARY)
+
+include $(CLEAR_VARS)
+LOCAL_SRC_FILES := nvgr_shim.cpp
+LOCAL_SHARED_LIBRARIES := libcutils liblog
+LOCAL_MODULE := libshim_nvgr
+LOCAL_MODULE_RELATIVE_PATH := camera-kk
+LOCAL_MODULE_TAGS := optional
+LOCAL_VENDOR_MODULE := true
+LOCAL_32_BIT_ONLY := true
+include $(BUILD_SHARED_LIBRARY)
+
+include $(CLEAR_VARS)
+LOCAL_SRC_FILES := nvos_shim.c
+LOCAL_MODULE := libshim_nvos
+LOCAL_MODULE_RELATIVE_PATH := camera-kk
+LOCAL_MODULE_TAGS := optional
+LOCAL_VENDOR_MODULE := true
+LOCAL_32_BIT_ONLY := true
+include $(BUILD_SHARED_LIBRARY)

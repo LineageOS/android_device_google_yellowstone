@@ -1,4 +1,5 @@
 subdirs = [
+    "camera/hal",
     "light",
     "sensors",
 ]

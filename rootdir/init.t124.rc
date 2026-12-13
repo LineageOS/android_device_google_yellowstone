@@ -19,9 +19,6 @@ on init
     mkdir /mnt/tmp 0770 system system
     mount tmpfs tmpfs /mnt/tmp mode=0775,gid=1003
 
-    # Set GPS GPIO property, which is used in gps_select
-    setprop ro.gps.gpio 61
-
     # Watchdog
     start watchdogd
 
@@ -38,11 +35,7 @@ on post-fs-data
     chmod 0644 /mnt/vendor/persist/wifi_mac.txt
     chown root root /mnt/vendor/persist/wifi_mac.txt
     insmod /system/lib/modules/bcmdhd.ko
-    mkdir /data/misc/dhcp 0770 dhcp dhcp
-    mkdir /data/nvcam 0700 media camera
-    chown dhcp dhcp /data/misc/dhcp
-
-    mkdir /data/media 0770 media_rw media_rw
+    mkdir /data/nvcam 0770 cameraserver camera
 
     # Set indication (checked by vold) that we have finished this action
     setprop vold.post_fs_data_done 1
@@ -61,18 +54,8 @@ on post-fs-data
     # Create directory for camera log
     mkdir /mnt/vendor/persist/camera 0777 system system
 
-    # CPU volt cap
-    mkdir /data/misc/cvc 0774 system system
-
-    # Create gps files
-    mkdir /data/system/gps
-    chown gps system /data/system/gps/
-    chmod 0770 /data/system/gps/
 
 on boot
-    ## Bluetooth
-    # Change back to net_bt_stack from system
-    chown bluetooth bluetooth /data/misc/bluetooth
 
     # UART device
     chmod 0660 /dev/ttyHS2

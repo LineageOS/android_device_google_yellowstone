@@ -1,0 +1,27 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// Presents the stock KitKat camera HAL, kept in its own linker namespace
+// under /vendor/lib/camera-kk, as a camera device 3.2 HAL.
+cc_library_shared {
+    name: "camera.yellowstone",
+    relative_install_path: "hw",
+    proprietary: true,
+    srcs: [
+        "CameraWrapper.cpp",
+        "KkMetadata.cpp",
+        "StaticMetadata.cpp",
+    ],
+    shared_libs: [
+        "libcamera_metadata",
+        "libdl",
+        "liblog",
+    ],
+    header_libs: ["libhardware_headers"],
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+}

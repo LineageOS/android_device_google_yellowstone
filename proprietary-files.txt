@@ -2,18 +2,18 @@
 vendor/lib/hw/audio.primary.tegra.so|626e35306b001bbb2a67a44abe63a2d1a30a6f2c
 vendor/lib/libim501.so|65c228a4344d62e5184f03ad015d52af7ecab5d3
 vendor/lib/libnvaudiofx.so|e451486f04e222ec6befaa48f818851df25b08de
-vendor/lib/libnvvisualizer.so|e29fab130db68939087535cb00a5a22deb053068
 vendor/lib/libnvoice.so|d5bd167a6c58611ae3e03eb6464eaea3510fb0e4
+vendor/lib/libnvvisualizer.so|e29fab130db68939087535cb00a5a22deb053068
 
 # Camera
-vendor/lib/libopencv24_tegra.so|b3cf0dcecb5dcbb09b831b58892a825fe2c80bd4
 vendor/lib/libnvcamerautils.so|d0db12dfc858297decc57afdbdd975a80ff7c36d
 vendor/lib/libnvcamlog.so
+vendor/lib/libopencv24_tegra.so|b3cf0dcecb5dcbb09b831b58892a825fe2c80bd4
 vendor/lib/libtbb.so|82c5963d11f4a939139b86fcd21f799eb7202ab2
 
 # GPS (Broadcom/MTK)
-vendor/lib/hw/gps.brcm.so|e07962c14276c4e699938cbece532d4bce2d55d7
 vendor/bin/glgps_nvidiaTegra2android|15c853be84202969f2fb172ba5c8cf230c659615
+vendor/lib/hw/gps.brcm.so|e07962c14276c4e699938cbece532d4bce2d55d7
 
 # Graphics
 vendor/lib/egl/libEGL_tegra.so|0c0650479f98562e79c5f6bbd5e296e6cd0675f5
@@ -25,6 +25,8 @@ vendor/lib/hw/memtrack.tegra.so
 vendor/lib/hw/vulkan.tegra.so|e80ff3d6d428a440127bef1e51c9c9e55dfe6c5e
 vendor/lib/libcuda.so|d3a81ed218322186ba5955508f86b48b2cc3a3df
 vendor/lib/libglcore.so|0fba593ef515d0ab8cc24ab0fd5027de1dab5119
+vendor/lib/libnvRSCompiler.so
+vendor/lib/libnvRSDriver.so
 vendor/lib/libnvavp.so
 vendor/lib/libnvblit.so
 vendor/lib/libnvcpl.so
@@ -33,12 +35,10 @@ vendor/lib/libnvddk_vic.so
 vendor/lib/libnvglsi.so
 vendor/lib/libnvgr.so
 vendor/lib/libnvhwc_service.so
-vendor/lib/libnvrmapi_tegra.so
+vendor/lib/libnvrm.so
 vendor/lib/libnvrm_gpu.so
 vendor/lib/libnvrm_graphics.so
-vendor/lib/libnvrm.so
-vendor/lib/libnvRSCompiler.so
-vendor/lib/libnvRSDriver.so
+vendor/lib/libnvrmapi_tegra.so
 vendor/lib/libnvtnr.so
 vendor/lib/libnvtvmr.so
 vendor/lib/libnvvicsi_v3.so
@@ -51,6 +51,8 @@ vendor/firmware/gk20a/NETB_img.bin
 vendor/firmware/gk20a/fecs.bin
 vendor/firmware/gk20a/gpccs.bin
 vendor/firmware/gk20a/gpmu_ucode.bin
+vendor/firmware/tegra12x/nvhost_msenc031.fw
+vendor/firmware/tegra12x/vic03_ucode.bin
 vendor/firmware/nvavp_aacdec_ucode.bin
 vendor/firmware/nvavp_aud_ucode.bin
 vendor/firmware/nvavp_mp3dec_ucode.bin
@@ -59,8 +61,6 @@ vendor/firmware/nvavp_os_8ff00000.bin
 vendor/firmware/nvavp_os_eff00000.bin
 vendor/firmware/nvavp_os_f7e00000.bin
 vendor/firmware/nvavp_vid_ucode_alt.bin
-vendor/firmware/tegra12x/nvhost_msenc031.fw
-vendor/firmware/tegra12x/vic03_ucode.bin
 
 # HDCP
 etc/hdcpsrm/hdcp1x.srm
@@ -97,11 +97,11 @@ vendor/lib/libphs.so
 # RIL (Icera)
 vendor/bin/crash-check-arm
 vendor/bin/downloader
-vendor/bin/icera_log_serial_arm
 vendor/bin/icera-crashlogs
 vendor/bin/icera-feedback
 vendor/bin/icera-loader
 vendor/bin/icera-switcherd
+vendor/bin/icera_log_serial_arm
 vendor/bin/modemnic
 vendor/lib/libril-icera.so
 
@@ -117,8 +117,8 @@ vendor/lib/libnvtestresults.so
 vendor/lib/libnvtsecmpeg2ts.so 
 vendor/lib/libstagefright_hdcp.so
 vendor/lib/libtlk_secure_hdcp_up.so 
-vendor/lib/libtsechdcp.so
 vendor/lib/libtsec_wrapper.so
+vendor/lib/libtsechdcp.so
 
 # Unified Scaling Service
 vendor/bin/ussrd
@@ -139,6 +139,6 @@ vendor/lib/libussrd.so
 etc/firmware/tegra12x_xusb_firmware
 
 # Widevine
-vendor/lib/libwvm.so
-vendor/lib/libWVStreamControlAPI_L1.so
 vendor/lib/mediadrm/libwvdrmengine.so
+vendor/lib/libWVStreamControlAPI_L1.so
+vendor/lib/libwvm.so

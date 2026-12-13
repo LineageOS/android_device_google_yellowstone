@@ -50,6 +50,26 @@ if [ -z "$SRC" ]; then
     SRC=adb
 fi
 
+PATCHELF_0_18="${PATCHELF_0_18:-patchelf}"
+
+function blob_fixup() {
+    case "${1}" in
+        vendor/lib/camera-kk/camera.tegra.so)
+            "${PATCHELF_0_18}" --replace-needed libcamera_client.so libshim_camera.so "${2}"
+            "${PATCHELF_0_18}" --remove-needed libcameraservice.so --remove-needed libmedia.so "${2}"
+            grep -q shim_nvgr_get_surfaces "${2}" || "${PATCHELF_0_18}" --rename-dynamic-symbols <(printf 'nvgr_get_surfaces shim_nvgr_get_surfaces\nnvgr_inc_write_count shim_nvgr_inc_write_count\n') "${2}"
+            grep -q libshim_nvgr.so "${2}" || "${PATCHELF_0_18}" --add-needed libshim_nvgr.so "${2}"
+            ;;
+        vendor/lib/camera-kk/libnvos.so)
+            grep -q nvos_shim_cond_timedwait "${2}" || "${PATCHELF_0_18}" --rename-dynamic-symbols <(echo 'pthread_cond_timedwait nvos_shim_cond_timedwait') "${2}"
+            grep -q libshim_nvos.so "${2}" || "${PATCHELF_0_18}" --add-needed libshim_nvos.so "${2}"
+            ;;
+        vendor/lib/camera-kk/libnvgr.so|vendor/lib/camera-kk/libnvmm_camera_v3.so)
+            grep -q libshim_camera.so "${2}" || "${PATCHELF_0_18}" --add-needed libshim_camera.so "${2}"
+            ;;
+    esac
+}
+
 # Initialize the helper
 setup_vendor "$DEVICE" "$VENDOR" "$LINEAGE_ROOT" false "$CLEAN_VENDOR"
 

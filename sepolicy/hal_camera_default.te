@@ -8,8 +8,16 @@ r_dir_file(hal_camera_default, sysfs_nvhost)
 allow hal_camera_default camera_data_file:dir create_dir_perms;
 allow hal_camera_default camera_data_file:file create_file_perms;
 unix_socket_connect(hal_camera_default, phs, ussrd)
+# The KitKat stack reads the display mode and the sensor hub properties
+r_dir_file(hal_camera_default, sysfs_tegradc)
+get_prop(hal_camera_default, sensorhub_prop)
 
 # libsensor, for the gyro that drives video stabilisation
 binder_use(hal_camera_default)
 binder_call(hal_camera_default, system_server)
 allow hal_camera_default sensorservice_service:service_manager find;
+# The sensor event channel system_server hands out
+allow hal_camera_default system_server:unix_stream_socket { read write };
+
+# GraphicBufferMapper
+allow hal_camera_default hal_graphics_mapper_hwservice:hwservice_manager find;

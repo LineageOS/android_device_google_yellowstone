@@ -15,6 +15,7 @@ allow ussrd self:netlink_socket create_socket_perms_no_ioctl;
 
 # Kernel resources it reads and caps
 r_dir_file(ussrd, sysfs_thermal)
+allow ussrd sysfs_thermal:file w_file_perms;
 allow ussrd sysfs_tegra_gpu:dir r_dir_perms;
 allow ussrd sysfs_tegra_gpu:file rw_file_perms;
 allow ussrd sysfs_devices_system_cpu:file rw_file_perms;
@@ -29,10 +30,10 @@ binder_use(ussrd)
 binder_service(ussrd)
 add_service(ussrd, phs_service)
 
-# Framework clients send it power hints.
-allow { priv_app platform_app system_app system_server } phs_service:service_manager find;
-binder_call({ priv_app platform_app system_app system_server }, ussrd)
-binder_call(ussrd, { priv_app platform_app system_app system_server })
+# The GL driver sends it power hints from every app, as does the framework.
+allow { appdomain -isolated_app system_server } phs_service:service_manager find;
+binder_call({ appdomain -isolated_app system_server }, ussrd)
+binder_call(ussrd, { appdomain -isolated_app system_server })
 
 type ussr_setup, domain;
 type ussr_setup_exec, exec_type, vendor_file_type, file_type;

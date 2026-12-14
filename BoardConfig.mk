@@ -42,6 +42,9 @@ ifeq ($(HOST_OS),linux)
 endif
 WITH_DEXPREOPT_DEBUG_INFO := false
 
+# Filesystem
+TARGET_FS_CONFIG_GEN := $(DEVICE_PATH)/config.fs
+
 # Graphics
 TARGET_ADDITIONAL_GRALLOC_10_USAGE_BITS := 0x00002000U
 

@@ -1,5 +1,7 @@
+#
 # SPDX-FileCopyrightText: The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
+#
 
 persist.sensorhubd.        u:object_r:sensorhub_prop:s0
 ro.sensorhub.              u:object_r:sensorhub_prop:s0

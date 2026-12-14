@@ -1,5 +1,7 @@
+#
 # SPDX-FileCopyrightText: The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
+#
 
 # The NVIDIA GL driver reads the chip ID in every process that renders.
 r_dir_file({ appdomain -isolated_app }, sysfs_tegra_info)

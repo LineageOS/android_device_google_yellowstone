@@ -1,5 +1,7 @@
+#
 # SPDX-FileCopyrightText: The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
+#
 
 # The stock camera stack in /vendor/lib/camera-kk
 allow hal_camera_default { gpu_device nvhost_vic_device }:chr_file rw_file_perms;

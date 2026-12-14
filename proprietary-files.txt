@@ -1,275 +1,283 @@
-# All unpinned blobs are extracted from nvidia/wx_un_do/shieldtablet:7.0/NRD90M/1928188_904.2811:user/release-keys
+# All unpinned blobs are extracted from google/tango/yellowstone:4.4.2/KOT49H.161129/161129002:user/release-keys
 
-# Audio
-vendor/lib/hw/audio.primary.tegra.so|626e35306b001bbb2a67a44abe63a2d1a30a6f2c
+# Audio - from NVIDIA/foster_e_hdd/foster:9/PPR1.180610.011/4079208_2740.7538:user/release-keys
+vendor/lib/hw/audio.primary.tegra.so|b5f4cfcafe18d7eaed707e6aecb927c87bab43ed
+vendor/lib/soundfx/libnvvisualizer.so|8109f71bfb5558759beafa41c24ed8bb09d7d30c
 vendor/lib/libim501.so|65c228a4344d62e5184f03ad015d52af7ecab5d3
 vendor/lib/libnvaudiofx.so|e451486f04e222ec6befaa48f818851df25b08de
 vendor/lib/libnvoice.so|d5bd167a6c58611ae3e03eb6464eaea3510fb0e4
-vendor/lib/libnvvisualizer.so|e29fab130db68939087535cb00a5a22deb053068
 
-# Bluetooth - from google/tango/yellowstone:4.4.2/KOT49H.161129/161129002:user/release-keys
-etc/firmware/BCM43341B0_002.001.014.0122.0135.hcd:vendor/firmware/bcm43341.hcd|8d67159f836744318a57f215c85952cd515cd6df
+# Bluetooth
+etc/firmware/BCM43341B0_002.001.014.0122.0135.hcd:vendor/firmware/bcm43341.hcd
+
+# Camera - from nvidia/wx_un_do/shieldtablet:7.0/NRD90M/1928188_1065.2559:user/release-keys
+lib/libopencv24_tegra.so:vendor/lib/libopencv24_tegra.so|0c7acde9232cd07a31cda7f26bc76d3788d3176e
+lib/libtbb.so:vendor/lib/libtbb.so|1e1562e5d7532a69947c446f049dcb9ae0a3e5cb
+vendor/lib/libnvcamerautils.so|0f61dd8d68f2e90d6df5c56e7ed968a642e36aa1
+vendor/lib/libnvcamlog.so|dc580bad2c8c4756c412d42ae551f77b9ef55db0
 
 # Camera
-vendor/lib/libnvcamerautils.so|d0db12dfc858297decc57afdbdd975a80ff7c36d
-vendor/lib/libnvcamlog.so
-vendor/lib/libopencv24_tegra.so|b3cf0dcecb5dcbb09b831b58892a825fe2c80bd4
-vendor/lib/libtbb.so|82c5963d11f4a939139b86fcd21f799eb7202ab2
+lib/hw/camera.tegra.so:vendor/lib/camera-kk/camera.tegra.so
+lib/libcamera_metadata.so:vendor/lib/camera-kk/libcamera_metadata.so
+lib/libcxsparse.so:vendor/lib/camera-kk/libcxsparse.so
+lib/libcxsparse.so
+lib/libjpegnv.so:vendor/lib/camera-kk/libjpegnv.so
+lib/libjpegnv.so
+lib/libopencv24_tegra.so:vendor/lib/camera-kk/libopencv24_tegra.so
+lib/libpowerservice_client.so:vendor/lib/camera-kk/libpowerservice_client.so
+lib/libpowerservice_client.so
+lib/libtbb.so:vendor/lib/camera-kk/libtbb.so
+vendor/lib/libardrv_dynamic.so:vendor/lib/camera-kk/libardrv_dynamic.so
+vendor/lib/libardrv_dynamic.so
+vendor/lib/libcuda.so:vendor/lib/camera-kk/libcuda.so
+vendor/lib/libfcamdng.so:vendor/lib/camera-kk/libfcamdng.so
+vendor/lib/libnvavp.so:vendor/lib/camera-kk/libnvavp.so
+vendor/lib/libnvcam_imageencoder.so:vendor/lib/camera-kk/libnvcam_imageencoder.so
+vendor/lib/libnvcam_imageencoder.so
+vendor/lib/libnvcamerahdr.so:vendor/lib/camera-kk/libnvcamerahdr.so
+vendor/lib/libnvcamerahdr.so
+vendor/lib/libnvcamerahdr_v3.so:vendor/lib/camera-kk/libnvcamerahdr_v3.so
+vendor/lib/libnvcamerahdr_v3.so
+vendor/lib/libnvcameratools.so
+vendor/lib/libnvcms.so:vendor/lib/camera-kk/libnvcms.so
+vendor/lib/libnvcontrol_jni.so
+vendor/lib/libnvddk_2d_v2.so:vendor/lib/camera-kk/libnvddk_2d_v2.so
+vendor/lib/libnvddk_vic.so:vendor/lib/camera-kk/libnvddk_vic.so
+vendor/lib/libnvfusebypass.so:vendor/lib/camera-kk/libnvfusebypass.so
+vendor/lib/libnvgr.so:vendor/lib/camera-kk/libnvgr.so
+vendor/lib/libnvisp_v3.so:vendor/lib/camera-kk/libnvisp_v3.so
+vendor/lib/libnvisp_v3.so
+vendor/lib/libnvmm.so:vendor/lib/camera-kk/libnvmm.so
+vendor/lib/libnvmm_camera_v3.so:vendor/lib/camera-kk/libnvmm_camera_v3.so
+vendor/lib/libnvmm_camera_v3.so
+vendor/lib/libnvmm_utils.so:vendor/lib/camera-kk/libnvmm_utils.so
+vendor/lib/libnvodm_imager.so:vendor/lib/camera-kk/libnvodm_imager.so
+vendor/lib/libnvodm_query.so:vendor/lib/camera-kk/libnvodm_query.so
+vendor/lib/libnvos.so:vendor/lib/camera-kk/libnvos.so
+vendor/lib/libnvrm.so:vendor/lib/camera-kk/libnvrm.so
+vendor/lib/libnvrm_graphics.so:vendor/lib/camera-kk/libnvrm_graphics.so
+vendor/lib/libnvsm.so:vendor/lib/camera-kk/libnvsm.so
+vendor/lib/libnvsm.so
+vendor/lib/libnvtvmr.so:vendor/lib/camera-kk/libnvtvmr.so
+vendor/lib/libnvvicsi_v3.so:vendor/lib/camera-kk/libnvvicsi_v3.so
+vendor/lib/libphs.so:vendor/lib/camera-kk/libphs.so
+vendor/lib/libpowerservice.so
 
-# Camera - from google/tango/yellowstone:4.4.2/KOT49H.161129/161129002:user/release-keys
-lib/hw/camera.tegra.so:vendor/lib/camera-kk/camera.tegra.so|046b106469ab7c4fe5afc0988cdd56438de6e8b9|494a91caf128058633b54bbf252b7695bd5a8efc
-lib/libcamera_metadata.so:vendor/lib/camera-kk/libcamera_metadata.so|ec091a6a6e956bc7f6b96eef5fbced27cf3a02e4
-lib/libcxsparse.so:vendor/lib/camera-kk/libcxsparse.so|ed0100d1d36037dfaca55c2a549f581947448c0d
-lib/libcxsparse.so|ed0100d1d36037dfaca55c2a549f581947448c0d
-lib/libjpegnv.so:vendor/lib/camera-kk/libjpegnv.so|2344fbc4d761492cc2bc02a5cab46d9a3d7153c0
-lib/libjpegnv.so|2344fbc4d761492cc2bc02a5cab46d9a3d7153c0
-lib/libopencv24_tegra.so:vendor/lib/camera-kk/libopencv24_tegra.so|05c81243417a53352f74d23ef72d79a9b1bc1fa0
-lib/libpowerservice_client.so:vendor/lib/camera-kk/libpowerservice_client.so|365ae4ce7c40616413ae49cad1a367b958ab8159
-lib/libpowerservice_client.so|365ae4ce7c40616413ae49cad1a367b958ab8159
-lib/libtbb.so:vendor/lib/camera-kk/libtbb.so|2f356a8cff9a3172731cb484a58a61b5a6e311eb
-vendor/lib/libardrv_dynamic.so:vendor/lib/camera-kk/libardrv_dynamic.so|262a05b9fba70ecfc8598a23cf013554cf68df5b
-vendor/lib/libardrv_dynamic.so|262a05b9fba70ecfc8598a23cf013554cf68df5b
-vendor/lib/libcuda.so:vendor/lib/camera-kk/libcuda.so|34ff9bed0db2470b202f98fe0b4250555cdd846f
-vendor/lib/libfcamdng.so:vendor/lib/camera-kk/libfcamdng.so|467605f1c0dfbe079ae7c462841b2afb4590af49
-vendor/lib/libnvavp.so:vendor/lib/camera-kk/libnvavp.so|b21e7db26b233406ce056c2ce7e36fd1f2c5c986
-vendor/lib/libnvcam_imageencoder.so:vendor/lib/camera-kk/libnvcam_imageencoder.so|454b3bd94f2d882e684b49e2d026434d5c152bc1
-vendor/lib/libnvcam_imageencoder.so|454b3bd94f2d882e684b49e2d026434d5c152bc1
-vendor/lib/libnvcamerahdr.so:vendor/lib/camera-kk/libnvcamerahdr.so|7a728b477c019104e7078a98629abf58c777a400
-vendor/lib/libnvcamerahdr.so|7a728b477c019104e7078a98629abf58c777a400
-vendor/lib/libnvcamerahdr_v3.so:vendor/lib/camera-kk/libnvcamerahdr_v3.so|c1de36f2200467b9964677fd81cfac33fda269ef
-vendor/lib/libnvcamerahdr_v3.so|c1de36f2200467b9964677fd81cfac33fda269ef|976f8252dfbd152f19cb9944af30d305991d1068
-vendor/lib/libnvcameratools.so|6d27015695dd08228d286dd1ce8426d16b84dc9e
-vendor/lib/libnvcms.so:vendor/lib/camera-kk/libnvcms.so|21cd9d80c959728e1f952200af78505a081d115a
-vendor/lib/libnvcontrol_jni.so|7a05868d33c455dfdf5973882bb380d593a8c2f5
-vendor/lib/libnvddk_2d_v2.so:vendor/lib/camera-kk/libnvddk_2d_v2.so|21238ad8ed31f64a02e0149bebbc519bd9d8b2c2
-vendor/lib/libnvddk_vic.so:vendor/lib/camera-kk/libnvddk_vic.so|7647dd0bbb45b912db9e635f6f3715c9883ded3b
-vendor/lib/libnvfusebypass.so:vendor/lib/camera-kk/libnvfusebypass.so|adf92f47ec2d0aa2895c7c0e3fd3616f47188eb6
-vendor/lib/libnvgr.so:vendor/lib/camera-kk/libnvgr.so|66ad598f4b4cc97635fa091b620dbff393fcb3cc|53a2371eeaac99d1cde6f8760ae4c67ec2a70636
-vendor/lib/libnvisp_v3.so:vendor/lib/camera-kk/libnvisp_v3.so|b58f3d6fbbcf638ec5cd9a3a8f92196c93c2ca90
-vendor/lib/libnvisp_v3.so|b58f3d6fbbcf638ec5cd9a3a8f92196c93c2ca90
-vendor/lib/libnvmm.so:vendor/lib/camera-kk/libnvmm.so|e129a37cb791a12e7ec1e8e744e1efecec238ba2
-vendor/lib/libnvmm_camera_v3.so:vendor/lib/camera-kk/libnvmm_camera_v3.so|a162dc0520b2d2cfcff82f7a95ef20316ed8f90b|bde7aed1b3316cfb671cc0d3ef34450c31a1c537
-vendor/lib/libnvmm_utils.so:vendor/lib/camera-kk/libnvmm_utils.so|40c2a28b014f2954bf1353b15dbd0acadd32b624
-vendor/lib/libnvodm_query.so:vendor/lib/camera-kk/libnvodm_query.so|917bceee629013e6f32873baff19ac0774e14d32
-vendor/lib/libnvos.so:vendor/lib/camera-kk/libnvos.so|4709a530d3ecfd450503e45bcae02ce3280b22fc|2719717c61f402ceda35a4adadd82ccf4c07b75d
-vendor/lib/libnvrm.so:vendor/lib/camera-kk/libnvrm.so|9de3b4ed43776908dae46285bb9453fd5e5384e0
-vendor/lib/libnvrm_graphics.so:vendor/lib/camera-kk/libnvrm_graphics.so|d4cd478fc6b3900c4cf9f19501fb86b0cd7fc72d
-vendor/lib/libnvsm.so:vendor/lib/camera-kk/libnvsm.so|86256b274bf1853e6cd51e68e074086916b89cb7
-vendor/lib/libnvsm.so|86256b274bf1853e6cd51e68e074086916b89cb7
-vendor/lib/libnvtvmr.so:vendor/lib/camera-kk/libnvtvmr.so|5eb29fcb8463b85f14388938ae80503b19707d69
-vendor/lib/libnvvicsi_v3.so:vendor/lib/camera-kk/libnvvicsi_v3.so|879ea8947e1b4ecd8d42bc80f19fa849bca46818
-vendor/lib/libphs.so:vendor/lib/camera-kk/libphs.so|4a3e2718aa96a8d44e696824bb2413c458f3cdaf
-vendor/lib/libpowerservice.so|0d4faf5b9047a4228a2123452b42a2f2fe33a83e
+# GPS (Broadcom/MTK) - from nvidia/wx_un_do/shieldtablet:7.0/NRD90M/1928188_1065.2559:user/release-keys
+bin/glgps_nvidiaTegra2android:vendor/bin/glgps_nvidiaTegra2android|15c853be84202969f2fb172ba5c8cf230c659615
+lib/hw/gps.brcm.so:vendor/lib/hw/gps.brcm.so|e07962c14276c4e699938cbece532d4bce2d55d7
 
-# Camera - from google/tango/yellowstone:4.4.2/KOT49H/140829D:user/release-keys
-vendor/lib/libnvodm_imager.so:vendor/lib/camera-kk/libnvodm_imager.so|59e4c663624e3f1d18cda0daa1348c9c9c252e1b
+# Graphics - from nvidia/wx_un_do/shieldtablet:7.0/NRD90M/1928188_1065.2559:user/release-keys
+vendor/lib/egl/libEGL_tegra.so|4b0ce5be287c30c470a5140975bb3272fd059e59|c1b25ffd756afaaa2a0a7616bc7fd5c75eb085b4
+vendor/lib/egl/libGLESv1_CM_tegra.so|e53154da28ff67586741966f92a1c0f27a6bf323
+vendor/lib/egl/libGLESv2_tegra.so|cc0959eca5cd245db4a2aa29de7eb88e4ad3bd3b
+vendor/lib/libnvRSCompiler.so|a7a00d0145e42fda9e5a7a2d76a7e6f0cd68b372
+vendor/lib/libnvRSDriver.so|4498ad7fdb65bd330f1463416fc15d3009833504
+vendor/lib/libnvcpl.so|59f0ae0c036ada19a8b3a7cbb2203f6d76b319f5
+vendor/lib/libnvrm_graphics.so|a0256b70f25a6dde3926e200fcfdf59e4e744945
+vendor/lib/libnvvicsi_v3.so|069d3b2e2972c68796c86bc103c66642a08b6fc4
 
-# GPS (Broadcom/MTK)
-vendor/bin/glgps_nvidiaTegra2android|15c853be84202969f2fb172ba5c8cf230c659615
-vendor/lib/hw/gps.brcm.so|e07962c14276c4e699938cbece532d4bce2d55d7
+# Graphics - from NVIDIA/foster_e_hdd/foster:7.0/NRD90M/2427173_1038.2788:user/release-keys
+vendor/lib/hw/vulkan.tegra.so|497e3ed7aa12f7bfb711c700e76f83bf6c963cbe
+vendor/lib/libcuda.so|1602b22d36f34133f103e70eccf23a6042c8847d|bb90d43105e119b02c36eec896c5e6a1643e0cc5
+vendor/lib/libglcore.so|7944bae1e9e06af61f704ec7ce96b13c97cf4176|074bfabcb050f00ae9fe3954802fafdc68c2c165
+vendor/lib/libnvddk_vic.so|f118609de6f746259f230c3b0f6290f51a1523b1
+vendor/lib/libnvglsi.so|db1fc0d2ebd45564e4f040e06e98bb8f1acd90f3|0f1ef0918d3e24a310b6fe1048d5d77c8d88b161
+vendor/lib/libnvrm.so|f4fa2f5de466108125b49e56865f897c237aba6a
+vendor/lib/libnvrm_gpu.so|96287107cd9156cc1464cdd6cab31493d2404639
+vendor/lib/libnvrmapi_tegra.so|097df9fa14ebf386a467166c2c1edd538f556d46|438f3983711e0da1ff94ab0f0daa9814849df99a
 
-# Graphics
-vendor/lib/egl/libEGL_tegra.so|0c0650479f98562e79c5f6bbd5e296e6cd0675f5
-vendor/lib/egl/libGLESv1_CM_tegra.so
-vendor/lib/egl/libGLESv2_tegra.so
-vendor/lib/hw/gralloc.tegra.so
-vendor/lib/hw/hwcomposer.tegra.so|9dfc6887dafea42c8d6ea0d5b44046bd9008d227
-vendor/lib/hw/memtrack.tegra.so
-vendor/lib/hw/vulkan.tegra.so|e80ff3d6d428a440127bef1e51c9c9e55dfe6c5e
-vendor/lib/libcuda.so|d3a81ed218322186ba5955508f86b48b2cc3a3df
-vendor/lib/libglcore.so|0fba593ef515d0ab8cc24ab0fd5027de1dab5119
-vendor/lib/libnvRSCompiler.so
-vendor/lib/libnvRSDriver.so
-vendor/lib/libnvavp.so
-vendor/lib/libnvblit.so
-vendor/lib/libnvcpl.so
-vendor/lib/libnvddk_2d_v2.so
-vendor/lib/libnvddk_vic.so
-vendor/lib/libnvglsi.so
-vendor/lib/libnvgr.so
-vendor/lib/libnvhwc_service.so
-vendor/lib/libnvrm.so
-vendor/lib/libnvrm_gpu.so
-vendor/lib/libnvrm_graphics.so
-vendor/lib/libnvrmapi_tegra.so
-vendor/lib/libnvtnr.so
-vendor/lib/libnvtvmr.so
-vendor/lib/libnvvicsi_v3.so
-vendor/lib/libnvwsi.so
+# Graphics - from nv-tegra rel-24-uda-r1.2-partner (shieldtablet)
+vendor/lib/hw/gralloc.tegra.so|9d75ad9e3b1d51500d9ef82f191fe68876401f19
+vendor/lib/hw/hwcomposer.tegra.so|a395badfc72b7c39ac061033ce4768a1e1a0f59d
+vendor/lib/hw/memtrack.tegra.so|842007c54d8f64b9172a01b64801a9157e3e73d7
+vendor/lib/libnvavp.so|b20ed36e1bb001f39a00e6c07558d21f55a1b758
+vendor/lib/libnvblit.so|7a76053e26a09b86b4b5828497feaf79bd03ede0
+vendor/lib/libnvddk_2d_v2.so|7cf8607a67d4cd999b65abce90d3b9a08c532773
+vendor/lib/libnvgr.so|df6214217b4063e3f64c554753678fbdf4f6829d
+vendor/lib/libnvhwc_service.so|cbec8d73aab078b3cedb13e76f36a0d8753ad60e
+vendor/lib/libnvtnr.so|05f78cfe403909f89260fe4d7b96f4c7ccbdddb8
+vendor/lib/libnvtvmr.so|7f38df6636b877cc0b796cd2a3b6029cb4bab76e
+vendor/lib/libnvwsi.so|2dffcc3471b449572ef08f575d682fe9dc59dc0d
 
-# Graphics firmware
-etc/firmware/tegra12x/nvhost_tsec.fw
-vendor/firmware/gk20a/NETB_img.bin
-vendor/firmware/gk20a/fecs.bin
-vendor/firmware/gk20a/gpccs.bin
-vendor/firmware/gk20a/gpmu_ucode.bin
-vendor/firmware/tegra12x/nvhost_msenc031.fw
-vendor/firmware/tegra12x/vic03_ucode.bin
-vendor/firmware/nvavp_aacdec_ucode.bin
-vendor/firmware/nvavp_aud_ucode.bin
-vendor/firmware/nvavp_mp3dec_ucode.bin
-vendor/firmware/nvavp_os_0ff00000.bin
-vendor/firmware/nvavp_os_8ff00000.bin
-vendor/firmware/nvavp_os_eff00000.bin
-vendor/firmware/nvavp_os_f7e00000.bin
-vendor/firmware/nvavp_vid_ucode_alt.bin
+# Graphics firmware - from nvidia/wx_un_do/shieldtablet:7.0/NRD90M/1928188_1065.2559:user/release-keys
+etc/firmware/tegra12x/nvhost_tsec.fw|ad13bf648dc5b2753a64b47ce209b5abdd2e6497
+vendor/firmware/gk20a/NETB_img.bin|b8e815df86c4fe8f09819047aa8cd1f41ce6b804
+vendor/firmware/gk20a/fecs.bin|75fcea754681f546da229ed9dc5ca15ca888f25a
+vendor/firmware/gk20a/gpccs.bin|f24b4c13d788f97fc243921bbf198b5db71ea352
+vendor/firmware/gk20a/gpmu_ucode.bin|bdc9651b6dbaa6073ef38ce67e04d9a187c87d29
+vendor/firmware/tegra12x/nvhost_msenc031.fw|75c3d4a763ab869fdae67e1a5f5ba4659bd34118
+vendor/firmware/tegra12x/vic03_ucode.bin|d4011a95ffca4077255b9c37a6ba9f311b37ee15
+vendor/firmware/nvavp_aacdec_ucode.bin|f0c1cd737a7a0c3ef3a4eb08bbf621032aa4cef7
+vendor/firmware/nvavp_aud_ucode.bin|54af64249c340e1ef3e9046b7b0b885d3607b5f4
+vendor/firmware/nvavp_mp3dec_ucode.bin|d7dd14053f96195eb57897acbecc46e5ab5b37c9
+vendor/firmware/nvavp_os_0ff00000.bin|b3ac40f763b4b8424695a5db75935a5d24064113
+vendor/firmware/nvavp_os_8ff00000.bin|318fdcd75d9de990662b278b3e7d8d2319bde52a
+vendor/firmware/nvavp_os_eff00000.bin|8359b23a1ca53376501ab1eb9a69b5b5cc4b035d
+vendor/firmware/nvavp_os_f7e00000.bin|28f67e247ffdda205f01e442db89b88dfa4cbee5
+vendor/firmware/nvavp_vid_ucode_alt.bin|7b8dfd662e1acd515f9e3ba98c3a9c1769550fb7
 
-# HDCP
-etc/hdcpsrm/hdcp1x.srm
-etc/hdcpsrm/hdcp2x.srm
-etc/hdcpsrm/hdcp2xtest.srm
+# HDCP - from nvidia/wx_un_do/shieldtablet:7.0/NRD90M/1928188_1065.2559:user/release-keys
+etc/hdcpsrm/hdcp1x.srm|0400191806ba29268d43f43dd8266158da1e32a7
+etc/hdcpsrm/hdcp2x.srm|941eec23bda2d058926d75806ce5f69b01fedfaf
+etc/hdcpsrm/hdcp2xtest.srm|aa717d06be5bac1171dc34eeb7d2715f58b95701
 
-# Keystore
+# Keystore - from nvidia/wx_un_do/shieldtablet:7.0/NRD90M/1928188_1065.2559:user/release-keys
 #vendor/lib/hw/keystore.tegra.so
 
-# LBH - from google/tango/yellowstone:4.4.2/KOT49H.161129/161129002:user/release-keys
-bin/init_lbh.sh|990fc266daddf2f801f690cc08401b22362b2d49
+# LBH
+bin/init_lbh.sh
 
-# Media
-vendor/lib/libnvmm.so
-vendor/lib/libnvmm_audio.so
-vendor/lib/libnvmm_camera_v3.so|121a75953898fdde089966f1780a45d467736576
-vendor/lib/libnvmm_contentpipe.so
-vendor/lib/libnvmm_msaudio.so
-vendor/lib/libnvmm_parser.so
-vendor/lib/libnvmm_utils.so
-vendor/lib/libnvmm_writer.so
-vendor/lib/libnvmmlite.so
-vendor/lib/libnvmmlite_audio.so
-vendor/lib/libnvmmlite_image.so
-vendor/lib/libnvmmlite_utils.so
-vendor/lib/libnvmmlite_video.so|1891b9fa7e3c7ff2fa39274919957725a8919da7
-vendor/lib/libnvodm_imager.so
-vendor/lib/libnvomx.so
-vendor/lib/libnvomxadaptor.so
-vendor/lib/libnvomxilclient.so
-vendor/lib/libnvparser.so
-vendor/lib/libphs.so
+# Media - from nvidia/wx_un_do/shieldtablet:7.0/NRD90M/1928188_1065.2559:user/release-keys
+vendor/lib/libnvmm_msaudio.so|94d7a84d5a0cada741044a019d1a4e33eb3886da
 
-# NFC - from google/tango/yellowstone:4.4.2/KOT49H.161129/161129002:user/release-keys
-vendor/firmware/bcm43341/BCM43341NFCB0_002.001.009.0031.0059_Generic_I2C_NCD_Signed_configdata.ncd|bb4b2c443e80ae2c70b1d8720851e87d7e7fdbfd
-vendor/firmware/bcm43341/BCM43341NFCB0_002.001.009.0031.0059_Generic_PreI2C_NCD_Signed_configdata.._.ncd|236d43393c89eff5e04ac41d90b9d728e6d78ee7
+# Media - from nv-tegra rel-24-uda-r1.2-partner (shieldtablet)
+vendor/lib/libnvmm.so|a609706199f23ee1982dbf72b5d41bba628bdd51
+vendor/lib/libnvmm_audio.so|9f6ce7c864aad4f9e7c3c58ebc14767d4b7d3c0a
+vendor/lib/libnvmm_contentpipe.so|7767d627a005f98aa26423c34f8913ed165363fb
+vendor/lib/libnvmm_parser.so|88c7a84d681c9073593ecb8ee2df7e18c452f91c
+vendor/lib/libnvmm_utils.so|892a28ef0ad6ba8ef7cd466e70aac2047ff48e43
+vendor/lib/libnvmm_writer.so|e416160e0955223d131a8ccbecd17e8795621242
+vendor/lib/libnvmmlite.so|f0c5d198a054a9b2087c4158e61520a48179e55f
+vendor/lib/libnvmmlite_audio.so|a25772866a7cf3419e16af71cb2d758be87a67ad
+vendor/lib/libnvmmlite_image.so|f418c87576581e4f7385d4772aaa6b2bcd8077bd
+vendor/lib/libnvmmlite_utils.so|596c5a2de2d97fb0f2e771d644f9c86a3edb3993
+vendor/lib/libnvmmlite_video.so|0af30221f0599dea4f9c1190c36bc7dc9ed8764a
+vendor/lib/libnvodm_imager.so|e7355ff25f6d769631831ed292b3bdc9171e37a1
+vendor/lib/libnvomx.so|744330795245e4c366d382d747d408958156d28d
+vendor/lib/libnvomxadaptor.so|6b3743f03665ed4361620c915d2ed5999641ad10
+vendor/lib/libnvomxilclient.so|2815c32718594079f31cde4491588fd6cbb1b63d
+vendor/lib/libnvparser.so|2baa0971552ca7e69fc9379b47dd99610cbc3229
+vendor/lib/libphs.so|187dc9ddd3b4d5cbb069b6f9e58e0f8545b5b9df
 
-# NVOS
--vendor/lib/libnvos.so
+# NFC
+vendor/firmware/bcm43341/BCM43341NFCB0_002.001.009.0031.0059_Generic_I2C_NCD_Signed_configdata.ncd
+vendor/firmware/bcm43341/BCM43341NFCB0_002.001.009.0031.0059_Generic_PreI2C_NCD_Signed_configdata.._.ncd
 
-# RIL (Icera)
-vendor/bin/crash-check-arm
-vendor/bin/downloader
-vendor/bin/icera-crashlogs
-vendor/bin/icera-feedback
-vendor/bin/icera-loader
-vendor/bin/icera-switcherd
-vendor/bin/icera_log_serial_arm
-vendor/bin/modemnic
-vendor/lib/libril-icera.so
+# NVOS - from nv-tegra rel-24-uda-r1.2-partner (shieldtablet)
+-vendor/lib/libnvos.so|7f375f1de6ddbfa1df78956b3174366773e3f378
 
-# RIL Firmware (Icera) - from google/tango/yellowstone:4.4.2/KOT49H.161129/161129002:user/release-keys
-etc/ril_atc.config|89f6a756dcbf3080d65b9c60fcc3e20f87390f07
-vendor/firmware/icera/loader.wrapped|6d5666cf45d98045c294704e144f09219f59f265
-vendor/firmware/icera/modem.wrapped|fee97b50a560c15e33a67deda1943451564ffda5
-vendor/firmware/icera/nvidia-e1729-nala/productConfig.bin|8f437f12b6033bd07e774a26b8ce33114f01fdbc
-vendor/firmware/icera/nvidia-e1729/productConfig.bin|1564b82fc3f1d8b8bd13b7e37cfe13f3516cc320
-vendor/firmware/icera/secondary_boot.wrapped|06e78fab9f1e60b9fb1364692bb42da0bc7dc22a
+# RIL (Icera) - from nvidia/wx_un_do/shieldtablet:7.0/NRD90M/1928188_1065.2559:user/release-keys
+vendor/bin/crash-check-arm|177ce9dfb914a6c1bb11199268fcbdceab19156c
+vendor/bin/icera-feedback|976606a8ff57a98df3006e032b0f9a232eed0b49
+vendor/bin/icera-loader|4bcaf6169a362beca016d4fa3e5bfedeb48fd060
+vendor/bin/icera_log_serial_arm|8417e662edeced3dff30d4b7e2cd600b6690ea11
+vendor/bin/modemnic|afa0d1dff70b917f5ec84cdadf72147e7c4faa13
 
-# Sensor - from google/tango/yellowstone:4.4.2/KOT49H.161129/161129002:user/release-keys
-bin/sensorhubd|3494b64c19a93aa1ca4ca1460782ccf92c6858bf
-bin/sh_updater|0b0eb24e0c22048aebcb5f6a83dcf380651c89d5
-lib/hw/sensors.tegra.so:lib/sensors.tegra.so|7e2d3f6b18bf70beedff84a3f97009e92e360fc8
-lib/libmplmpu.so|be2de3f4e011f4f1263cfcb7f324df45735146aa|72f146d090692fcbe2ed5dbce51ea15d9d8ed46d
-lib/libsensors.base.so|f74a481a6b948e1b303b8c4e3a66f02d3f540b0f
-lib/libsensors.iio.lights.so|45164b3dc66b10be6d722b2adc3fbca94da76373
-vendor/indelible/sensor_hub_tgt.bin|4436c7ca9ab439b3ac7ff6ed3005e896ef780758
+# RIL (Icera) - from nv-tegra rel-24-uda-r1.2-partner (shieldtablet)
+vendor/bin/downloader|f17d7cc2596105465a99e790917baf656c16033c
+vendor/bin/icera-crashlogs|49a3c509a02a2a045ada97276e497f40d4e5bbe1
+vendor/bin/icera-switcherd|739659c62acb159191efb1340d469747c4e13648
+vendor/lib/libril-icera.so|07f42e5a2dd4da3971f81c8cd708d8c377994f79
 
-# Tango - from google/tango/yellowstone:4.4.2/KOT49H.161129/161129002:user/release-keys
+# RIL Firmware (Icera)
+etc/ril_atc.config
+vendor/firmware/icera/nvidia-e1729-nala/productConfig.bin
+vendor/firmware/icera/nvidia-e1729/productConfig.bin
+vendor/firmware/icera/loader.wrapped
+vendor/firmware/icera/modem.wrapped
+vendor/firmware/icera/secondary_boot.wrapped
+
+# Sensor
+bin/sensorhubd
+bin/sh_updater
+lib/hw/sensors.tegra.so:lib/sensors.tegra.so
+lib/libmplmpu.so
+lib/libsensors.base.so
+lib/libsensors.iio.lights.so
+vendor/indelible/sensor_hub_tgt.bin
+
+# Tango
 #-app/TangoCore.apk:app/TangoCore/TangoCore.apk
 #-app/TangoDiscovery.apk:app/TangoDiscovery/TangoDiscovery.apk
 #bin/tango_service
-framework/libtango_device.jar|b4d01515a5c5a23028695ef11a0fae381b690f95
-framework/libtango_device2.jar|b4d01515a5c5a23028695ef11a0fae381b690f95
-lib/libtango_client_api.so.0:lib/libtango_client_api.so|b2855ee427d01e89813127498fd928c75225b59b
-lib/libtango_client_api.so.0|b2855ee427d01e89813127498fd928c75225b59b
-lib/libtango_core.so|77f92571f637a1713fa088a8cab5c946c0a6dace
-lib/libtango_hal.so|693dddd4ae7b332ef3e49fd06958043ee2e8da8d
-lib/libtango_hal_grosbag.so|54c025a14be7d9fc6f0d6bc439d486f947450680
-lib/libtango_navigation_service.so|d36b5d298a641a6f21c59ae62d7b697e8bfef4b4
-lib/libtango_service_library.so|0566461529977cafafdaf689deb776173101278e
-lib/libtango_utility_lib.so|95f833680fe39018bbca83d27348b9c75be0f5bc
-lib/libtango_ux_internal_support_library.so|f396e2035289453d974c132593e35c2aa31b56c4
+framework/libtango_device.jar
+framework/libtango_device2.jar
+lib/libtango_client_api.so.0:lib/libtango_client_api.so
+lib/libtango_client_api.so.0
+lib/libtango_core.so
+lib/libtango_hal.so
+lib/libtango_hal_grosbag.so
+lib/libtango_navigation_service.so
+lib/libtango_service_library.so
+lib/libtango_utility_lib.so
+lib/libtango_ux_internal_support_library.so
 
-# Touchscreen (Raydium) - from google/tango/yellowstone:4.4.2/KOT49H.161129/161129002:user/release-keys
-bin/rm_ts_server|aafc5d4e8bcba841b601ff81b26afee250083668
-lib/hw/ts.default.so|a486122138ccc7dd95275e46269a7ce7c1f0e7e3
-lib/librm31080.so|1cdcb8e675ad7772940bb8acb122368728c8891e
-lib/librm_ts_service.so|39b8aa8eeabd53d2e56decedb22f61da3ea2bbd5
-lib/para_10_02_00_10.so|939e023f0f49af3b98b797b6f004b46e570db48b
-lib/para_10_02_00_20.so|31e169522727f791c47e5f19001bd640dac75623
-lib/para_10_02_00_b0.so|0fe8c2d65cf0010982419a8e48af7335547e81b6
-lib/para_10_03_00_10.so|93de20b4333692858ef18d494cd6f659bce011a9
-lib/para_10_03_00_20.so|96ce20d4f4f9965ee19fc4fe0eadfe7cb38ca45b
-lib/para_10_03_00_b0.so|a4861b5a84bf690a1a939a0b22bcafeacfe27521
-lib/para_10_04_00_10.so|78a684c062a11d94966c3b4a55e2e00876a5051a
-lib/para_10_04_00_20.so|9fc2295c31712a97ac3d50895e1fd35d731a54d2
-lib/para_10_04_00_b0.so|093011127a9fdcb817c56c5874d9039387fce31e
-lib/para_10_04_00_c0.so|698509c86d74b96b101b379b7d70bd71de4b1da1
-lib/para_10_05_00_c0.so|d29853d5ef5ab11f9e5af1c9c328950d621aed60
-lib/para_10_06_00_b0.so|73d2ce389e6933420c9e5fc6f2f1358a43fea50e
-lib/para_10_07_00_b0.so|643c2e026d75cb58370a3b2b214d8bc51407a43f
-lib/para_10_08_00_10.so|5a130b78e1b31b38690f9d8838a2e5c652c7f70f
-lib/para_10_08_00_20.so|e6633937a2f89727f38e4c2bd33a0de59ee672a8
-lib/para_10_08_00_b0.so|291451090027753348c018ac6aa2185d6ad94c09
-lib/para_10_09_00_c0.so|f3538b3a8d81d7d1e278e0ebf5a5d84bc7e73d63
-lib/para_10_09_01_c0.so|7ea7691a4c7ba92d33dd4c70b6fbda2b6ae783b2
-lib/para_10_09_02_c0.so|a4f54d449c210f6462a790d60e18b8aa337ce512
-lib/para_10_0A_00_b0.so|61443486d358f9d9e11fb3b2fe7dfee7841c47a7
-lib/para_12_01_00_a0.so|7154f3582821cd879507b5104faa520cea28834a
-lib/para_12_01_01_a0.so|2b314fcd3760e3c7015f6f46a33e917e26214d97
-lib/para_12_01_02_a0.so|918e0e20185c87fdc6fbfc175389b694fc221922
-lib/para_12_01_03_a0.so|02a3e8bffd92d6389c2dac6ed15fbc8a63a3e7d8
+# Touchscreen (Raydium)
+bin/rm_ts_server
+lib/hw/ts.default.so
+lib/librm31080.so
+lib/librm_ts_service.so
+lib/para_10_02_00_10.so
+lib/para_10_02_00_20.so
+lib/para_10_02_00_b0.so
+lib/para_10_03_00_10.so
+lib/para_10_03_00_20.so
+lib/para_10_03_00_b0.so
+lib/para_10_04_00_10.so
+lib/para_10_04_00_20.so
+lib/para_10_04_00_b0.so
+lib/para_10_04_00_c0.so
+lib/para_10_05_00_c0.so
+lib/para_10_06_00_b0.so
+lib/para_10_07_00_b0.so
+lib/para_10_08_00_10.so
+lib/para_10_08_00_20.so
+lib/para_10_08_00_b0.so
+lib/para_10_09_00_c0.so
+lib/para_10_09_01_c0.so
+lib/para_10_09_02_c0.so
+lib/para_10_0A_00_b0.so
+lib/para_12_01_00_a0.so
+lib/para_12_01_01_a0.so
+lib/para_12_01_02_a0.so
+lib/para_12_01_03_a0.so
 
-# Trusted Little Kernel
-vendor/bin/hdcp_test
-vendor/bin/tlk_daemon
-vendor/bin/tsechdcp_test 
-vendor/lib/libnvcap.so
-vendor/lib/libnvcapclk.so
-vendor/lib/libnvhdcp.so
-vendor/lib/libnvhrcv.so
-vendor/lib/libnvtestresults.so
-vendor/lib/libnvtsecmpeg2ts.so 
-vendor/lib/libstagefright_hdcp.so
-vendor/lib/libtlk_secure_hdcp_up.so 
-vendor/lib/libtsec_wrapper.so
-vendor/lib/libtsechdcp.so
+# Trusted Little Kernel - from nvidia/wx_un_do/shieldtablet:7.0/NRD90M/1928188_1065.2559:user/release-keys
+vendor/bin/hdcp_test|f50bf89125a3ff49888f5278043402ceb4229a7b
+vendor/bin/run_ss_status.sh|eb6812277b1fac1e0ac977fefbeca41676d4da2e
+vendor/bin/ss_status|d9d2e56a345c2cf299a14d89a8f9a48f62686b45
+vendor/bin/tlk_daemon|0a3a5056116079f4190b79540849b781965de3a9
+vendor/bin/tsechdcp_test|394ebb7bea9823eb14356487e6e4a781a1f844cc
+vendor/lib/libnvcap.so|22d98e48697b78b65d04a737634928732482e5b6
+vendor/lib/libnvcapclk.so|048203fcc4591952a7076f77655c005e4973acac
+vendor/lib/libnvhdcp.so|77690fe70703086724759652cc75ffde1de2d1d0
+vendor/lib/libnvhrcv.so|66371a1f568591605495d4d815b41312ed35f8f3
+vendor/lib/libnvtestresults.so|ccd69caa73db6f4931da0e9cbf9f21563a6ba365
+vendor/lib/libnvtsecmpeg2ts.so|ae155fc7c65f843d77fb775e84ca6fd2bc5f9806
+vendor/lib/libstagefright_hdcp.so|8ab4e84a064e47447ee338338d2ac61dd4afd12d
+vendor/lib/libtlk_secure_hdcp_up.so|f132f9692984c866c5955fd1db26e11e287a9246
+vendor/lib/libtsec_wrapper.so|bcbfc12395bd1ad2f0f7df64282ff6dbb2f4b200
+vendor/lib/libtsechdcp.so|aa89c2c6bc659aa1777d8273a9778342c0e04476
 
-# Unified Scaling Service
-vendor/bin/ussrd
-vendor/lib/libaffinitydaemon.so
-vendor/lib/libgov_boot.so
-vendor/lib/libgov_camera.so
-vendor/lib/libgov_force.so
-vendor/lib/libgov_generic.so
-vendor/lib/libgov_gpucompute.so
-vendor/lib/libgov_graphics.so
-vendor/lib/libgov_il.so
-vendor/lib/libgov_spincircle.so
-vendor/lib/libgov_tbc.so
-vendor/lib/libgov_ui.so
-vendor/lib/libussrd.so
+# Unified Scaling Service - from nvidia/wx_un_do/shieldtablet:7.0/NRD90M/1928188_1065.2559:user/release-keys
+vendor/bin/ussrd|c301efca087bea200a680fe5eb3c2edae32abf31
+vendor/lib/libaffinitydaemon.so|0fd25712bd43498b55fd56e0ee68356064cf6698
+vendor/lib/libgov_boot.so|1102f17f6da48bb779d325a21a21a9d58fe25d0e
+vendor/lib/libgov_camera.so|72e8fbccfb902a76272c73b1b3076eb275b7d273
+vendor/lib/libgov_force.so|2a72246841436b54514e5c7c574e6b3bb15c2787
+vendor/lib/libgov_generic.so|922b58fcc4a3b61c9e1a1b95b41a2d1f704cd361
+vendor/lib/libgov_gpucompute.so|cfa66c69ce3438512b7a75a325d4651509c1babf
+vendor/lib/libgov_graphics.so|1029b57e7390bd93b7d76285dfde9487e52edb05
+vendor/lib/libgov_il.so|c02a02d04a1e948abfc8ca4f990b47192a4259f7
+vendor/lib/libgov_spincircle.so|4831d5d3ca447bbe5a77b8ff9a4d73242b8f6e16
+vendor/lib/libgov_tbc.so|2cbc6f5073f2a684820b7ab077fababb95c2ac03
+vendor/lib/libgov_ui.so|d3a7193943b298bbbc3149bd8f039cd95dc4f6f5
+vendor/lib/libussrd.so|13d19fb41b254488670dfeae35b50a549f16fb3e
 
-# USB firmware
-etc/firmware/tegra12x_xusb_firmware
+# USB firmware - from nvidia/wx_un_do/shieldtablet:7.0/NRD90M/1928188_1065.2559:user/release-keys
+etc/firmware/tegra12x_xusb_firmware|dc4ba731b4f7b486b3a39837ad060091057d1306
 
-# Wi-Fi - from google/tango/yellowstone:4.4.2/KOT49H.161129/161129002:user/release-keys
-etc/nvram_43341_rev4.txt|819ccacd96af1c3158495e2102c2185fa751de71
+# Wi-Fi
+etc/nvram_43341_rev4.txt
 
-# Wi-Fi Firmware - from google/tango/yellowstone:4.4.2/KOT49H.161129/161129002:user/release-keys
-vendor/firmware/bcm43341/fw_bcmdhd.bin|51f3d575021917e26f34d7b0a71d9c587ab13a68
-vendor/firmware/bcm43341/fw_bcmdhd_a0.bin|1547d2868c14c7001e8b01c93d2c38649611c94a
-vendor/firmware/bcm43341/fw_bcmdhd_apsta.bin|51f3d575021917e26f34d7b0a71d9c587ab13a68
-vendor/firmware/bcm43341/fw_bcmdhd_p2p.bin|51f3d575021917e26f34d7b0a71d9c587ab13a68
+# Wi-Fi Firmware
+vendor/firmware/bcm43341/fw_bcmdhd.bin
+vendor/firmware/bcm43341/fw_bcmdhd_a0.bin
+vendor/firmware/bcm43341/fw_bcmdhd_apsta.bin
+vendor/firmware/bcm43341/fw_bcmdhd_p2p.bin
 
-# Widevine
-vendor/lib/mediadrm/libwvdrmengine.so
-vendor/lib/libWVStreamControlAPI_L1.so
-vendor/lib/libwvm.so
+# Widevine - from nvidia/wx_un_do/shieldtablet:7.0/NRD90M/1928188_1065.2559:user/release-keys
+vendor/lib/mediadrm/libwvdrmengine.so|90f4c7fcb3197f4465c9e661a5c417aab00df39b
+vendor/lib/libWVStreamControlAPI_L1.so|6b28492ac55b9a3d86993343cf2c8b55240b3420|7cf9841769b463ec56129404ae27962eef9b0f7c
+vendor/lib/libwvm.so|589fd9df70309d71d5745498eb1a88f2670225cc

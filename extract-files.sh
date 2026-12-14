@@ -44,6 +44,9 @@ PATCHELF_0_18="${PATCHELF_0_18:-patchelf}"
 
 function blob_fixup() {
     case "${1}" in
+        lib/libmplmpu.so)
+            grep -q libw.so "${2}" || "${PATCHELF_0_18}" --replace-needed libm.so libw.so "${2}"
+            ;;
         vendor/lib/camera-kk/camera.tegra.so)
             "${PATCHELF_0_18}" --replace-needed libcamera_client.so libshim_camera.so "${2}"
             "${PATCHELF_0_18}" --remove-needed libcameraservice.so --remove-needed libmedia.so "${2}"
@@ -64,7 +67,6 @@ function blob_fixup() {
 setup_vendor "$DEVICE" "$VENDOR" "$LINEAGE_ROOT" false "$CLEAN_VENDOR"
 
 extract "$MY_DIR"/proprietary-files.txt "$SRC" "$SECTION"
-extract "$MY_DIR"/proprietary-files_yellowstone.txt "$SRC" "$SECTION"
 
 BLOB_ROOT="$LINEAGE_ROOT"/vendor/"$VENDOR"/"$DEVICE"/proprietary
 

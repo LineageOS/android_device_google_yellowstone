@@ -1,0 +1,8 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# The NVIDIA GL driver tries execmem for its fast conversion paths and
+# falls back when denied; system_server may never have execmem.
+dontaudit system_server self:process execmem;

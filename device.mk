@@ -193,7 +193,8 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     libs \
     libcutils_shim \
-    libshim_zw
+    libshim_zw \
+    libw
 
 # System Properties
 -include $(LOCAL_PATH)/system_prop.mk

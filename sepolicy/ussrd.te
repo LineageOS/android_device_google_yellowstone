@@ -1,5 +1,7 @@
+#
 # SPDX-FileCopyrightText: The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
+#
 
 # NVIDIA performance hint service
 type ussrd, domain;

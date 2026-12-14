@@ -1,5 +1,7 @@
+#
 # SPDX-FileCopyrightText: The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
+#
 
 # tlk_daemon: secure storage for the Trusted Little Kernel
 allow tee self:capability { setuid setgid };

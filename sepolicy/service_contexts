@@ -1,5 +1,7 @@
+#
 # SPDX-FileCopyrightText: The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
+#
 
 android.display.hwcomposer    u:object_r:hwcomposer_service:s0
 raydium.ts_service            u:object_r:touch_service:s0

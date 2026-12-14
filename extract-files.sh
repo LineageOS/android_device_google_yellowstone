@@ -44,7 +44,7 @@ PATCHELF_0_18="${PATCHELF_0_18:-patchelf}"
 
 function blob_fixup() {
     case "${1}" in
-        lib/libmplmpu.so)
+        lib/libmplmpu.so|vendor/lib/libnvcamerahdr_v3.so)
             grep -q libw.so "${2}" || "${PATCHELF_0_18}" --replace-needed libm.so libw.so "${2}"
             ;;
         vendor/lib/camera-kk/camera.tegra.so)

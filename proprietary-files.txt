@@ -7,10 +7,8 @@ vendor/lib/libnvaudiofx.so|e451486f04e222ec6befaa48f818851df25b08de
 vendor/lib/libnvoice.so|d5bd167a6c58611ae3e03eb6464eaea3510fb0e4
 vendor/lib/libnvvisualizer.so|e29fab130db68939087535cb00a5a22deb053068
 
-# Bluetooth - from google/tango/yellowstone:4.4.2/KOT49H/140829D:user/release-keys
-
-# Bluetooth - from a later yellowstone build
-vendor/firmware/bcm43341.hcd|8d67159f836744318a57f215c85952cd515cd6df
+# Bluetooth - from google/tango/yellowstone:4.4.2/KOT49H.161129/161129002:user/release-keys
+etc/firmware/BCM43341B0_002.001.014.0122.0135.hcd:vendor/firmware/bcm43341.hcd|8d67159f836744318a57f215c85952cd515cd6df
 
 # Camera
 vendor/lib/libnvcamerautils.so|d0db12dfc858297decc57afdbdd975a80ff7c36d
@@ -18,53 +16,53 @@ vendor/lib/libnvcamlog.so
 vendor/lib/libopencv24_tegra.so|b3cf0dcecb5dcbb09b831b58892a825fe2c80bd4
 vendor/lib/libtbb.so|82c5963d11f4a939139b86fcd21f799eb7202ab2
 
-# Camera - from google/tango/yellowstone:4.4.2/KOT49H/140829D:user/release-keys
-lib/hw/camera.tegra.so:vendor/lib/camera-kk/camera.tegra.so|f77f2c40b3b7637736f7e761ae7d558bd397ec7b|0617c70f8016066a48b1949c5853444efe6146ab
-lib/libcamera_metadata.so:vendor/lib/camera-kk/libcamera_metadata.so|25fdb071f310e8ae15d8d6fedc7c99567220eb5b
-lib/libcxsparse.so:vendor/lib/camera-kk/libcxsparse.so|0b8816fdd3a3e22f5afaf777d8436c96cfd27746
-lib/libjpegnv.so:vendor/lib/camera-kk/libjpegnv.so|20d2baa1c44a8c3d3953d92b3decf0ce1b96b10e
+# Camera - from google/tango/yellowstone:4.4.2/KOT49H.161129/161129002:user/release-keys
+lib/hw/camera.tegra.so:vendor/lib/camera-kk/camera.tegra.so|046b106469ab7c4fe5afc0988cdd56438de6e8b9|494a91caf128058633b54bbf252b7695bd5a8efc
+lib/libcamera_metadata.so:vendor/lib/camera-kk/libcamera_metadata.so|ec091a6a6e956bc7f6b96eef5fbced27cf3a02e4
+lib/libcxsparse.so:vendor/lib/camera-kk/libcxsparse.so|ed0100d1d36037dfaca55c2a549f581947448c0d
+lib/libcxsparse.so|ed0100d1d36037dfaca55c2a549f581947448c0d
+lib/libjpegnv.so:vendor/lib/camera-kk/libjpegnv.so|2344fbc4d761492cc2bc02a5cab46d9a3d7153c0
+lib/libjpegnv.so|2344fbc4d761492cc2bc02a5cab46d9a3d7153c0
 lib/libopencv24_tegra.so:vendor/lib/camera-kk/libopencv24_tegra.so|05c81243417a53352f74d23ef72d79a9b1bc1fa0
-lib/libpowerservice_client.so|365ae4ce7c40616413ae49cad1a367b958ab8159
 lib/libpowerservice_client.so:vendor/lib/camera-kk/libpowerservice_client.so|365ae4ce7c40616413ae49cad1a367b958ab8159
-lib/libtbb.so:vendor/lib/camera-kk/libtbb.so|1e8965a4a08b7eb139d9ca0e89f14c3cf81fdf0f
-vendor/lib/libardrv_dynamic.so|262a05b9fba70ecfc8598a23cf013554cf68df5b
+lib/libpowerservice_client.so|365ae4ce7c40616413ae49cad1a367b958ab8159
+lib/libtbb.so:vendor/lib/camera-kk/libtbb.so|2f356a8cff9a3172731cb484a58a61b5a6e311eb
 vendor/lib/libardrv_dynamic.so:vendor/lib/camera-kk/libardrv_dynamic.so|262a05b9fba70ecfc8598a23cf013554cf68df5b
-vendor/lib/libcuda.so:vendor/lib/camera-kk/libcuda.so|1781aa0c13d7c4a7e84eca1feb60cbc75a419a90
-vendor/lib/libfcamdng.so:vendor/lib/camera-kk/libfcamdng.so|593f0fe2ce687923b011fe26bc001bae9b2d7719
-vendor/lib/libnvavp.so:vendor/lib/camera-kk/libnvavp.so|c1ddb61369adf4c2bb00fd19e927ea8522050da2
-vendor/lib/libnvcam_imageencoder.so|454b3bd94f2d882e684b49e2d026434d5c152bc1
+vendor/lib/libardrv_dynamic.so|262a05b9fba70ecfc8598a23cf013554cf68df5b
+vendor/lib/libcuda.so:vendor/lib/camera-kk/libcuda.so|34ff9bed0db2470b202f98fe0b4250555cdd846f
+vendor/lib/libfcamdng.so:vendor/lib/camera-kk/libfcamdng.so|467605f1c0dfbe079ae7c462841b2afb4590af49
+vendor/lib/libnvavp.so:vendor/lib/camera-kk/libnvavp.so|b21e7db26b233406ce056c2ce7e36fd1f2c5c986
 vendor/lib/libnvcam_imageencoder.so:vendor/lib/camera-kk/libnvcam_imageencoder.so|454b3bd94f2d882e684b49e2d026434d5c152bc1
-vendor/lib/libnvcamerahdr.so:vendor/lib/camera-kk/libnvcamerahdr.so|31b0ae50ad34a5ef9d2b8546a697aca6abbc092f
-vendor/lib/libnvcamerahdr_v3.so:vendor/lib/camera-kk/libnvcamerahdr_v3.so|2b8c21bf6847f905f6a97f29777e39dc11bbca25
+vendor/lib/libnvcam_imageencoder.so|454b3bd94f2d882e684b49e2d026434d5c152bc1
+vendor/lib/libnvcamerahdr.so:vendor/lib/camera-kk/libnvcamerahdr.so|7a728b477c019104e7078a98629abf58c777a400
+vendor/lib/libnvcamerahdr.so|7a728b477c019104e7078a98629abf58c777a400
+vendor/lib/libnvcamerahdr_v3.so:vendor/lib/camera-kk/libnvcamerahdr_v3.so|c1de36f2200467b9964677fd81cfac33fda269ef
+vendor/lib/libnvcamerahdr_v3.so|c1de36f2200467b9964677fd81cfac33fda269ef|976f8252dfbd152f19cb9944af30d305991d1068
+vendor/lib/libnvcameratools.so|6d27015695dd08228d286dd1ce8426d16b84dc9e
 vendor/lib/libnvcms.so:vendor/lib/camera-kk/libnvcms.so|21cd9d80c959728e1f952200af78505a081d115a
 vendor/lib/libnvcontrol_jni.so|7a05868d33c455dfdf5973882bb380d593a8c2f5
 vendor/lib/libnvddk_2d_v2.so:vendor/lib/camera-kk/libnvddk_2d_v2.so|21238ad8ed31f64a02e0149bebbc519bd9d8b2c2
 vendor/lib/libnvddk_vic.so:vendor/lib/camera-kk/libnvddk_vic.so|7647dd0bbb45b912db9e635f6f3715c9883ded3b
 vendor/lib/libnvfusebypass.so:vendor/lib/camera-kk/libnvfusebypass.so|adf92f47ec2d0aa2895c7c0e3fd3616f47188eb6
-vendor/lib/libnvgr.so:vendor/lib/camera-kk/libnvgr.so|d2760f025da47ab7fe0a3c0a31252139a449e1b0|1b7b6cc5343e8fd46b7fddda466f16f0d66c92a2
-vendor/lib/libnvisp_v3.so:vendor/lib/camera-kk/libnvisp_v3.so|195402c06dca8661419d525b7089fee4e9e62d82
+vendor/lib/libnvgr.so:vendor/lib/camera-kk/libnvgr.so|66ad598f4b4cc97635fa091b620dbff393fcb3cc|53a2371eeaac99d1cde6f8760ae4c67ec2a70636
+vendor/lib/libnvisp_v3.so:vendor/lib/camera-kk/libnvisp_v3.so|b58f3d6fbbcf638ec5cd9a3a8f92196c93c2ca90
+vendor/lib/libnvisp_v3.so|b58f3d6fbbcf638ec5cd9a3a8f92196c93c2ca90
 vendor/lib/libnvmm.so:vendor/lib/camera-kk/libnvmm.so|e129a37cb791a12e7ec1e8e744e1efecec238ba2
-vendor/lib/libnvmm_camera_v3.so:vendor/lib/camera-kk/libnvmm_camera_v3.so|bdd8e6c75b33a3afeb4dc448394bf178704b1b7b|55e6c6c30b13c2e1801af60930fba25ecc247eb6
-vendor/lib/libnvmm_utils.so:vendor/lib/camera-kk/libnvmm_utils.so|b226ac1cc2eaa4aa579ced86974b90c25b63910d
-vendor/lib/libnvodm_imager.so:vendor/lib/camera-kk/libnvodm_imager.so|59e4c663624e3f1d18cda0daa1348c9c9c252e1b
-vendor/lib/libnvodm_query.so:vendor/lib/camera-kk/libnvodm_query.so|79ff011aeb174dde1d633f162781360377eb8054
-vendor/lib/libnvos.so:vendor/lib/camera-kk/libnvos.so|78b699675ddc6cc6c20a66790fac8e00a9fff33d|bbe9d34f6cce406b3c18bb9f64bf6208107feef0
-vendor/lib/libnvrm.so:vendor/lib/camera-kk/libnvrm.so|1be47553cd79bfd5dc62b80c6f27377e2d72d458
-vendor/lib/libnvrm_graphics.so:vendor/lib/camera-kk/libnvrm_graphics.so|6852473fbf1949de9fb09e1939059a851fc15380
-vendor/lib/libnvsm.so|86256b274bf1853e6cd51e68e074086916b89cb7
+vendor/lib/libnvmm_camera_v3.so:vendor/lib/camera-kk/libnvmm_camera_v3.so|a162dc0520b2d2cfcff82f7a95ef20316ed8f90b|bde7aed1b3316cfb671cc0d3ef34450c31a1c537
+vendor/lib/libnvmm_utils.so:vendor/lib/camera-kk/libnvmm_utils.so|40c2a28b014f2954bf1353b15dbd0acadd32b624
+vendor/lib/libnvodm_query.so:vendor/lib/camera-kk/libnvodm_query.so|917bceee629013e6f32873baff19ac0774e14d32
+vendor/lib/libnvos.so:vendor/lib/camera-kk/libnvos.so|4709a530d3ecfd450503e45bcae02ce3280b22fc|2719717c61f402ceda35a4adadd82ccf4c07b75d
+vendor/lib/libnvrm.so:vendor/lib/camera-kk/libnvrm.so|9de3b4ed43776908dae46285bb9453fd5e5384e0
+vendor/lib/libnvrm_graphics.so:vendor/lib/camera-kk/libnvrm_graphics.so|d4cd478fc6b3900c4cf9f19501fb86b0cd7fc72d
 vendor/lib/libnvsm.so:vendor/lib/camera-kk/libnvsm.so|86256b274bf1853e6cd51e68e074086916b89cb7
+vendor/lib/libnvsm.so|86256b274bf1853e6cd51e68e074086916b89cb7
 vendor/lib/libnvtvmr.so:vendor/lib/camera-kk/libnvtvmr.so|5eb29fcb8463b85f14388938ae80503b19707d69
-vendor/lib/libnvvicsi_v3.so:vendor/lib/camera-kk/libnvvicsi_v3.so|dbfb7107da881d61164880051a9c571e7457ab12
+vendor/lib/libnvvicsi_v3.so:vendor/lib/camera-kk/libnvvicsi_v3.so|879ea8947e1b4ecd8d42bc80f19fa849bca46818
 vendor/lib/libphs.so:vendor/lib/camera-kk/libphs.so|4a3e2718aa96a8d44e696824bb2413c458f3cdaf
 vendor/lib/libpowerservice.so|0d4faf5b9047a4228a2123452b42a2f2fe33a83e
 
-# Camera - from a later yellowstone build
-lib/libcxsparse.so|ed0100d1d36037dfaca55c2a549f581947448c0d
-lib/libjpegnv.so|2344fbc4d761492cc2bc02a5cab46d9a3d7153c0
-vendor/lib/libnvcamerahdr.so|7a728b477c019104e7078a98629abf58c777a400
-vendor/lib/libnvcamerahdr_v3.so|8d19a019c08112e3f249a134c41992b1e30116a7
-vendor/lib/libnvcameratools.so|6d27015695dd08228d286dd1ce8426d16b84dc9e
-vendor/lib/libnvisp_v3.so|b58f3d6fbbcf638ec5cd9a3a8f92196c93c2ca90
+# Camera - from google/tango/yellowstone:4.4.2/KOT49H/140829D:user/release-keys
+vendor/lib/libnvodm_imager.so:vendor/lib/camera-kk/libnvodm_imager.so|59e4c663624e3f1d18cda0daa1348c9c9c252e1b
 
 # GPS (Broadcom/MTK)
 vendor/bin/glgps_nvidiaTegra2android|15c853be84202969f2fb172ba5c8cf230c659615
@@ -125,7 +123,7 @@ etc/hdcpsrm/hdcp2xtest.srm
 # Keystore
 #vendor/lib/hw/keystore.tegra.so
 
-# LBH - from google/tango/yellowstone:4.4.2/KOT49H/140829D:user/release-keys
+# LBH - from google/tango/yellowstone:4.4.2/KOT49H.161129/161129002:user/release-keys
 bin/init_lbh.sh|990fc266daddf2f801f690cc08401b22362b2d49
 
 # Media
@@ -149,9 +147,7 @@ vendor/lib/libnvomxilclient.so
 vendor/lib/libnvparser.so
 vendor/lib/libphs.so
 
-# NFC - from google/tango/yellowstone:4.4.2/KOT49H/140829D:user/release-keys
-
-# NFC - from a later yellowstone build
+# NFC - from google/tango/yellowstone:4.4.2/KOT49H.161129/161129002:user/release-keys
 vendor/firmware/bcm43341/BCM43341NFCB0_002.001.009.0031.0059_Generic_I2C_NCD_Signed_configdata.ncd|bb4b2c443e80ae2c70b1d8720851e87d7e7fdbfd
 vendor/firmware/bcm43341/BCM43341NFCB0_002.001.009.0031.0059_Generic_PreI2C_NCD_Signed_configdata.._.ncd|236d43393c89eff5e04ac41d90b9d728e6d78ee7
 
@@ -169,34 +165,30 @@ vendor/bin/icera_log_serial_arm
 vendor/bin/modemnic
 vendor/lib/libril-icera.so
 
-# RIL Firmware (Icera) - from google/tango/yellowstone:4.4.2/KOT49H/140829D:user/release-keys
+# RIL Firmware (Icera) - from google/tango/yellowstone:4.4.2/KOT49H.161129/161129002:user/release-keys
 etc/ril_atc.config|89f6a756dcbf3080d65b9c60fcc3e20f87390f07
+vendor/firmware/icera/loader.wrapped|6d5666cf45d98045c294704e144f09219f59f265
+vendor/firmware/icera/modem.wrapped|fee97b50a560c15e33a67deda1943451564ffda5
 vendor/firmware/icera/nvidia-e1729-nala/productConfig.bin|8f437f12b6033bd07e774a26b8ce33114f01fdbc
-vendor/firmware/icera/nvidia-e1729/productConfig.bin|9bd0f5dc2ef59f4765f1efa6b99e69275ae87e34
-vendor/firmware/icera/loader.wrapped|6b6434e0d29c769b520ec6e69a8eb12db743c6c5
-vendor/firmware/icera/modem.wrapped|fd2665820cf5d49d0bd27fc12d82afc73e78b0a3
-vendor/firmware/icera/secondary_boot.wrapped|488d13a85cf50e6c7a7c6efabd9fa643783f6986
+vendor/firmware/icera/nvidia-e1729/productConfig.bin|1564b82fc3f1d8b8bd13b7e37cfe13f3516cc320
+vendor/firmware/icera/secondary_boot.wrapped|06e78fab9f1e60b9fb1364692bb42da0bc7dc22a
 
-# Sensor - from google/tango/yellowstone:4.4.2/KOT49H/140829D:user/release-keys
-lib/libmplmpu.so|be2de3f4e011f4f1263cfcb7f324df45735146aa|72f146d090692fcbe2ed5dbce51ea15d9d8ed46d
-lib/libsensors.base.so|752d922a78fcefb5cc24788bb9fecd3795ab7fc7
-lib/libsensors.iio.lights.so|43c05339935a63d03746edfc4402a77282ea8eef
-
-# Sensor - from a later yellowstone build
+# Sensor - from google/tango/yellowstone:4.4.2/KOT49H.161129/161129002:user/release-keys
 bin/sensorhubd|3494b64c19a93aa1ca4ca1460782ccf92c6858bf
 bin/sh_updater|0b0eb24e0c22048aebcb5f6a83dcf380651c89d5
-lib/sensors.tegra.so|7e2d3f6b18bf70beedff84a3f97009e92e360fc8
+lib/hw/sensors.tegra.so:lib/sensors.tegra.so|7e2d3f6b18bf70beedff84a3f97009e92e360fc8
+lib/libmplmpu.so|be2de3f4e011f4f1263cfcb7f324df45735146aa|72f146d090692fcbe2ed5dbce51ea15d9d8ed46d
+lib/libsensors.base.so|f74a481a6b948e1b303b8c4e3a66f02d3f540b0f
+lib/libsensors.iio.lights.so|45164b3dc66b10be6d722b2adc3fbca94da76373
 vendor/indelible/sensor_hub_tgt.bin|4436c7ca9ab439b3ac7ff6ed3005e896ef780758
 
-# Tango - from google/tango/yellowstone:4.4.2/KOT49H/140829D:user/release-keys
+# Tango - from google/tango/yellowstone:4.4.2/KOT49H.161129/161129002:user/release-keys
 #-app/TangoCore.apk:app/TangoCore/TangoCore.apk
 #-app/TangoDiscovery.apk:app/TangoDiscovery/TangoDiscovery.apk
 #bin/tango_service
 framework/libtango_device.jar|b4d01515a5c5a23028695ef11a0fae381b690f95
-
-# Tango - from a later yellowstone build
 framework/libtango_device2.jar|b4d01515a5c5a23028695ef11a0fae381b690f95
-lib/libtango_client_api.so|b2855ee427d01e89813127498fd928c75225b59b
+lib/libtango_client_api.so.0:lib/libtango_client_api.so|b2855ee427d01e89813127498fd928c75225b59b
 lib/libtango_client_api.so.0|b2855ee427d01e89813127498fd928c75225b59b
 lib/libtango_core.so|77f92571f637a1713fa088a8cab5c946c0a6dace
 lib/libtango_hal.so|693dddd4ae7b332ef3e49fd06958043ee2e8da8d
@@ -206,9 +198,10 @@ lib/libtango_service_library.so|0566461529977cafafdaf689deb776173101278e
 lib/libtango_utility_lib.so|95f833680fe39018bbca83d27348b9c75be0f5bc
 lib/libtango_ux_internal_support_library.so|f396e2035289453d974c132593e35c2aa31b56c4
 
-# Touchscreen (Raydium) - from google/tango/yellowstone:4.4.2/KOT49H/140829D:user/release-keys
+# Touchscreen (Raydium) - from google/tango/yellowstone:4.4.2/KOT49H.161129/161129002:user/release-keys
 bin/rm_ts_server|aafc5d4e8bcba841b601ff81b26afee250083668
 lib/hw/ts.default.so|a486122138ccc7dd95275e46269a7ce7c1f0e7e3
+lib/librm31080.so|1cdcb8e675ad7772940bb8acb122368728c8891e
 lib/librm_ts_service.so|39b8aa8eeabd53d2e56decedb22f61da3ea2bbd5
 lib/para_10_02_00_10.so|939e023f0f49af3b98b797b6f004b46e570db48b
 lib/para_10_02_00_20.so|31e169522727f791c47e5f19001bd640dac75623
@@ -230,9 +223,6 @@ lib/para_10_09_00_c0.so|f3538b3a8d81d7d1e278e0ebf5a5d84bc7e73d63
 lib/para_10_09_01_c0.so|7ea7691a4c7ba92d33dd4c70b6fbda2b6ae783b2
 lib/para_10_09_02_c0.so|a4f54d449c210f6462a790d60e18b8aa337ce512
 lib/para_10_0A_00_b0.so|61443486d358f9d9e11fb3b2fe7dfee7841c47a7
-
-# Touchscreen (Raydium) - from a later yellowstone build
-lib/librm31080.so|1cdcb8e675ad7772940bb8acb122368728c8891e
 lib/para_12_01_00_a0.so|7154f3582821cd879507b5104faa520cea28834a
 lib/para_12_01_01_a0.so|2b314fcd3760e3c7015f6f46a33e917e26214d97
 lib/para_12_01_02_a0.so|918e0e20185c87fdc6fbfc175389b694fc221922
@@ -271,10 +261,10 @@ vendor/lib/libussrd.so
 # USB firmware
 etc/firmware/tegra12x_xusb_firmware
 
-# Wi-Fi - from google/tango/yellowstone:4.4.2/KOT49H/140829D:user/release-keys
+# Wi-Fi - from google/tango/yellowstone:4.4.2/KOT49H.161129/161129002:user/release-keys
 etc/nvram_43341_rev4.txt|819ccacd96af1c3158495e2102c2185fa751de71
 
-# Wi-Fi Firmware - from google/tango/yellowstone:4.4.2/KOT49H/140829D:user/release-keys
+# Wi-Fi Firmware - from google/tango/yellowstone:4.4.2/KOT49H.161129/161129002:user/release-keys
 vendor/firmware/bcm43341/fw_bcmdhd.bin|51f3d575021917e26f34d7b0a71d9c587ab13a68
 vendor/firmware/bcm43341/fw_bcmdhd_a0.bin|1547d2868c14c7001e8b01c93d2c38649611c94a
 vendor/firmware/bcm43341/fw_bcmdhd_apsta.bin|51f3d575021917e26f34d7b0a71d9c587ab13a68

@@ -1,0 +1,22 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// Wraps the stock hwcomposer.tegra to close the framebuffer target
+// acquire fence it leaks in set().
+cc_library_shared {
+    name: "hwcomposer.yellowstone",
+    relative_install_path: "hw",
+    proprietary: true,
+    srcs: ["HwcWrapper.cpp"],
+    shared_libs: [
+        "libdl",
+        "liblog",
+    ],
+    header_libs: ["libhardware_headers"],
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+}

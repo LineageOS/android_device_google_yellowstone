@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52efbd92_7db71558",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 16185
+      },
+      "writtenOn": "2026-12-14T03:32:38Z",
+      "side": 1,
+      "message": "Aperture is not in 16, but I build it, and the overlay is harmless if it isn\u0027t installed.",
+      "revId": "4fbe1478ff6e11d21e724f5d9581712cb5e324a7",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}

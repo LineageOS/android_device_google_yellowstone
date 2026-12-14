@@ -9,3 +9,7 @@ allow tee rpmb_device:blk_file rw_file_perms;
 allow tee block_device:dir search;
 allow tee tlk_data_file:dir create_dir_perms;
 allow tee tlk_data_file:file create_file_perms;
+
+# ss_status: run_ss_status.sh queries secure storage status at boot
+allow tee { shell_exec toolbox_exec }:file rx_file_perms;
+allow tee { tee_exec toolbox_exec }:file execute_no_trans;

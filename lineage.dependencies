@@ -5,6 +5,6 @@
   },
   {
     "repository": "LineageOS/android_hardware_nvidia_libstagefrighthw",
-    "target_path": "hardware/nvidia/linbstagefrighthw"
+    "target_path": "hardware/nvidia/libstagefrighthw"
   }
-] 
+]

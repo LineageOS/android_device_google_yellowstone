@@ -139,6 +139,15 @@ on boot
     chown system system /sys/devices/system/cpu/cpufreq/interactive/above_hispeed_delay
     chown system system /sys/devices/system/cpu/cpufreq/interactive/timer_rate
     chown system system /sys/devices/system/cpu/cpufreq/interactive/boost_factor
+
+    # T124 balanced preset from hardware/nvidia/power
+    write /sys/devices/system/cpu/cpufreq/interactive/hispeed_freq 510000
+    write /sys/devices/system/cpu/cpufreq/interactive/target_loads "65 256000:75 510000:85"
+    write /sys/devices/system/cpu/cpufreq/interactive/above_hispeed_delay 19000
+    write /sys/devices/system/cpu/cpufreq/interactive/timer_rate 300000
+    write /sys/devices/system/cpu/cpufreq/interactive/boost_factor 0
+    write /sys/devices/system/cpu/cpufreq/interactive/min_sample_time 30000
+    write /sys/devices/system/cpu/cpufreq/interactive/go_hispeed_load 99
 	write /sys/devices/system/cpu/cpufreq/interactive/io_busy_threshold 50
 
     chown system system /sys/module/input_cfboost/parameters/boost_freq

@@ -1,5 +1,7 @@
-// SPDX-FileCopyrightText: The LineageOS Project
-// SPDX-License-Identifier: Apache-2.0
+/*
+ * SPDX-FileCopyrightText: The LineageOS Project
+ * SPDX-License-Identifier: Apache-2.0
+ */
 
 #define LOG_TAG "android.hardware.camera.provider@2.4-service.yellowstone"
 

@@ -1,5 +1,7 @@
+#
 # SPDX-FileCopyrightText: The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
+#
 
 # Block devices
 /dev/block/mmcblk0rpmb                            u:object_r:rpmb_device:s0

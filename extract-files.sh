@@ -46,8 +46,11 @@ PATCHELF_0_18="${PATCHELF_0_18:-patchelf}"
 
 function blob_fixup() {
     case "${1}" in
-        lib/libmplmpu.so|vendor/lib/libnvcamerahdr_v3.so)
-            grep -q libw.so "${2}" || "${PATCHELF_0_18}" --replace-needed libm.so libw.so "${2}"
+        lib/libmplmpu.so|lib/librm31080.so|lib/sensors.tegra.so|vendor/lib/camera-kk/camera.tegra.so|vendor/lib/camera-kk/libcuda.so|vendor/lib/camera-kk/libnvcamerahdr.so|vendor/lib/camera-kk/libnvcamerahdr_v3.so|vendor/lib/camera-kk/libnvddk_2d_v2.so|vendor/lib/camera-kk/libnvisp_v3.so|vendor/lib/camera-kk/libnvmm_camera_v3.so|vendor/lib/camera-kk/libnvmm_utils.so|vendor/lib/camera-kk/libnvodm_imager.so|vendor/lib/camera-kk/libnvos.so|vendor/lib/camera-kk/libopencv24_tegra.so|vendor/lib/egl/libEGL_tegra.so|vendor/lib/libWVStreamControlAPI_L1.so|vendor/lib/libcuda.so|vendor/lib/libglcore.so|vendor/lib/libnvcamerahdr.so|vendor/lib/libnvcamerahdr_v3.so|vendor/lib/libnvcameratools.so|vendor/lib/libnvglsi.so|vendor/lib/libnvisp_v3.so|vendor/lib/libnvmm_camera_v3.so|vendor/lib/libnvrmapi_tegra.so)
+            grep -q libw.so "${2}" || { sed -i -E 's/__aeabi_(ldivmod|uldivmod|d2lz|d2ulz|l2d|ul2d|f2lz|f2ulz|l2f|ul2f)\x00/s_aeabi_\1\x00/g' "${2}"; "${PATCHELF_0_18}" --add-needed libw.so "${2}"; }
+            ;;&
+        vendor/lib/libglcore.so)
+            grep -q haxprintf "${2}" || sed -i -e 's/libc\.so/libs.so/g' -e 's/\(pthread_create.\)libs\.so/\1libc.so/' -e 's/vsnprintf/haxprintf/g' -e 's/__haxprintf/__vsnprintf/g' "${2}"
             ;;
         vendor/lib/camera-kk/camera.tegra.so)
             "${PATCHELF_0_18}" --replace-needed libcamera_client.so libshim_camera.so "${2}"

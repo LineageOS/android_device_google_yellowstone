@@ -71,6 +71,9 @@ function blob_fixup() {
             grep -q nvos_shim_cond_timedwait "${2}" || "${PATCHELF_0_18}" --rename-dynamic-symbols <(echo 'pthread_cond_timedwait nvos_shim_cond_timedwait') "${2}"
             grep -q libshim_nvos.so "${2}" || "${PATCHELF_0_18}" --add-needed libshim_nvos.so "${2}"
             ;;
+        vendor/bin/glgps_nvidiaTegra2android)
+            grep -q libshim_gps.so "${2}" || "${PATCHELF_0_18}" --add-needed libshim_gps.so "${2}"
+            ;;
         vendor/lib/libnvRSDriver.so)
             grep -q libshim_ui.so "${2}" || "${PATCHELF_0_18}" --add-needed libshim_ui.so "${2}"
             ;;

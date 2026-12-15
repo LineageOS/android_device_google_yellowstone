@@ -187,22 +187,6 @@ lib/libsensors.base.so
 lib/libsensors.iio.lights.so
 vendor/indelible/sensor_hub_tgt.bin
 
-# Tango
-#-app/TangoCore.apk:app/TangoCore/TangoCore.apk
-#-app/TangoDiscovery.apk:app/TangoDiscovery/TangoDiscovery.apk
-#bin/tango_service
-framework/libtango_device.jar
-framework/libtango_device2.jar
-lib/libtango_client_api.so.0:lib/libtango_client_api.so
-lib/libtango_client_api.so.0
-lib/libtango_core.so
-lib/libtango_hal.so
-lib/libtango_hal_grosbag.so
-lib/libtango_navigation_service.so
-lib/libtango_service_library.so
-lib/libtango_utility_lib.so
-lib/libtango_ux_internal_support_library.so
-
 # Touchscreen (Raydium)
 bin/rm_ts_server
 lib/hw/ts.default.so

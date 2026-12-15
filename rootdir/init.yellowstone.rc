@@ -87,9 +87,3 @@ service sensorhubd /system/bin/sensorhubd
     user root
     # camera: /dev/sh_misc, which the camera HAL also writes
     group system camera
-
-# Tagno service
-service tango_service /system/bin/tango_service
-    class main
-    user root
-    group root

@@ -72,7 +72,11 @@ function blob_fixup() {
             grep -q libshim_nvos.so "${2}" || "${PATCHELF_0_18}" --add-needed libshim_nvos.so "${2}"
             ;;
         vendor/bin/glgps_nvidiaTegra2android)
+            grep -q libsensor.so "${2}" || "${PATCHELF_0_18}" --add-needed libsensor.so "${2}"
             grep -q libshim_gps.so "${2}" || "${PATCHELF_0_18}" --add-needed libshim_gps.so "${2}"
+            ;;
+        vendor/lib/libril-icera.so)
+            grep -q libcutils_shim.so "${2}" || "${PATCHELF_0_18}" --add-needed libcutils_shim.so "${2}"
             ;;
         vendor/lib/libnvRSDriver.so)
             grep -q libshim_ui.so "${2}" || "${PATCHELF_0_18}" --add-needed libshim_ui.so "${2}"

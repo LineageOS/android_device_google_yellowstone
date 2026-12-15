@@ -88,9 +88,6 @@ TARGET_RELEASETOOLS_EXTENSIONS := $(DEVICE_PATH)/releasetools
 BOARD_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy
 BOARD_PLAT_PRIVATE_SEPOLICY_DIR += $(DEVICE_PATH)/sepolicy/private
 
-# Shims
-TARGET_LD_SHIM_LIBS := /system/lib/libcutils.so|/system/lib/libcutils_shim.so:/system/vendor/bin/glgps_nvidiaTegra2android|libsensor.so
-
 # Wi-Fi
 BOARD_HOSTAPD_DRIVER             := NL80211
 BOARD_HOSTAPD_PRIVATE_LIB        := lib_driver_cmd_bcmdhd

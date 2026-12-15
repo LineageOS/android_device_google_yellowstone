@@ -80,3 +80,11 @@ LOCAL_SHARED_LIBRARIES := libcutils
 LOCAL_VENDOR_MODULE    := true
 LOCAL_LDFLAGS_arm      += -Wl,--version-script,$(LOCAL_PATH)/intrinsics_shim.arm.map
 include $(BUILD_SHARED_LIBRARY)
+
+# Stand-in for the stock libnvcpl
+include $(CLEAR_VARS)
+LOCAL_SRC_FILES := nvcpl.c
+LOCAL_MODULE := libnvcpl
+LOCAL_MODULE_TAGS := optional
+LOCAL_VENDOR_MODULE := true
+include $(BUILD_SHARED_LIBRARY)

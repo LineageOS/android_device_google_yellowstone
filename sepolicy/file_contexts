@@ -16,6 +16,7 @@
 /dev/block/platform/sdhci-tegra\.3/by-name/USP    u:object_r:recovery_block_device:s0
 
 # Persist
+/persist                        u:object_r:rootfs:s0
 /mnt/vendor/persist(/.*)?       u:object_r:persist_file:s0
 
 # Graphics and multimedia engines

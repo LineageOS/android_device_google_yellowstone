@@ -5,7 +5,7 @@
 
 # Raydium touch daemon
 type rm_ts, domain;
-type rm_ts_exec, exec_type, file_type;
+type rm_ts_exec, exec_type, file_type, system_file_type;
 init_daemon_domain(rm_ts)
 binder_use(rm_ts)
 binder_service(rm_ts)

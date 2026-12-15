@@ -85,7 +85,8 @@ service watchdogd /sbin/watchdogd 10 110
 service sensorhubd /system/bin/sensorhubd
     class main
     user root
-    group system
+    # camera: /dev/sh_misc, which the camera HAL also writes
+    group system camera
 
 # Tagno service
 service tango_service /system/bin/tango_service

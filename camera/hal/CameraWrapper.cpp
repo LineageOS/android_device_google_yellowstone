@@ -20,6 +20,13 @@
  *    the deprecated keys the HAL still reports;
  *  - capture results are translated to the 3.2 struct (partial results);
  *  - register_stream_buffers goes away; the stock HAL already ignores it.
+ *
+ * The rear camera's white flash hangs off the sensor hub, which the stock
+ * HAL never drove. The wrapper switches it as a torch: for set_torch_mode
+ * (module 2.4), for FLASH_MODE_TORCH, and in place of a flash, from the
+ * precapture trigger to the still capture's result. ON_ALWAYS_FLASH always
+ * fires; ON_AUTO_FLASH fires in low light, judged from the exposure the
+ * stock AE settles on without the torch, and reports FLASH_REQUIRED then.
  */
 
 #define LOG_TAG "CameraWrapper"
@@ -27,8 +34,10 @@
 #include <android/dlext.h>
 #include <dlfcn.h>
 #include <errno.h>
+#include <fcntl.h>
 #include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
 
 #include <array>
 #include <mutex>
@@ -74,10 +83,53 @@ struct kk_camera3_capture_result {
 
 namespace {
 
+/* The camera next to the white flash, and its sensor hub torch commands. */
+constexpr int kFlashCamera = 0;
+constexpr char kFlashCameraId[] = "0";
+constexpr char kSensorHubMisc[] = "/dev/sh_misc";
+constexpr uint8_t kHubMagic = 'T';
+constexpr uint8_t kHubTorchOn = 0x37;
+constexpr uint8_t kHubTorchOff = 0x38;
+constexpr uint8_t kHubWhiteFlash = 0x06;
+
+/* Low light, for ON_AUTO_FLASH: the stock AE runs out of exposure time. */
+constexpr int64_t kLowLightExposureNs = 30000000;
+constexpr int32_t kLowLightSensitivity = 800;
+
 std::mutex gLoadLock;
 camera_module_t* gKkModule;
 yellowstone::KkMetadata gMetadata;
 std::vector<camera_metadata_t*> gStaticInfo;
+const camera_module_callbacks_t* gCallbacks;
+
+// Torch state, under gTorchLock.
+std::mutex gTorchLock;
+bool gTorchOn;
+bool gFlashCameraOpen;
+
+/* Sends one torch command; the sensor hub driver appends the CRC. */
+int switchTorch(bool on) {
+    int fd = open(kSensorHubMisc, O_WRONLY | O_CLOEXEC);
+    if (fd < 0) {
+        ALOGE("%s: cannot open %s: %s", __func__, kSensorHubMisc, strerror(errno));
+        return -errno;
+    }
+    uint8_t msg[] = {kHubMagic, on ? kHubTorchOn : kHubTorchOff, kHubWhiteFlash, 0, 0};
+    ssize_t written = write(fd, msg, sizeof(msg));
+    int err = errno;
+    close(fd);
+    if (written != sizeof(msg)) {
+        ALOGE("%s: cannot send torch %s: %s", __func__, on ? "on" : "off", strerror(err));
+        return -EIO;
+    }
+    return 0;
+}
+
+void notifyTorchStatus(int status) {
+    if (gCallbacks && gCallbacks->torch_mode_status_change) {
+        gCallbacks->torch_mode_status_change(gCallbacks, kFlashCameraId, status);
+    }
+}
 
 int loadKkModule() {
     std::lock_guard<std::mutex> lock(gLoadLock);
@@ -154,6 +206,15 @@ struct WrappedDevice {
     const camera_metadata_t* staticInfo;
     // ANDROID_REQUEST_PARTIAL_RESULT_COUNT of the static metadata
     uint32_t partialResultCount;
+    // Flash camera only: the torch, which also stands in for the flash.
+    bool hasFlash;
+    std::mutex torchLock;
+    bool torchOn;            // as last sent to the sensor hub
+    uint8_t aeMode;          // from the last settings
+    uint8_t flashMode;       // from the last settings
+    bool preflash;           // a flash precapture is running
+    int64_t flashFrame;      // the still capture the flash fires for, or -1
+    bool lowLight;           // as last metered with the torch off
     // Converted request templates, which must live as long as the device.
     std::mutex templateLock;
     std::array<camera_metadata_t*, CAMERA3_TEMPLATE_COUNT> templates{};
@@ -161,6 +222,81 @@ struct WrappedDevice {
 
 WrappedDevice* fromDevice(const camera3_device_t* device) {
     return (WrappedDevice*)device;
+}
+
+/* Lights the torch as the device's state asks; call with torchLock held. */
+void updateTorch(WrappedDevice* w) {
+    bool on = w->flashMode == ANDROID_FLASH_MODE_TORCH || w->preflash || w->flashFrame >= 0;
+    if (on != w->torchOn && !switchTorch(on)) w->torchOn = on;
+}
+
+/*
+ * Meters for auto flash, and reports FLASH_REQUIRED when it would fire.
+ */
+void fixUp3aState(WrappedDevice* w, camera_metadata_t** metadata) {
+    camera_metadata_entry_t ae;
+    if (!w->hasFlash || find_camera_metadata_entry(*metadata, ANDROID_CONTROL_AE_STATE, &ae)) {
+        return;
+    }
+
+    std::lock_guard<std::mutex> lock(w->torchLock);
+    camera_metadata_ro_entry_t exposure, sensitivity;
+    if (!w->torchOn &&
+        !find_camera_metadata_ro_entry(*metadata, ANDROID_SENSOR_EXPOSURE_TIME, &exposure) &&
+        !find_camera_metadata_ro_entry(*metadata, ANDROID_SENSOR_SENSITIVITY, &sensitivity)) {
+        w->lowLight = exposure.data.i64[0] >= kLowLightExposureNs &&
+                      sensitivity.data.i32[0] >= kLowLightSensitivity;
+    }
+    if (w->aeMode == ANDROID_CONTROL_AE_MODE_ON_AUTO_FLASH && (w->lowLight || w->preflash) &&
+        ae.data.u8[0] == ANDROID_CONTROL_AE_STATE_CONVERGED) {
+        uint8_t required = ANDROID_CONTROL_AE_STATE_FLASH_REQUIRED;
+        update_camera_metadata_entry(*metadata, ae.index, &required, 1, nullptr);
+    }
+}
+
+/*
+ * Follows the flash controls of a request and returns the settings to pass
+ * on, with the flash AE modes, which the stock HAL does not know, made ON.
+ * Returns nullptr to pass the request's own settings.
+ */
+camera_metadata_t* trackFlash(WrappedDevice* w, const camera3_capture_request_t* request) {
+    const camera_metadata_t* settings = request->settings;
+    if (!w->hasFlash || !settings) return nullptr;  // none: the previous ones apply
+
+    std::lock_guard<std::mutex> lock(w->torchLock);
+    camera_metadata_ro_entry_t e;
+    if (!find_camera_metadata_ro_entry(settings, ANDROID_CONTROL_AE_MODE, &e)) {
+        w->aeMode = e.data.u8[0];
+    }
+    if (!find_camera_metadata_ro_entry(settings, ANDROID_FLASH_MODE, &e)) {
+        w->flashMode = e.data.u8[0];
+    }
+    bool flashAe = w->aeMode == ANDROID_CONTROL_AE_MODE_ON_AUTO_FLASH ||
+                   w->aeMode == ANDROID_CONTROL_AE_MODE_ON_ALWAYS_FLASH;
+    // Decided once, before the torch's own light changes the metering.
+    bool fire = w->aeMode == ANDROID_CONTROL_AE_MODE_ON_ALWAYS_FLASH || w->lowLight;
+    if (!flashAe) {
+        w->preflash = false;
+    } else if (!find_camera_metadata_ro_entry(settings, ANDROID_CONTROL_AE_PRECAPTURE_TRIGGER,
+                                              &e)) {
+        if (e.data.u8[0] == ANDROID_CONTROL_AE_PRECAPTURE_TRIGGER_START) w->preflash = fire;
+        if (e.data.u8[0] == ANDROID_CONTROL_AE_PRECAPTURE_TRIGGER_CANCEL) w->preflash = false;
+    }
+    if (flashAe && (fire || w->preflash) &&
+        !find_camera_metadata_ro_entry(settings, ANDROID_CONTROL_CAPTURE_INTENT, &e) &&
+        e.data.u8[0] == ANDROID_CONTROL_CAPTURE_INTENT_STILL_CAPTURE) {
+        w->flashFrame = request->frame_number;
+    }
+    updateTorch(w);
+
+    if (!flashAe) return nullptr;
+    camera_metadata_t* adjusted = clone_camera_metadata(settings);
+    camera_metadata_entry_t ae;
+    if (adjusted && !find_camera_metadata_entry(adjusted, ANDROID_CONTROL_AE_MODE, &ae)) {
+        uint8_t on = ANDROID_CONTROL_AE_MODE_ON;
+        update_camera_metadata_entry(adjusted, ae.index, &on, 1, nullptr);
+    }
+    return adjusted;
 }
 
 WrappedDevice* fromKkOps(const camera3_callback_ops_t* ops) {
@@ -176,6 +312,8 @@ void kkProcessCaptureResult(const camera3_callback_ops_t* ops,
     if (r->result && !metadata) {
         ALOGE("%s: cannot convert the metadata of frame %u", __func__, r->frame_number);
     }
+
+    if (metadata) fixUp3aState(w, &metadata);
 
     camera3_capture_result_t result = {};
     result.frame_number = r->frame_number;
@@ -200,6 +338,16 @@ void kkProcessCaptureResult(const camera3_callback_ops_t* ops,
 
     w->frameworkOps->process_capture_result(w->frameworkOps, &result);
     if (metadata) free_camera_metadata(metadata);
+
+    // The flash's still capture is done once its image is.
+    if (w->hasFlash && r->num_output_buffers) {
+        std::lock_guard<std::mutex> lock(w->torchLock);
+        if (w->flashFrame == r->frame_number) {
+            w->flashFrame = -1;
+            w->preflash = false;
+            updateTorch(w);
+        }
+    }
 }
 
 void kkNotify(const camera3_callback_ops_t* ops, const camera3_notify_msg_t* msg) {
@@ -275,9 +423,13 @@ int deviceProcessCaptureRequest(const camera3_device_t* device,
                                 camera3_capture_request_t* request) {
     WrappedDevice* w = fromDevice(device);
 
+    camera_metadata_t* adjusted = trackFlash(w, request);
+    const camera_metadata_t* pieSettings = adjusted ? adjusted : request->settings;
+
     // Settings are only valid during the call, so the stock HAL copies them.
     camera3_capture_request_t kkRequest = *request;
-    camera_metadata_t* settings = gMetadata.toKk(request->settings);
+    camera_metadata_t* settings = gMetadata.toKk(pieSettings);
+    if (adjusted) free_camera_metadata(adjusted);
     if (request->settings && !settings) return -ENOMEM;
     kkRequest.settings = settings;
 
@@ -312,6 +464,13 @@ camera3_device_ops_t gDeviceOps = {
 int deviceClose(hw_device_t* device) {
     WrappedDevice* w = fromDevice((camera3_device_t*)device);
     int ret = w->kk->common.close(&w->kk->common);
+    if (w->hasFlash) {
+        std::lock_guard<std::mutex> lock(gTorchLock);
+        std::lock_guard<std::mutex> torchLock(w->torchLock);
+        if (w->torchOn) switchTorch(false);
+        gFlashCameraOpen = false;
+        notifyTorchStatus(TORCH_MODE_STATUS_AVAILABLE_OFF);
+    }
     for (camera_metadata_t* t : w->templates) {
         if (t) free_camera_metadata(t);
     }
@@ -348,6 +507,21 @@ int moduleOpen(const hw_module_t* module, const char* id, hw_device_t** device) 
     WrappedDevice* w = new WrappedDevice();
     w->kk = (camera3_device_t*)kkDevice;
     w->partialResultCount = 1;
+    w->hasFlash = strtol(id, nullptr, 10) == kFlashCamera;
+    w->torchOn = false;
+    w->aeMode = ANDROID_CONTROL_AE_MODE_ON;
+    w->flashMode = ANDROID_FLASH_MODE_OFF;
+    w->preflash = false;
+    w->flashFrame = -1;
+    w->lowLight = false;
+    if (w->hasFlash) {
+        // The device owns the flash while it is open.
+        std::lock_guard<std::mutex> lock(gTorchLock);
+        if (gTorchOn) switchTorch(false);
+        gTorchOn = false;
+        gFlashCameraOpen = true;
+        notifyTorchStatus(TORCH_MODE_STATUS_NOT_AVAILABLE);
+    }
     {
         std::lock_guard<std::mutex> lock(gLoadLock);
         size_t index = strtoul(id, nullptr, 10);
@@ -390,7 +564,8 @@ int moduleGetCameraInfo(int id, struct camera_info* info) {
         if (!gStaticInfo[id]) {
             camera_metadata_t* converted = gMetadata.toPie(kkInfo.static_camera_characteristics);
             if (!converted) return -ENOMEM;
-            gStaticInfo[id] = yellowstone::buildStaticMetadata(converted, kkInfo.facing);
+            gStaticInfo[id] = yellowstone::buildStaticMetadata(converted, kkInfo.facing,
+                                                             id == kFlashCamera);
             free_camera_metadata(converted);
             if (!gStaticInfo[id]) return -ENOMEM;
         }
@@ -411,7 +586,20 @@ int moduleSetCallbacks(const camera_module_callbacks_t* callbacks) {
     if (loadKkModule()) return -ENODEV;
     // camera_module_callbacks grew torch_mode_status_change at its end, which
     // the stock HAL does not know about.
+    gCallbacks = callbacks;
     return gKkModule->set_callbacks(callbacks);
+}
+
+int moduleSetTorchMode(const char* id, bool enabled) {
+    if (strtol(id, nullptr, 10) != kFlashCamera) return -ENOSYS;
+
+    std::lock_guard<std::mutex> lock(gTorchLock);
+    if (gFlashCameraOpen) return -EBUSY;
+    int ret = switchTorch(enabled);
+    if (ret) return ret;
+    gTorchOn = enabled;
+    notifyTorchStatus(enabled ? TORCH_MODE_STATUS_AVAILABLE_ON : TORCH_MODE_STATUS_AVAILABLE_OFF);
+    return 0;
 }
 
 hw_module_methods_t gModuleMethods = {
@@ -425,7 +613,7 @@ camera_module_t HAL_MODULE_INFO_SYM __attribute__((visibility("default"))) = {
         .common =
                 {
                         .tag = HARDWARE_MODULE_TAG,
-                        .module_api_version = CAMERA_MODULE_API_VERSION_2_1,
+                        .module_api_version = CAMERA_MODULE_API_VERSION_2_4,
                         .hal_api_version = HARDWARE_HAL_API_VERSION,
                         .id = CAMERA_HARDWARE_MODULE_ID,
                         .name = "yellowstone camera HAL (stock HAL3.0 adapter)",
@@ -439,7 +627,7 @@ camera_module_t HAL_MODULE_INFO_SYM __attribute__((visibility("default"))) = {
         .set_callbacks = moduleSetCallbacks,
         .get_vendor_tag_ops = nullptr,
         .open_legacy = nullptr,
-        .set_torch_mode = nullptr,
+        .set_torch_mode = moduleSetTorchMode,
         .init = nullptr,
         .reserved = {},
 };

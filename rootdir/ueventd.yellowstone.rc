@@ -8,6 +8,8 @@
 /dev/tegra_mediaserver  0660    media   media
 /dev/cam_ts*    0660    media   camera
 /dev/sh_*       0660    system  system
+# The camera HAL switches the white flash through the sensor hub.
+/dev/sh_misc    0660    system  camera
 /dev/ov2710     0660    media   camera
 /dev/imx091     0660    media   camera
 /dev/ov7695     0660    media   camera

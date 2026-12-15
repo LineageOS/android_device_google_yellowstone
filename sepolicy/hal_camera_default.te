@@ -13,6 +13,8 @@ unix_socket_connect(hal_camera_default, phs, ussrd)
 # The KitKat stack reads the display mode and the sensor hub properties
 r_dir_file(hal_camera_default, sysfs_tegradc)
 get_prop(hal_camera_default, sensorhub_prop)
+# The white flash, switched through the sensor hub (only sh_misc is in its group)
+allow hal_camera_default sensorhub_device:chr_file w_file_perms;
 
 # libsensor, for the gyro that drives video stabilisation
 binder_use(hal_camera_default)

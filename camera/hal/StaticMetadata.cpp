@@ -159,8 +159,20 @@ void addConfigurations(std::vector<int32_t>* configs, std::vector<int64_t>* minD
 
 }  // namespace
 
-camera_metadata_t* buildStaticMetadata(const camera_metadata_t* stock, int facing) {
+camera_metadata_t* buildStaticMetadata(const camera_metadata_t* stock, int facing,
+                                       bool hasFlash) {
     Builder b(stock);
+
+    // The stock HAL knows no flash; the wrapper drives it as a torch only.
+    b.set(ANDROID_FLASH_INFO_AVAILABLE,
+          std::vector<uint8_t>{static_cast<uint8_t>(hasFlash ? ANDROID_FLASH_INFO_AVAILABLE_TRUE
+                                                             : ANDROID_FLASH_INFO_AVAILABLE_FALSE)});
+    if (hasFlash) {
+        auto aeModes = b.get<uint8_t>(ANDROID_CONTROL_AE_AVAILABLE_MODES);
+        aeModes.push_back(ANDROID_CONTROL_AE_MODE_ON_AUTO_FLASH);
+        aeModes.push_back(ANDROID_CONTROL_AE_MODE_ON_ALWAYS_FLASH);
+        b.set(ANDROID_CONTROL_AE_AVAILABLE_MODES, aeModes);
+    }
 
     /*
      * The stock HAL takes facing from nvcamera.conf for camera_info, but its

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+
+<!-- The rear camera has a flash but is fixed focus, so the AOSP
+     flash-autofocus feature file does not fit. -->
+<permissions>
+    <feature name="android.hardware.camera.flash" />
+</permissions>

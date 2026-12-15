@@ -27,6 +27,13 @@
  * precapture trigger to the still capture's result. ON_ALWAYS_FLASH always
  * fires; ON_AUTO_FLASH fires in low light, judged from the exposure the
  * stock AE settles on without the torch, and reports FLASH_REQUIRED then.
+ *
+ * The stock HAL lists the rear, fisheye and front cameras, in that order,
+ * whatever nvcamera.conf says. Apps that toggle between camera 0 and 1
+ * expect the front camera second, so the framework sees rear, front, fisheye.
+ *
+ * The stock HAL leaves out the AF state of its fixed focus cameras, which
+ * 3.2 requires in results; the wrapper reports them INACTIVE.
  */
 
 #define LOG_TAG "CameraWrapper"
@@ -35,6 +42,7 @@
 #include <dlfcn.h>
 #include <errno.h>
 #include <fcntl.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
@@ -82,6 +90,14 @@ struct kk_camera3_capture_result {
 };
 
 namespace {
+
+/* The stock HAL's camera for each framework camera id. */
+constexpr int kKkCameraIds[] = {0, 2, 1};
+
+int toKkId(int id) {
+    return id >= 0 && id < (int)(sizeof(kKkCameraIds) / sizeof(kKkCameraIds[0])) ? kKkCameraIds[id]
+                                                                                   : id;
+}
 
 /* The camera next to the white flash, and its sensor hub torch commands. */
 constexpr int kFlashCamera = 0;
@@ -231,27 +247,45 @@ void updateTorch(WrappedDevice* w) {
 }
 
 /*
- * Meters for auto flash, and reports FLASH_REQUIRED when it would fire.
+ * Adds the AF state the stock HAL leaves out to the results that report
+ * 3A state, meters for auto flash, and reports FLASH_REQUIRED when it would
+ * fire. *metadata may be replaced.
  */
 void fixUp3aState(WrappedDevice* w, camera_metadata_t** metadata) {
     camera_metadata_entry_t ae;
-    if (!w->hasFlash || find_camera_metadata_entry(*metadata, ANDROID_CONTROL_AE_STATE, &ae)) {
-        return;
+    if (find_camera_metadata_entry(*metadata, ANDROID_CONTROL_AE_STATE, &ae)) return;
+
+    if (w->hasFlash) {
+        std::lock_guard<std::mutex> lock(w->torchLock);
+        camera_metadata_ro_entry_t exposure, sensitivity;
+        if (!w->torchOn &&
+            !find_camera_metadata_ro_entry(*metadata, ANDROID_SENSOR_EXPOSURE_TIME, &exposure) &&
+            !find_camera_metadata_ro_entry(*metadata, ANDROID_SENSOR_SENSITIVITY, &sensitivity)) {
+            w->lowLight = exposure.data.i64[0] >= kLowLightExposureNs &&
+                          sensitivity.data.i32[0] >= kLowLightSensitivity;
+        }
+        if (w->aeMode == ANDROID_CONTROL_AE_MODE_ON_AUTO_FLASH &&
+            (w->lowLight || w->preflash) &&
+            ae.data.u8[0] == ANDROID_CONTROL_AE_STATE_CONVERGED) {
+            uint8_t required = ANDROID_CONTROL_AE_STATE_FLASH_REQUIRED;
+            update_camera_metadata_entry(*metadata, ae.index, &required, 1, nullptr);
+        }
     }
 
-    std::lock_guard<std::mutex> lock(w->torchLock);
-    camera_metadata_ro_entry_t exposure, sensitivity;
-    if (!w->torchOn &&
-        !find_camera_metadata_ro_entry(*metadata, ANDROID_SENSOR_EXPOSURE_TIME, &exposure) &&
-        !find_camera_metadata_ro_entry(*metadata, ANDROID_SENSOR_SENSITIVITY, &sensitivity)) {
-        w->lowLight = exposure.data.i64[0] >= kLowLightExposureNs &&
-                      sensitivity.data.i32[0] >= kLowLightSensitivity;
+    camera_metadata_ro_entry_t af;
+    if (!find_camera_metadata_ro_entry(*metadata, ANDROID_CONTROL_AF_STATE, &af)) return;
+    camera_metadata_t* grown = allocate_camera_metadata(
+            get_camera_metadata_entry_count(*metadata) + 1,
+            get_camera_metadata_data_count(*metadata));
+    if (!grown) return;
+    uint8_t inactive = ANDROID_CONTROL_AF_STATE_INACTIVE;
+    if (append_camera_metadata(grown, *metadata) ||
+        add_camera_metadata_entry(grown, ANDROID_CONTROL_AF_STATE, &inactive, 1)) {
+        free_camera_metadata(grown);
+        return;
     }
-    if (w->aeMode == ANDROID_CONTROL_AE_MODE_ON_AUTO_FLASH && (w->lowLight || w->preflash) &&
-        ae.data.u8[0] == ANDROID_CONTROL_AE_STATE_CONVERGED) {
-        uint8_t required = ANDROID_CONTROL_AE_STATE_FLASH_REQUIRED;
-        update_camera_metadata_entry(*metadata, ae.index, &required, 1, nullptr);
-    }
+    free_camera_metadata(*metadata);
+    *metadata = grown;
 }
 
 /*
@@ -491,8 +525,10 @@ int moduleOpen(const hw_module_t* module, const char* id, hw_device_t** device) 
     ret = moduleGetCameraInfo(strtol(id, nullptr, 10), &info);
     if (ret) return ret;
 
+    char kkId[12];
+    snprintf(kkId, sizeof(kkId), "%d", toKkId(strtol(id, nullptr, 10)));
     hw_device_t* kkDevice = nullptr;
-    ret = gKkModule->common.methods->open(&gKkModule->common, id, &kkDevice);
+    ret = gKkModule->common.methods->open(&gKkModule->common, kkId, &kkDevice);
     if (ret) {
         ALOGE("%s: opening camera %s failed: %d", __func__, id, ret);
         return ret;
@@ -556,7 +592,7 @@ int moduleGetCameraInfo(int id, struct camera_info* info) {
 
     // The stock HAL only fills in the 3.0-era fields.
     struct camera_info kkInfo = {};
-    int ret = gKkModule->get_camera_info(id, &kkInfo);
+    int ret = gKkModule->get_camera_info(toKkId(id), &kkInfo);
     if (ret) return ret;
 
     {

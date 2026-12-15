@@ -216,6 +216,13 @@ camera_metadata_t* buildStaticMetadata(const camera_metadata_t* stock, int facin
         b.erase(tag);
     }
 
+    // 3.2 counts regions per routine (AE, AWB, AF); 3.0 gave one count for all.
+    auto maxRegions = b.get<int32_t>(ANDROID_CONTROL_MAX_REGIONS);
+    if (maxRegions.size() == 1) {
+        b.set(ANDROID_CONTROL_MAX_REGIONS,
+              std::vector<int32_t>{maxRegions[0], maxRegions[0], maxRegions[0]});
+    }
+
     // The stock HAL sends a partial result (3A state) before the final one.
     auto quirk = b.get<uint8_t>(ANDROID_QUIRKS_USE_PARTIAL_RESULT);
     int32_t partialCount = !quirk.empty() && quirk[0] ? 2 : 1;

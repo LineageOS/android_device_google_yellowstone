@@ -10,7 +10,7 @@ on init
     export GCOV_PREFIX_STRIP 0
 
     # rild properties
-    setprop rild.libpath libril-icera.so
+    setprop rild.libpath libril-icera-shim.so
     stop ril-daemon
     chown radio system /dev/ttyGS0
     chown radio system /dev/ttyGS1

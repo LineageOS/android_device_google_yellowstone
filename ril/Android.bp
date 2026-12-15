@@ -1,0 +1,21 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// Loads the Icera RIL and adapts its answers to Pie's libril.
+cc_library_shared {
+    name: "libril-icera-shim",
+    proprietary: true,
+    srcs: ["RilShim.cpp"],
+    include_dirs: ["hardware/ril/include"],
+    shared_libs: [
+        "libdl",
+        "liblog",
+    ],
+    cflags: [
+        "-DRIL_SHLIB",
+        "-Wall",
+        "-Werror",
+    ],
+}

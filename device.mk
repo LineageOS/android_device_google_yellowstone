@@ -175,6 +175,7 @@ PRODUCT_PACKAGES += \
 # RIL
 PRODUCT_PACKAGES += \
     CarrierConfig \
+    libril-icera-shim \
     rild
 
 # Seccomp

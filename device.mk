@@ -218,6 +218,7 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     libs \
     libcutils_shim \
+    libshim_gps \
     libshim_ui \
     libw
 

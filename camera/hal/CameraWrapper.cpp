@@ -75,13 +75,17 @@ enum {
     ANDROID_NAMESPACE_TYPE_REGULAR = 0,
 };
 
-extern "C" struct android_namespace_t* android_create_namespace(
+/*
+ * The namespace API lives in libdl_android, which vendor modules cannot link
+ * against, so look it up at run time.
+ */
+typedef struct android_namespace_t* (*CreateNamespaceFn)(
         const char* name, const char* ld_library_path, const char* default_library_path,
         uint64_t type, const char* permitted_when_isolated_path,
         struct android_namespace_t* parent);
-extern "C" bool android_link_namespaces(struct android_namespace_t* from,
-                                        struct android_namespace_t* to,
-                                        const char* shared_libs_sonames);
+typedef bool (*LinkNamespacesFn)(struct android_namespace_t* from,
+                                 struct android_namespace_t* to,
+                                 const char* shared_libs_sonames);
 
 /* The KitKat (device 3.0) camera3_capture_result: no input buffer, no partials. */
 struct kk_camera3_capture_result {
@@ -153,14 +157,24 @@ int loadKkModule() {
     std::lock_guard<std::mutex> lock(gLoadLock);
     if (gKkModule) return 0;
 
-    android_namespace_t* ns = android_create_namespace(
+    void* libdl = dlopen("libdl_android.so", RTLD_NOW);
+    auto createNamespace = libdl ? (CreateNamespaceFn)dlsym(libdl, "android_create_namespace")
+                                 : nullptr;
+    auto linkNamespaces = libdl ? (LinkNamespacesFn)dlsym(libdl, "android_link_namespaces")
+                                : nullptr;
+    if (!createNamespace || !linkNamespaces) {
+        ALOGE("%s: cannot find the linker namespace API: %s", __func__, dlerror());
+        return -EINVAL;
+    }
+
+    android_namespace_t* ns = createNamespace(
             "camera-kk", CAMERA_KK_LIB_PATH, CAMERA_KK_LIB_PATH,
             ANDROID_NAMESPACE_TYPE_REGULAR, nullptr, nullptr);
     if (!ns) {
         ALOGE("%s: cannot create linker namespace: %s", __func__, dlerror());
         return -EINVAL;
     }
-    if (!android_link_namespaces(ns, nullptr, kSharedLibs)) {
+    if (!linkNamespaces(ns, nullptr, kSharedLibs)) {
         ALOGE("%s: cannot link linker namespace: %s", __func__, dlerror());
         return -EINVAL;
     }

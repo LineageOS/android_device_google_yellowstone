@@ -262,6 +262,9 @@ vendor/firmware/bcm43341/fw_bcmdhd_apsta.bin
 vendor/firmware/bcm43341/fw_bcmdhd_p2p.bin
 
 # Widevine - from nvidia/wx_un_do/shieldtablet:7.0/NRD90M/1928188_1065.2559:user/release-keys
-vendor/lib/mediadrm/libwvdrmengine.so|90f4c7fcb3197f4465c9e661a5c417aab00df39b
+vendor/lib/mediadrm/libwvdrmengine.so|90f4c7fcb3197f4465c9e661a5c417aab00df39b|5fcbc98b82867f083007ba1874e1448979ac7197
 vendor/lib/libWVStreamControlAPI_L1.so|6b28492ac55b9a3d86993343cf2c8b55240b3420|7cf9841769b463ec56129404ae27962eef9b0f7c
 vendor/lib/libwvm.so|589fd9df70309d71d5745498eb1a88f2670225cc
+
+# Widevine protobuf - from samsung klte G900FXXU1CSA1
+lib/libprotobuf-cpp-full.so:vendor/lib/libprotobuf-cpp-full-v23.so|b16f9545bd719238d2eb9badcbd4391013b7af5a|29a7377e1d2741d1074156ad54e2cd2c51744898

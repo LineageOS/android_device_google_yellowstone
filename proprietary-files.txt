@@ -73,7 +73,6 @@ vendor/lib/egl/libGLESv1_CM_tegra.so|e53154da28ff67586741966f92a1c0f27a6bf323
 vendor/lib/egl/libGLESv2_tegra.so|cc0959eca5cd245db4a2aa29de7eb88e4ad3bd3b
 vendor/lib/libnvRSCompiler.so|a7a00d0145e42fda9e5a7a2d76a7e6f0cd68b372
 vendor/lib/libnvRSDriver.so|4498ad7fdb65bd330f1463416fc15d3009833504|f84c4375cd2a4bb61548a88a67a757d09b06a760
-vendor/lib/libnvcpl.so|59f0ae0c036ada19a8b3a7cbb2203f6d76b319f5
 vendor/lib/libnvrm_graphics.so|a0256b70f25a6dde3926e200fcfdf59e4e744945
 vendor/lib/libnvvicsi_v3.so|069d3b2e2972c68796c86bc103c66642a08b6fc4
 

@@ -222,6 +222,7 @@ PRODUCT_PACKAGES += \
     libcutils_shim \
     libshim_gps \
     libshim_ui \
+    libnvcpl \
     libw
 
 # System Properties

@@ -4,3 +4,9 @@ service vendor.sensors-hal-1-0 /vendor/bin/hw/android.hardware.sensors@1.0-servi
     group system input wakelock
     capabilities BLOCK_SUSPEND
     rlimit rtprio 10 10
+    disabled
+
+# The stock HAL opens the /dev/sh_* nodes once, when it starts, and
+# sensorhubd only creates them once it has attached the hub.
+on property:service.sensorhubd.finished=1
+    start vendor.sensors-hal-1-0

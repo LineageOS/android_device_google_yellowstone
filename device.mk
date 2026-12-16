@@ -211,8 +211,8 @@ PRODUCT_COPY_FILES += \
 
 # Sensors
 PRODUCT_PACKAGES += \
-    android.hardware.sensors@1.0-impl \
-    sensors.yellowstone
+    android.hardware.sensors@1.0-impl.yellowstone \
+    android.hardware.sensors@1.0-service.yellowstone
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/sensors/_hals.conf:$(TARGET_COPY_OUT_VENDOR)/etc/sensors/_hals.conf

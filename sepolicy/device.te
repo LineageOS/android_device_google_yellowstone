@@ -11,3 +11,4 @@ type tsec_device, dev_type;
 type tegra_cpu_device, dev_type;
 type persist_block_device, dev_type;
 type rpmb_device, dev_type;
+type avp_device, dev_type;

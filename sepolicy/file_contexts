@@ -32,6 +32,10 @@
 /dev/nvhost-tsec                u:object_r:tsec_device:s0
 /dev/tegra_dc_[0-9]+            u:object_r:graphics_device:s0
 /dev/tegra_dc_ctrl              u:object_r:graphics_device:s0
+
+# AVP media firmware channel
+/dev/tegra_avpchannel           u:object_r:avp_device:s0
+
 # The gather filter is off for VIC (see the kernel's
 # TEGRA_GRHOST_LEGACY_CAMERA_GATHERS), so it is kept from apps.
 /dev/nvhost-vic                 u:object_r:nvhost_vic_device:s0

@@ -54,6 +54,9 @@ int (*ts_main_resume)();
 int (*ts_main_calc)();
 
 int main() {
+    /* Nothing reads stdout until it is flushed, and this never exits. */
+    setvbuf(stdout, NULL, _IONBF, 0);
+
     void* dl = dlopen("ts.default.so", RTLD_NOW | RTLD_GLOBAL);
     if (!dl) {
         printf("Failed to load library: %s\n", dlerror());

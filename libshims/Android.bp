@@ -1,0 +1,14 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// libw for recovery, where the Raydium touch library needs it
+cc_library_shared {
+    name: "libw_recovery",
+    stem: "libw",
+    recovery: true,
+    srcs: ["intrinsics_shim.s"],
+    version_script: "intrinsics_shim.arm.map",
+    compile_multilib: "32",
+}

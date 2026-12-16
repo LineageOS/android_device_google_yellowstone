@@ -54,6 +54,7 @@
 #include <hardware/camera3.h>
 #include <hardware/camera_common.h>
 #include <log/log.h>
+#include <sync/sync.h>
 #include <system/camera_metadata.h>
 
 #include "KkMetadata.h"
@@ -117,6 +118,9 @@ constexpr uint8_t kHubWhiteFlash = 0x06;
 /* Low light, for ON_AUTO_FLASH: the stock AE runs out of exposure time. */
 constexpr int64_t kLowLightExposureNs = 30000000;
 constexpr int32_t kLowLightSensitivity = 800;
+
+/* How long to wait for a buffer's acquire fence before giving it to the stock HAL. */
+constexpr int kAcquireFenceTimeoutMs = 1000;
 
 std::mutex gLoadLock;
 camera_module_t* gKkModule;
@@ -495,6 +499,16 @@ const camera_metadata_t* deviceConstructDefaultRequestSettings(const camera3_dev
     return w->templates[type];
 }
 
+void consumeAcquireFence(camera3_stream_buffer_t* buffer) {
+    if (buffer->acquire_fence < 0) return;
+    if (sync_wait(buffer->acquire_fence, kAcquireFenceTimeoutMs)) {
+        ALOGW("%s: waiting on acquire fence %d failed: %s", __func__, buffer->acquire_fence,
+              strerror(errno));
+    }
+    close(buffer->acquire_fence);
+    buffer->acquire_fence = -1;
+}
+
 int deviceProcessCaptureRequest(const camera3_device_t* device,
                                 camera3_capture_request_t* request) {
     WrappedDevice* w = fromDevice(device);
@@ -508,6 +522,22 @@ int deviceProcessCaptureRequest(const camera3_device_t* device,
     if (adjusted) free_camera_metadata(adjusted);
     if (request->settings && !settings) return -ENOMEM;
     kkRequest.settings = settings;
+
+    /*
+     * The HAL owns the acquire fences, but the stock HAL closes them more
+     * than once, which trips fdsan. Wait on and close them here, and hand
+     * the stock HAL buffers that are ready.
+     */
+    std::vector<camera3_stream_buffer_t> outputs(
+            request->output_buffers, request->output_buffers + request->num_output_buffers);
+    for (camera3_stream_buffer_t& b : outputs) consumeAcquireFence(&b);
+    kkRequest.output_buffers = outputs.data();
+    camera3_stream_buffer_t input;
+    if (request->input_buffer) {
+        input = *request->input_buffer;
+        consumeAcquireFence(&input);
+        kkRequest.input_buffer = &input;
+    }
 
     // The framework sends one request at a time, so only results race with this.
     uint32_t kkFrame;

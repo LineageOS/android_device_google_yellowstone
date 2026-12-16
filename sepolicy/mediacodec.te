@@ -1,0 +1,7 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# The stock OMX codecs talk to the AVP.
+allow mediacodec avp_device:chr_file rw_file_perms;

@@ -7,3 +7,9 @@ allow init mnt_vendor_file:dir mounton;
 allow init pstorefs:dir mounton;
 # /mnt/sdcard
 allow init tmpfs:lnk_file create;
+
+# The swcodec APEX gets our linker config bind-mounted over its own.
+allow init system_file:file mounton;
+
+# 3.10 asks for modules nobody ships.
+dontaudit init kernel:system module_request;

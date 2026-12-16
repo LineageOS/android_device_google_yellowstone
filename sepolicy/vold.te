@@ -1,0 +1,9 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# vold scans /mnt/vendor/persist.
+allow vold persist_file:dir r_dir_perms;
+
+dontaudit vold hal_bootctl_hwservice:hwservice_manager find;

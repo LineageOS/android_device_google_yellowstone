@@ -1,0 +1,7 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# fsck checks /mnt/vendor/persist before it is mounted.
+allow fsck persist_block_device:blk_file rw_file_perms;

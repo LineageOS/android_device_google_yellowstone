@@ -816,6 +816,13 @@ static void lazy_init_sensors_list() {
             int version = sub_hw_versions->at(*it);
             fix_sensor_flags(version, mutable_sensor_list[mutable_sensor_index]);
 
+            // The stock light sensor reports the reading times its resolution
+            // in thousandths, but declares the resolution unscaled, so the
+            // framework rounds every reading below 150 lux down to 0.
+            if (local_sensor->type == SENSOR_TYPE_LIGHT) {
+                mutable_sensor_list[mutable_sensor_index].resolution /= 1000;
+            }
+
             mutable_sensor_index++;
         }
         module_index++;

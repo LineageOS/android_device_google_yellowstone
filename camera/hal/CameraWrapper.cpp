@@ -477,10 +477,13 @@ void deviceDump(const camera3_device_t* device, int fd) {
     if (w->kk->ops->dump) w->kk->ops->dump(w->kk, fd);
 }
 
-int deviceFlush(const camera3_device_t* device) {
-    WrappedDevice* w = fromDevice(device);
-    if (!w->kk->ops->flush) return -ENODEV;
-    return w->kk->ops->flush(w->kk);
+/*
+ * flush() only became part of the HAL contract with device version 3.1,
+ * and the stock 3.0 HAL's own flush never returns. Let in-flight requests
+ * complete normally instead; the camera service waits for them to drain.
+ */
+int deviceFlush(const camera3_device_t*) {
+    return 0;
 }
 
 camera3_device_ops_t gDeviceOps = {

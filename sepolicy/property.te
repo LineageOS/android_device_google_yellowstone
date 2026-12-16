@@ -5,3 +5,5 @@
 
 type sensorhub_prop, property_type;
 type phs_prop, property_type;
+
+type tegra_prop, property_type;

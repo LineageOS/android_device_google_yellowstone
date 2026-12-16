@@ -8,10 +8,7 @@
 dontaudit system_server self:process execmem;
 
 allow system_server sensorhub_device:chr_file rw_file_perms;
-allow system_server gps_data_file:dir rw_dir_perms;
-allow system_server gps_data_file:fifo_file create_file_perms;
 get_prop(system_server, sensorhub_prop)
-unix_socket_connect(system_server, gps, glgps)
 allow system_server tegra_cpu_device:chr_file rw_file_perms;
 
 # The in-process sensors HAL reads its calibration from /persist, a link

@@ -1,0 +1,10 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# gps.brcm.so talks to glgps over its socket and the fifos in /data/system/gps.
+unix_socket_connect(hal_gnss_default, gps, glgps)
+allow hal_gnss_default gps_data_file:dir rw_dir_perms;
+allow hal_gnss_default gps_data_file:fifo_file create_file_perms;
+vndbinder_use(hal_gnss_default)

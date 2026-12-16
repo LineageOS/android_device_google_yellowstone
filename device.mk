@@ -233,6 +233,17 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.thermal@1.0-impl
 
+# Touch
+PRODUCT_COPY_FILES += \
+    vendor/google/yellowstone/proprietary/lib/hw/ts.default.so:$(TARGET_COPY_OUT_RECOVERY)/root/system/lib/hw/ts.default.so \
+    vendor/google/yellowstone/proprietary/lib/librm31080.so:$(TARGET_COPY_OUT_RECOVERY)/root/system/lib/librm31080.so \
+    $(foreach f,$(notdir $(wildcard vendor/google/yellowstone/proprietary/lib/para_*.so)), \
+        vendor/google/yellowstone/proprietary/lib/$(f):$(TARGET_COPY_OUT_RECOVERY)/root/system/lib/$(f))
+
+PRODUCT_PACKAGES += \
+    libw_recovery \
+    rm-wrapper
+
 # Unified scaling
 PRODUCT_PACKAGES += \
     init.ussrd.rc \

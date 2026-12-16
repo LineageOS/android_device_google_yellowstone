@@ -8,17 +8,18 @@ on init
     mkdir /mnt 0666 system system
     mkdir /mnt/factory 0666 system system
     # Touchscreen
-    mkdir /persist 0666 system system
+    mkdir /mnt/vendor 0755 root root
+    mkdir /mnt/vendor/persist 0755 system system
 
 on boot
    # Touchscreen
-   mount ext4 /dev/block/platform/sdhci-tegra.3/by-name/PES /persist ro
+   mount ext4 /dev/block/platform/sdhci-tegra.3/by-name/PES /mnt/vendor/persist ro
    start rm-wrapper
 
 # Touchscreen (Raydium)
-service rm-wrapper    /sbin/rm-wrapper
-    setenv TOUCH_CONF_DIR /persist/touchscreen
-    setenv TOUCH_DATA_DIR /persist/touchscreen
-    setenv LD_LIBRARY_PATH /sbin:/system/lib:/system/lib/hw
+service rm-wrapper    /system/bin/rm-wrapper
+    setenv TOUCH_CONF_DIR /mnt/vendor/persist/touchscreen
+    setenv TOUCH_DATA_DIR /mnt/vendor/persist/touchscreen
+    setenv LD_LIBRARY_PATH /system/lib/hw:/system/lib
     seclabel  u:r:recovery:s0
     disabled

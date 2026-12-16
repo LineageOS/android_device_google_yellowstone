@@ -1,0 +1,16 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# The stock HAL talks to the sensor hub.
+allow hal_sensors_default sensorhub_device:chr_file rw_file_perms;
+get_prop(hal_sensors_default, sensorhub_prop)
+
+# The light sensor HAL finds its IIO device by name and reads its
+# calibration from persist.
+allow hal_sensors_default sysfs:dir r_dir_perms;
+allow hal_sensors_default sysfs_iio:dir r_dir_perms;
+allow hal_sensors_default sysfs_iio:file rw_file_perms;
+allow hal_sensors_default mnt_vendor_file:dir search;
+r_dir_file(hal_sensors_default, persist_file)

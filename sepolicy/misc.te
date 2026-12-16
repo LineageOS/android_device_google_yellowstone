@@ -3,8 +3,6 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-allow system_server sensorhub_device:chr_file rw_file_perms;
-get_prop(system_server, sensorhub_prop)
 allow system_server tegra_cpu_device:chr_file rw_file_perms;
 
 allow hal_light_default sysfs_backlight:dir r_dir_perms;

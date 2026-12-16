@@ -60,7 +60,6 @@ vendor/lib/libnvsm.so:vendor/lib/camera-kk/libnvsm.so
 vendor/lib/libnvsm.so
 vendor/lib/libnvtvmr.so:vendor/lib/camera-kk/libnvtvmr.so
 vendor/lib/libnvvicsi_v3.so:vendor/lib/camera-kk/libnvvicsi_v3.so
-vendor/lib/libphs.so:vendor/lib/camera-kk/libphs.so
 vendor/lib/libpowerservice.so
 
 # GPS (Broadcom/MTK) - from nvidia/wx_un_do/shieldtablet:7.0/NRD90M/1928188_1065.2559:user/release-keys
@@ -147,7 +146,6 @@ vendor/lib/libnvomx.so|744330795245e4c366d382d747d408958156d28d
 vendor/lib/libnvomxadaptor.so|6b3743f03665ed4361620c915d2ed5999641ad10
 vendor/lib/libnvomxilclient.so|2815c32718594079f31cde4491588fd6cbb1b63d
 vendor/lib/libnvparser.so|2baa0971552ca7e69fc9379b47dd99610cbc3229
-vendor/lib/libphs.so|187dc9ddd3b4d5cbb069b6f9e58e0f8545b5b9df
 
 # NFC
 vendor/firmware/bcm43341/BCM43341NFCB0_002.001.009.0031.0059_Generic_I2C_NCD_Signed_configdata.ncd

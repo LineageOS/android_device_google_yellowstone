@@ -10,3 +10,10 @@ ro.sensor.                 u:object_r:sensorhub_prop:s0
 
 phs.                       u:object_r:phs_prop:s0
 sys.vrr.                   u:object_r:phs_prop:s0
+
+# Display state the composer publishes
+sys.tegra.                 u:object_r:tegra_prop:s0
+persist.sys.NV_            u:object_r:tegra_prop:s0
+sys.hwc.                   u:object_r:tegra_prop:s0
+sys.nrdp.                  u:object_r:tegra_prop:s0
+sys.display-               u:object_r:tegra_prop:s0

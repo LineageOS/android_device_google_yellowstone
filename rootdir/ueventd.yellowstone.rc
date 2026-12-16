@@ -100,27 +100,23 @@
 
 # Sensors
 /dev/iio:device*                                                                0660    system  system
-/sys/devices/platform/tegra12-i2c.0/i2c-0/0-0010/iio:device0 cci_cali_enable 0660    system  system
-/sys/devices/platform/tegra12-i2c.0/i2c-0/0-0010/iio:device0 cci_cali_init 0660    system  system
-/sys/devices/platform/tegra12-i2c.0/i2c-0/0-0010/iio:device0 cci_test_enable 0660    system  system
-/sys/devices/platform/tegra12-i2c.0/i2c-0/0-0010/iio:device0 in_illuminance_enable 0660    system  system
-/sys/devices/platform/tegra12-i2c.0/i2c-0/0-0010/iio:device0 in_illuminance_integration_time 0660    system  system
-/sys/devices/platform/tegra12-i2c.0/i2c-0/0-0010/iio:device0 in_illuminance_max_range 0660    system  system
-/sys/devices/platform/tegra12-i2c.0/i2c-0/0-0010/iio:device0 in_illuminance_power_consumed 0660    system  system
-/sys/devices/platform/tegra12-i2c.0/i2c-0/0-0010/iio:device0 in_illuminance_raw 0660    system  system
-/sys/devices/platform/tegra12-i2c.0/i2c-0/0-0010/iio:device0 in_illuminance_regulator_enable 0660    system  system
-/sys/devices/platform/tegra12-i2c.0/i2c-0/0-0010/iio:device0 in_illuminance_resolution 0660    system  system
+/sys/devices/platform/7000c000.i2c/i2c-0/0-0010/iio:device0 cci_cali_enable 0660    system  system
+/sys/devices/platform/7000c000.i2c/i2c-0/0-0010/iio:device0 cci_cali_init 0660    system  system
+/sys/devices/platform/7000c000.i2c/i2c-0/0-0010/iio:device0 cci_test_enable 0660    system  system
+/sys/devices/platform/7000c000.i2c/i2c-0/0-0010/iio:device0 in_illuminance_enable 0660    system  system
+/sys/devices/platform/7000c000.i2c/i2c-0/0-0010/iio:device0 in_illuminance_integration_time 0660    system  system
+/sys/devices/platform/7000c000.i2c/i2c-0/0-0010/iio:device0 in_illuminance_max_range 0660    system  system
+/sys/devices/platform/7000c000.i2c/i2c-0/0-0010/iio:device0 in_illuminance_power_consumed 0660    system  system
+/sys/devices/platform/7000c000.i2c/i2c-0/0-0010/iio:device0 in_illuminance_raw 0660    system  system
+/sys/devices/platform/7000c000.i2c/i2c-0/0-0010/iio:device0 in_illuminance_regulator_enable 0660    system  system
+/sys/devices/platform/7000c000.i2c/i2c-0/0-0010/iio:device0 in_illuminance_resolution 0660    system  system
 
-/sys/devices/platform/tegra12-i2c.1/i2c-1/1-0044/iio:device1 cci_cali_enable 0660    system  system
-/sys/devices/platform/tegra12-i2c.1/i2c-1/1-0044/iio:device1 cci_cali_init 0660    system  system
-/sys/devices/platform/tegra12-i2c.1/i2c-1/1-0044/iio:device1 cci_test_enable 0660    system  system
-/sys/devices/platform/tegra12-i2c.1/i2c-1/1-0044/iio:device1 in_illuminance_enable 0660    system  system
-/sys/devices/platform/tegra12-i2c.1/i2c-1/1-0044/iio:device1 in_illuminance_integration_time 0660    system  system
-/sys/devices/platform/tegra12-i2c.1/i2c-1/1-0044/iio:device1 in_illuminance_max_range 0660    system  system
-/sys/devices/platform/tegra12-i2c.1/i2c-1/1-0044/iio:device1 in_illuminance_power_consumed 0660    system  system
-/sys/devices/platform/tegra12-i2c.1/i2c-1/1-0044/iio:device1 in_illuminance_raw 0660    system  system
-/sys/devices/platform/tegra12-i2c.1/i2c-1/1-0044/iio:device1 in_illuminance_regulator_enable 0660    system  system
-/sys/devices/platform/tegra12-i2c.1/i2c-1/1-0044/iio:device1 in_illuminance_resolution 0660    system  system
+/sys/devices/platform/7000c400.i2c/i2c-1/1-0044/iio:device1 in_proximity_enable 0660    system  system
+/sys/devices/platform/7000c400.i2c/i2c-1/1-0044/iio:device1 in_proximity_integration_time 0660    system  system
+/sys/devices/platform/7000c400.i2c/i2c-1/1-0044/iio:device1 in_proximity_max_range 0660    system  system
+/sys/devices/platform/7000c400.i2c/i2c-1/1-0044/iio:device1 in_proximity_power_consumed 0660    system  system
+/sys/devices/platform/7000c400.i2c/i2c-1/1-0044/iio:device1 in_proximity_raw 0660    system  system
+/sys/devices/platform/7000c400.i2c/i2c-1/1-0044/iio:device1 in_proximity_regulator_enable 0660    system  system
 
 # pmqos
 /dev/constraint_cpu_freq 0660 system system

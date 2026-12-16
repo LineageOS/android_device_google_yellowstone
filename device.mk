@@ -224,6 +224,7 @@ PRODUCT_PACKAGES += \
     libshim_gps \
     libshim_ui \
     libnvcpl \
+    libphs \
     libw
 
 # System Properties

@@ -607,6 +607,18 @@ static void fix_sensor_flags(int version, sensor_t& sensor) {
                     sensor.handle, sensor.flags, new_flags);
             sensor.flags = new_flags;
         }
+        /*
+         * Pre-1.3 HALs leave the reporting mode at continuous, so set it
+         * for the on-change types the way the framework expects.
+         */
+        if (sensor.type == SENSOR_TYPE_LIGHT ||
+                sensor.type == SENSOR_TYPE_AMBIENT_TEMPERATURE ||
+                sensor.type == SENSOR_TYPE_TEMPERATURE ||
+                sensor.type == SENSOR_TYPE_RELATIVE_HUMIDITY ||
+                sensor.type == SENSOR_TYPE_STEP_COUNTER) {
+            sensor.flags = (sensor.flags & ~REPORTING_MODE_MASK) |
+                    SENSOR_FLAG_ON_CHANGE_MODE;
+        }
     }
     /*
      * Because batching and flushing don't work modify the

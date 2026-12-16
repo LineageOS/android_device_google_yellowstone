@@ -11,6 +11,7 @@ type sysfs_tegradc, sysfs_type, fs_type;
 type sysfs_gpio, fs_type, sysfs_type;
 type sysfs_backlight, fs_type, sysfs_type;
 type sysfs_gps, fs_type, sysfs_type;
+type sysfs_iio, fs_type, sysfs_type;
 
 type persist_file, file_type;
 # Paths hardcoded in the blobs, outside /data/vendor

@@ -1,0 +1,11 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+recovery_only(`
+  # rm-wrapper drives the touch panel with its calibration from persist.
+  allow recovery touch_device:chr_file rw_file_perms;
+  allow recovery mnt_vendor_file:dir r_dir_perms;
+  r_dir_file(recovery, persist_file)
+')

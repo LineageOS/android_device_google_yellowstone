@@ -1,0 +1,12 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# The KitKat vendor keeps the legacy property layout, and R grants these
+# reads only with compatible properties.
+get_prop({ coredomain appdomain shell }, exported_camera_prop)
+get_prop({ coredomain appdomain shell }, userspace_reboot_config_prop)
+get_prop({ coredomain shell }, userspace_reboot_exported_prop)
+get_prop({ coredomain shell }, userspace_reboot_log_prop)
+get_prop({ coredomain shell }, userspace_reboot_test_prop)

@@ -46,3 +46,14 @@ allow vendor_init persist_file:dir create_dir_perms;
 allow vendor_init persist_file:file { getattr setattr };
 allow vendor_init touch_data_file:dir create_dir_perms;
 allow vendor_init tmpfs:dir create_dir_perms;
+
+# fsck checks /mnt/vendor/persist before it is mounted; vold scans it.
+allow fsck persist_block_device:blk_file rw_file_perms;
+allow vold persist_file:dir r_dir_perms;
+dontaudit vold hal_bootctl_hwservice:hwservice_manager find;
+
+# The swcodec APEX gets our linker config bind-mounted over its own.
+allow init system_file:file mounton;
+
+# 3.10 asks for modules nobody ships.
+dontaudit { init adbd } kernel:system module_request;

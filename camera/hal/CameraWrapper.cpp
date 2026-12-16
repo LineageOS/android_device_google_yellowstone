@@ -67,7 +67,9 @@ static const char* const kSharedLibs =
         "libc.so:libm.so:libdl.so:liblog.so:libcutils.so:libutils.so:libbinder.so:"
         "libui.so:libgui.so:libhardware.so:libhardware_legacy.so:libsensor.so:libsync.so:"
         "libEGL.so:libGLESv2.so:libandroid.so:libjnigraphics.so:libpng.so:libz.so:"
-        "libstdc++.so:libc++.so:libw.so";
+        "libstdc++.so:libc++.so:libw.so:"
+        /* The asBinder() members libpowerservice_client.so still calls. */
+        "libshim_binder.so";
 
 enum {
     ANDROID_NAMESPACE_TYPE_REGULAR = 0,

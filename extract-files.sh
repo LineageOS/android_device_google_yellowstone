@@ -77,6 +77,9 @@ function blob_fixup() {
         vendor/lib/camera-kk/libnvgr.so|vendor/lib/camera-kk/libnvmm_camera_v3.so)
             grep -q libshim_camera.so "${2}" || "${PATCHELF_0_18}" --add-needed libshim_camera.so "${2}"
             ;;
+        vendor/lib/camera-kk/libpowerservice_client.so)
+            grep -q libshim_binder.so "${2}" || "${PATCHELF_0_18}" --add-needed libshim_binder.so "${2}"
+            ;;
         vendor/lib/libprotobuf-cpp-full-v23.so)
             "${PATCHELF_0_18}" --set-soname libprotobuf-cpp-full-v23.so "${2}"
             ;;

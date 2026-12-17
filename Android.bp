@@ -1,8 +1,7 @@
-subdirs = [
-    "camera/hal",
-    "camera/provider",
-    "light",
-    "libshims",
-    "rm-wrapper",
-    "sensors",
-]
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+soong_namespace {
+}

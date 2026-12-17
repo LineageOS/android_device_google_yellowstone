@@ -245,12 +245,6 @@ PRODUCT_PACKAGES += \
     libw_recovery \
     rm-wrapper
 
-# Unified scaling
-PRODUCT_PACKAGES += \
-    init.ussrd.rc \
-    ussr_setup \
-    ussrd.conf
-
 # USB
 PRODUCT_PACKAGES += \
     android.hardware.usb@1.0-service.basic

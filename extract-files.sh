@@ -81,6 +81,10 @@ function blob_fixup() {
         vendor/lib/libnvRSDriver.so)
             grep -q libshim_ui.so "${2}" || "${PATCHELF_0_18}" --add-needed libshim_ui.so "${2}"
             ;;
+        vendor/lib/hw/audio.primary.tegra.so)
+            # Skip the dump hook its device never sets, which dumpsys crashes on
+            sed -i 's/\x48\x10\x90\xe5\x09\x00\xa0\xe1\x31\xff\x2f\xe1/\x48\x10\x90\xe5\x09\x00\xa0\xe1\x00\xf0\x20\xe3/' "${2}"
+            ;;
         vendor/lib/camera-kk/libnvgr.so|vendor/lib/camera-kk/libnvmm_camera_v3.so)
             grep -q libshim_camera.so "${2}" || "${PATCHELF_0_18}" --add-needed libshim_camera.so "${2}"
             ;;

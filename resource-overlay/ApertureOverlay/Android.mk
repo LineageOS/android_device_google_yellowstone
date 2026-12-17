@@ -6,7 +6,7 @@
 LOCAL_PATH := $(call my-dir)
 
 include $(CLEAR_VARS)
-LOCAL_PACKAGE_NAME   := ApertureOverlayYellowstone
+LOCAL_PACKAGE_NAME   := ApertureOverlay
 LOCAL_RESOURCE_DIR   := $(LOCAL_PATH)/res
 LOCAL_CERTIFICATE    := platform
 LOCAL_SDK_VERSION    := current

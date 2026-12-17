@@ -81,9 +81,6 @@ function blob_fixup() {
         vendor/lib/libnvRSDriver.so)
             grep -q libshim_ui.so "${2}" || "${PATCHELF_0_18}" --add-needed libshim_ui.so "${2}"
             ;;
-        vendor/lib/hw/audio.primary.tegra.so)
-            grep -q libprocessgroup.so "${2}" || "${PATCHELF_0_18}" --add-needed libprocessgroup.so "${2}"
-            ;;
         vendor/lib/camera-kk/libnvgr.so|vendor/lib/camera-kk/libnvmm_camera_v3.so)
             grep -q libshim_camera.so "${2}" || "${PATCHELF_0_18}" --add-needed libshim_camera.so "${2}"
             ;;

@@ -1,11 +1,11 @@
 # All unpinned blobs are extracted from google/tango/yellowstone:4.4.2/KOT49H.161129/161129002:user/release-keys
 
-# Audio - from NVIDIA/foster_e_hdd/foster:9/PPR1.180610.011/4079208_2740.7538:user/release-keys
-vendor/lib/hw/audio.primary.tegra.so|b5f4cfcafe18d7eaed707e6aecb927c87bab43ed|6c0abb91466cc10d111dd1d729e3b23abb1e74fb
-vendor/lib/soundfx/libnvvisualizer.so|8109f71bfb5558759beafa41c24ed8bb09d7d30c
-vendor/lib/libim501.so|65c228a4344d62e5184f03ad015d52af7ecab5d3
-vendor/lib/libnvaudiofx.so|e451486f04e222ec6befaa48f818851df25b08de
-vendor/lib/libnvoice.so|d5bd167a6c58611ae3e03eb6464eaea3510fb0e4
+# Audio - from NVIDIA/foster_e_hdd/foster:11/RQ1A.210105.003/13961457_4387.0822:user/release-keys
+vendor/lib/hw/audio.primary.tegra.so|9d01ef60c09928148b74ef89e67b7f8a7f9c7198
+vendor/lib/soundfx/libnvvisualizer.so|ac8c053c97ec802e5866002ebcdf5340847242ea
+vendor/lib/libim501.so|a513b81bce360b6e035b217f62d381ec72ce4668
+vendor/lib/libnvaudiofx.so|edab0ce72a0272ed9eb0ec9a90c3a0f143398ab7
+vendor/lib/libnvoice.so|01bc32aa0eb5c8236d49ee508fa50f449b9c02fc
 
 # Bluetooth
 etc/firmware/BCM43341B0_002.001.014.0122.0135.hcd:vendor/firmware/bcm43341.hcd

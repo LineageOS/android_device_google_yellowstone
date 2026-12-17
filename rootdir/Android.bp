@@ -1,0 +1,60 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+prebuilt_etc {
+    name: "init.communications.rc",
+    src: "init.communications.rc",
+    sub_dir: "init/hw",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "init.icera.rc",
+    src: "init.icera.rc",
+    sub_dir: "init/hw",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "init.icera.common.rc",
+    src: "init.icera.common.rc",
+    sub_dir: "init/hw",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "init.icera.tablet.rc",
+    src: "init.icera.tablet.rc",
+    sub_dir: "init/hw",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "init.nv_dev_board.usb.rc",
+    src: "init.nv_dev_board.usb.rc",
+    sub_dir: "init/hw",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "init.t124.rc",
+    src: "init.t124.rc",
+    sub_dir: "init/hw",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "init.tlk.rc",
+    src: "init.tlk.rc",
+    sub_dir: "init/hw",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "init.yellowstone.rc",
+    src: "init.yellowstone.rc",
+    sub_dir: "init/hw",
+    vendor: true,
+}

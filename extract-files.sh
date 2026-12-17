@@ -91,6 +91,9 @@ function blob_fixup() {
         vendor/lib/camera-kk/libpowerservice_client.so)
             grep -q libshim_binder.so "${2}" || "${PATCHELF_0_18}" --add-needed libshim_binder.so "${2}"
             ;;
+        vendor/lib/libwvhidl.so)
+            "${PATCHELF_0_18}" --replace-needed libprotobuf-cpp-lite-3.9.1.so libprotobuf-cpp-lite.so "${2}"
+            ;;
     esac
 }
 

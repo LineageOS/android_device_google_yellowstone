@@ -6,10 +6,6 @@
 # Bluetooth
 ro.bt.bdaddr_path=/persist/bt_mac.txt
 
-# Camera
-persist.config.calibration_fac=/sdcard/config/calibration.xml
-persist.config.persist_cal_path=/persist
-
 # GPS
 ro.hardware.gps=brcm
 
@@ -43,6 +39,4 @@ ro.nv.usb.vid=18d1
 ro.lineage.build.vendor_security_patch=2014-09-30
 
 # Wi-Fi
-ap.interface=wlan0
-persist.wlan.ti.calibrated=0
 wifi.interface=wlan0

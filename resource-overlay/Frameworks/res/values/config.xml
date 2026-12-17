@@ -99,8 +99,6 @@
 
     <!--  Maximum number of supported users -->
     <integer name="config_multiuserMaximumUsers">8</integer>
-    <!-- Whether UI for multi user should be shown -->
-    <add-resource type="bool" name="config_enableMultiUserUI"/>
     <bool name="config_enableMultiUserUI">true</bool>
 
     <!-- Control the behavior when the user long presses the home button.

@@ -1,0 +1,8 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# SmartDimmer, under the display controller
+allow hal_lineage_livedisplay_sysfs sysfs_tegradc:dir search;
+allow hal_lineage_livedisplay_sysfs sysfs_tegradc:file rw_file_perms;

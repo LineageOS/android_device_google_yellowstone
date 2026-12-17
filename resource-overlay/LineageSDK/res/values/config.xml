@@ -47,9 +47,9 @@
          config to 7. -->
     <integer name="config_deviceHardwareWakeKeys">64</integer>
 
-    <!--Disable LiveDisplay -->
+    <!-- LiveDisplay: no color modes, only SmartDimmer as adaptive backlight -->
     <integer name="config_defaultLiveDisplayMode">0</integer>
-    <bool name="config_enableLiveDisplay">false</bool>
+    <bool name="config_enableLiveDisplay">true</bool>
 
     <!-- Indicate whether encryption causes significant performances loss.
          This MUST NOT be set to true on devices produced in 2016 or later -->

@@ -9,7 +9,6 @@ r_dir_file(hal_camera_default, sysfs_tegra_info)
 r_dir_file(hal_camera_default, sysfs_nvhost)
 allow hal_camera_default camera_data_file:dir create_dir_perms;
 allow hal_camera_default camera_data_file:file create_file_perms;
-unix_socket_connect(hal_camera_default, phs, ussrd)
 # The KitKat stack reads the display mode and the sensor hub properties
 r_dir_file(hal_camera_default, sysfs_tegradc)
 get_prop(hal_camera_default, sensorhub_prop)

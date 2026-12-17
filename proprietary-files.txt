@@ -231,20 +231,8 @@ vendor/lib/libtlk_secure_hdcp_up.so|f132f9692984c866c5955fd1db26e11e287a9246
 vendor/lib/libtsec_wrapper.so|bcbfc12395bd1ad2f0f7df64282ff6dbb2f4b200
 vendor/lib/libtsechdcp.so|aa89c2c6bc659aa1777d8273a9778342c0e04476
 
-# Unified Scaling Service - from nvidia/wx_un_do/shieldtablet:7.0/NRD90M/1928188_1065.2559:user/release-keys
-vendor/bin/ussrd|c301efca087bea200a680fe5eb3c2edae32abf31
+# Thread affinity, for the composer - from nvidia/wx_un_do/shieldtablet:7.0/NRD90M/1928188_1065.2559:user/release-keys
 vendor/lib/libaffinitydaemon.so|0fd25712bd43498b55fd56e0ee68356064cf6698
-vendor/lib/libgov_boot.so|1102f17f6da48bb779d325a21a21a9d58fe25d0e
-vendor/lib/libgov_camera.so|72e8fbccfb902a76272c73b1b3076eb275b7d273
-vendor/lib/libgov_force.so|2a72246841436b54514e5c7c574e6b3bb15c2787
-vendor/lib/libgov_generic.so|922b58fcc4a3b61c9e1a1b95b41a2d1f704cd361
-vendor/lib/libgov_gpucompute.so|cfa66c69ce3438512b7a75a325d4651509c1babf
-vendor/lib/libgov_graphics.so|1029b57e7390bd93b7d76285dfde9487e52edb05
-vendor/lib/libgov_il.so|c02a02d04a1e948abfc8ca4f990b47192a4259f7
-vendor/lib/libgov_spincircle.so|4831d5d3ca447bbe5a77b8ff9a4d73242b8f6e16
-vendor/lib/libgov_tbc.so|2cbc6f5073f2a684820b7ab077fababb95c2ac03
-vendor/lib/libgov_ui.so|d3a7193943b298bbbc3149bd8f039cd95dc4f6f5
-vendor/lib/libussrd.so|13d19fb41b254488670dfeae35b50a549f16fb3e
 
 # USB firmware - from nvidia/wx_un_do/shieldtablet:7.0/NRD90M/1928188_1065.2559:user/release-keys
 etc/firmware/tegra12x_xusb_firmware|dc4ba731b4f7b486b3a39837ad060091057d1306

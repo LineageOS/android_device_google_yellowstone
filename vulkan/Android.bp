@@ -1,0 +1,20 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// Wraps the stock Vulkan driver, which predates instance-less lookups.
+cc_library_shared {
+    name: "vulkan.tegra",
+    srcs: ["VulkanWrapper.cpp"],
+    header_libs: [
+        "hwvulkan_headers",
+        "vulkan_headers",
+    ],
+    shared_libs: [
+        "libdl",
+        "liblog",
+    ],
+    vendor: true,
+    compile_multilib: "32",
+}

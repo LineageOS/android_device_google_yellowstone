@@ -55,7 +55,7 @@ PATCHELF_0_18="${PATCHELF_0_18:-patchelf}"
 
 function blob_fixup() {
     case "${1}" in
-        lib/libmplmpu.so|lib/librm31080.so|lib/sensors.tegra.so|vendor/lib/camera-kk/camera.tegra.so|vendor/lib/camera-kk/libcuda.so|vendor/lib/camera-kk/libnvcamerahdr.so|vendor/lib/camera-kk/libnvcamerahdr_v3.so|vendor/lib/camera-kk/libnvddk_2d_v2.so|vendor/lib/camera-kk/libnvisp_v3.so|vendor/lib/camera-kk/libnvmm_camera_v3.so|vendor/lib/camera-kk/libnvmm_utils.so|vendor/lib/camera-kk/libnvodm_imager.so|vendor/lib/camera-kk/libnvos.so|vendor/lib/camera-kk/libopencv24_tegra.so|vendor/lib/egl/libEGL_tegra.so|vendor/lib/libWVStreamControlAPI_L1.so|vendor/lib/libcuda.so|vendor/lib/libglcore.so|vendor/lib/libnvcamerahdr.so|vendor/lib/libnvcamerahdr_v3.so|vendor/lib/libnvcameratools.so|vendor/lib/libnvglsi.so|vendor/lib/libnvisp_v3.so|vendor/lib/libnvmm_camera_v3.so|vendor/lib/libnvrmapi_tegra.so)
+        lib/libmplmpu.so|lib/librm31080.so|lib/sensors.tegra.so|vendor/lib/camera-kk/camera.tegra.so|vendor/lib/camera-kk/libcuda.so|vendor/lib/camera-kk/libnvcamerahdr.so|vendor/lib/camera-kk/libnvcamerahdr_v3.so|vendor/lib/camera-kk/libnvddk_2d_v2.so|vendor/lib/camera-kk/libnvisp_v3.so|vendor/lib/camera-kk/libnvmm_camera_v3.so|vendor/lib/camera-kk/libnvmm_utils.so|vendor/lib/camera-kk/libnvodm_imager.so|vendor/lib/camera-kk/libnvos.so|vendor/lib/camera-kk/libopencv24_tegra.so|vendor/lib/egl/libEGL_tegra.so|vendor/lib/libcuda.so|vendor/lib/libglcore.so|vendor/lib/libnvcamerahdr.so|vendor/lib/libnvcamerahdr_v3.so|vendor/lib/libnvcameratools.so|vendor/lib/libnvglsi.so|vendor/lib/libnvisp_v3.so|vendor/lib/libnvmm_camera_v3.so|vendor/lib/libnvrmapi_tegra.so)
             grep -q libw.so "${2}" || { sed -i -E 's/__aeabi_(ldivmod|uldivmod|d2lz|d2ulz|l2d|ul2d|f2lz|f2ulz|l2f|ul2f)\x00/s_aeabi_\1\x00/g' "${2}"; "${PATCHELF_0_18}" --add-needed libw.so "${2}"; }
             ;;&
         vendor/lib/libglcore.so)
@@ -90,12 +90,6 @@ function blob_fixup() {
             ;;
         vendor/lib/camera-kk/libpowerservice_client.so)
             grep -q libshim_binder.so "${2}" || "${PATCHELF_0_18}" --add-needed libshim_binder.so "${2}"
-            ;;
-        vendor/lib/libprotobuf-cpp-full-v23.so)
-            "${PATCHELF_0_18}" --set-soname libprotobuf-cpp-full-v23.so "${2}"
-            ;;
-        vendor/lib/mediadrm/libwvdrmengine.so)
-            "${PATCHELF_0_18}" --replace-needed libprotobuf-cpp-lite.so libprotobuf-cpp-full-v23.so "${2}"
             ;;
     esac
 }

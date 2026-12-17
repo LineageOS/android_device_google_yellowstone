@@ -4,7 +4,13 @@
 #
 
 # Overlays
-DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay
+PRODUCT_PACKAGES += \
+    BluetoothOverlay \
+    FrameworksOverlay \
+    LineageSDKOverlay \
+    TelephonyOverlay \
+    TetheringOverlay \
+    WifiOverlay
 
 # AAPT
 PRODUCT_AAPT_PREF_CONFIG := xhdpi
@@ -57,7 +63,7 @@ PRODUCT_PACKAGES += \
     libshim_camera \
     libshim_nvgr \
     libshim_nvos \
-    ApertureOverlayYellowstone \
+    ApertureOverlay \
     Camera2
 
 PRODUCT_COPY_FILES += \

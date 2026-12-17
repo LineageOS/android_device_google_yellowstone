@@ -246,10 +246,8 @@ vendor/firmware/bcm43341/fw_bcmdhd_a0.bin
 vendor/firmware/bcm43341/fw_bcmdhd_apsta.bin
 vendor/firmware/bcm43341/fw_bcmdhd_p2p.bin
 
-# Widevine - from nvidia/wx_un_do/shieldtablet:7.0/NRD90M/1928188_1065.2559:user/release-keys
-vendor/lib/mediadrm/libwvdrmengine.so|90f4c7fcb3197f4465c9e661a5c417aab00df39b|5fcbc98b82867f083007ba1874e1448979ac7197
-vendor/lib/libWVStreamControlAPI_L1.so|6b28492ac55b9a3d86993343cf2c8b55240b3420|7cf9841769b463ec56129404ae27962eef9b0f7c
-vendor/lib/libwvm.so|589fd9df70309d71d5745498eb1a88f2670225cc
-
-# Widevine protobuf - from samsung klte G900FXXU1CSA1
-lib/libprotobuf-cpp-full.so:vendor/lib/libprotobuf-cpp-full-v23.so|b16f9545bd719238d2eb9badcbd4391013b7af5a|29a7377e1d2741d1074156ad54e2cd2c51744898
+# Widevine - from NVIDIA/foster_e_hdd/foster:11/RQ1A.210105.003/13961457_4387.0822:user/release-keys
+vendor/bin/hw/android.hardware.drm@1.3-service.widevine|4f877f89f34fee9d30f0a9cc760cfb0961d82c80
+vendor/etc/init/android.hardware.drm@1.3-service.widevine.rc|ffc4533329717aec3aa45e663cdec35b691ec49e
+-vendor/etc/vintf/manifest/manifest_android.hardware.drm@1.3-service.widevine.xml|ebebcf8f367641480cf7d512fc06e6ab777527be
+vendor/lib/libwvhidl.so|48e90e64170ec5c92183bc27cd1c9ccbdf5abb90

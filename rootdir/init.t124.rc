@@ -221,7 +221,7 @@ on property:pes_mount_ok=1
 # Touchscreen (Raydium)
 service rm_ts_service /system/bin/rm_ts_server
     disabled
-    class late_start
+    class hal
     user system
     group system input
 

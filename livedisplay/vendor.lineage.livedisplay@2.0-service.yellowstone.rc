@@ -1,0 +1,13 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+on init
+    # SmartDimmer, before the service checks for it
+    chown system system /sys/devices/platform/host1x/tegradc.0/smartdimmer/enable
+
+service vendor.livedisplay-hal-2-0-yellowstone /vendor/bin/hw/vendor.lineage.livedisplay@2.0-service.yellowstone
+    class hal
+    user system
+    group system

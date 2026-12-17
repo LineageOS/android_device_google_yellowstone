@@ -75,6 +75,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.nv.usb.pid.mtp=4D01 \
     ro.nv.usb.pid.ptp.adb=4D06 \
     ro.nv.usb.pid.ptp=4D05 \
+    ro.nv.usb.pid.rndis.acm.adb=4D04 \
     ro.nv.usb.pid.rndis.adb=4D04 \
     ro.nv.usb.pid.rndis=4D03 \
     ro.nv.usb.vid=18d1

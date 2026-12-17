@@ -8,7 +8,6 @@ PRODUCT_PACKAGES += \
     BluetoothOverlay \
     FrameworksOverlay \
     LineageSDKOverlay \
-    TelephonyOverlay \
     TetheringOverlay \
     WifiOverlay
 

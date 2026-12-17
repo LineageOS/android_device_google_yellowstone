@@ -1,0 +1,48 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Bluetooth
+ro.bt.bdaddr_path=/persist/bt_mac.txt
+
+# Camera
+persist.config.calibration_fac=/sdcard/config/calibration.xml
+persist.config.persist_cal_path=/persist
+
+# GPS
+ro.hardware.gps=brcm
+
+# Graphics
+# Use glcomposer as the default compositor
+persist.tegra.compositor=glcomposer
+ro.opengles.version=196610
+
+# NVMM
+persist.tegra.nvmmlite=1
+
+# RIL
+persist.ril.forceairplanemode=0
+
+# Sensors
+persist.sensorhubd.update=1
+
+# USB
+ro.nv.usb.pid.midi.adb=4EE9
+ro.nv.usb.pid.midi=4EE8
+ro.nv.usb.pid.mtp.adb=4D02
+ro.nv.usb.pid.mtp=4D01
+ro.nv.usb.pid.ptp.adb=4D06
+ro.nv.usb.pid.ptp=4D05
+ro.nv.usb.pid.rndis.acm.adb=4D04
+ro.nv.usb.pid.rndis.adb=4D04
+ro.nv.usb.pid.rndis=4D03
+ro.nv.usb.vid=18d1
+
+# Vendor SPL
+ro.lineage.build.vendor_security_patch=2014-09-30
+
+# Wi-Fi
+ap.interface=wlan0
+persist.wlan.ti.calibrated=0
+wifi.interface=wlan0

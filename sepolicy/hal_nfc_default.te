@@ -1,0 +1,7 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+allow hal_nfc_default nfc_data_file:dir r_dir_perms;
+allow hal_nfc_default nfc_data_file:{ file lnk_file } r_file_perms;

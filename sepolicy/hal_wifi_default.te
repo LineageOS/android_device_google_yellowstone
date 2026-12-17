@@ -1,0 +1,10 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# The Wi-Fi HAL reads its MAC address from /persist, a link to
+# /mnt/vendor/persist.
+allow hal_wifi_default mnt_vendor_file:dir search;
+allow hal_wifi_default persist_file:dir search;
+allow hal_wifi_default persist_file:file r_file_perms;

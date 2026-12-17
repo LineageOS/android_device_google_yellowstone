@@ -1,0 +1,9 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+allow init mnt_vendor_file:dir mounton;
+allow init pstorefs:dir mounton;
+# /mnt/sdcard
+allow init tmpfs:lnk_file create;

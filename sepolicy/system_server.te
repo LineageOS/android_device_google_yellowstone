@@ -6,3 +6,17 @@
 # The NVIDIA GL driver tries execmem for its fast conversion paths and
 # falls back when denied; system_server may never have execmem.
 dontaudit system_server self:process execmem;
+
+allow system_server sensorhub_device:chr_file rw_file_perms;
+allow system_server gps_data_file:dir rw_dir_perms;
+allow system_server gps_data_file:fifo_file create_file_perms;
+get_prop(system_server, sensorhub_prop)
+unix_socket_connect(system_server, gps, glgps)
+allow system_server tegra_cpu_device:chr_file rw_file_perms;
+
+# The in-process sensors HAL reads its calibration from /persist, a link
+# to /mnt/vendor/persist.
+typeattribute system_server system_writes_mnt_vendor_violators;
+allow system_server mnt_vendor_file:dir search;
+allow system_server persist_file:dir search;
+allow system_server persist_file:file r_file_perms;

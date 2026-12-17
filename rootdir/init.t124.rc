@@ -75,7 +75,6 @@ on boot
     chown system system /sys/class/backlight/pwm-backlight/brightness
 
     # didim
-    chown system system /sys/class/graphics/fb0/device/smartdimmer/enable
     chown system system /sys/class/graphics/fb0/device/smartdimmer/aggressiveness
     chown system system /sys/class/graphics/fb0/device/smartdimmer/sd_window
     chown system system /sys/class/graphics/fb0/device/smartdimmer/sd_window_enable

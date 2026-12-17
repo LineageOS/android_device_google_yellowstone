@@ -57,9 +57,6 @@ BOARD_RAMDISK_USE_XZ := true
 # Legacy memfd
 TARGET_HAS_MEMFD_BACKPORT := true
 
-# Lineage Hardware
-BOARD_HARDWARE_CLASS := $(DEVICE_PATH)/lineagehw
-
 # Malloc
 # The GL driver grows large buffers with realloc(), which Scudo copies on
 # every call, stalling each app's first GL context for many seconds.

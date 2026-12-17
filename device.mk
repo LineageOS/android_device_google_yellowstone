@@ -5,7 +5,6 @@
 
 # Overlays
 PRODUCT_PACKAGES += \
-    BluetoothOverlay \
     FrameworksOverlay \
     LineageSDKOverlay \
     TetheringOverlay \

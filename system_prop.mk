@@ -69,6 +69,8 @@ PRODUCT_PROPERTY_OVERRIDES += \
 
 # USB
 PRODUCT_PROPERTY_OVERRIDES += \
+    ro.nv.usb.pid.midi.adb=4EE9 \
+    ro.nv.usb.pid.midi=4EE8 \
     ro.nv.usb.pid.mtp.adb=4D02 \
     ro.nv.usb.pid.mtp=4D01 \
     ro.nv.usb.pid.ptp.adb=4D06 \

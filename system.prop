@@ -1,0 +1,20 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Display
+ro.sf.override_null_lcd_density=1
+
+# DRM
+drm.service.enabled=true
+
+# Graphics
+debug.sf.disable_backpressure=0
+debug.sf.enable_gl_backpressure=1
+# Don't preload OpenGL in Zygote, the Tegra drivers do not like it
+ro.zygote.disable_gl_preload=true
+
+# Media
+debug.stagefright.ccodec=0
+persist.media.treble_omx=false

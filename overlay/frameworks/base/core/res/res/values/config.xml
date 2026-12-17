@@ -229,4 +229,11 @@
         <item>com.google.android.gms/com.google.android.gms.nearby.messages.service.NearbyMessagesService</item>
         <item>com.google.android.gms/com.google.android.gms.nearby.discovery.service.DiscoveryService</item>
     </string-array>
+
+    <!-- Hide the modem, which hangs off the HSIC bus. Its CDC ACM
+         interfaces would otherwise make the framework think a dock is
+         attached and hide the USB notification. -->
+    <string-array name="config_usbHostBlacklist" translatable="false">
+        <item>/dev/bus/usb/004</item>
+    </string-array>
 </resources>

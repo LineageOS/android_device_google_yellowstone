@@ -4,7 +4,6 @@
 #
 
 type hwcomposer_service, service_manager_type;
-type phs_service, service_manager_type;
 type touch_service, service_manager_type;
 
 type hwcomposer_vndservice, vndservice_manager_type;

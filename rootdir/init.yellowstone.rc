@@ -5,7 +5,6 @@
 #
 
 import /vendor/etc/init/hw/init.t124.rc
-import /vendor/etc/init/hw/init.ussrd.rc 
 
 on fs
     setprop ro.crypto.tmpfs_options size=128m,mode=0771,uid=1000,gid=1000

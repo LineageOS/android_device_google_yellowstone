@@ -1,0 +1,7 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Play services probes the adb state, which apps may not read.
+dontaudit gmscore_app { adbd_prop system_adbd_prop }:file r_file_perms;

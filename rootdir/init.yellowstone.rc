@@ -30,8 +30,6 @@ on boot
     setprop sys.usb.ffs.aio_compat 1
 
 on init
-    export LD_PRELOAD "libshim_zw.so"
-
     setprop phs.gpucompute.gpu_freq 30
     # Mount a tmpfs into /mnt/tmp for hosting nvram, phs shared memory
     mkdir /mnt/tmp 0770 system system

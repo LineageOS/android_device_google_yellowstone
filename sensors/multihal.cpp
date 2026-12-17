@@ -5,6 +5,7 @@
 
 #include "SensorEventQueue.h"
 #include "multihal.h"
+#include "proximity.h"
 
 #define LOG_NDEBUG 1
 #include <cutils/log.h>
@@ -703,6 +704,12 @@ static void lazy_init_modules() {
         if (lib_handle != nullptr) {
             dlclose(lib_handle);
         }
+    }
+
+    // The proximity sensor the stock HAL leaves out
+    hw_module_t* proximity_module = proximity_get_module();
+    if (proximity_module != nullptr) {
+        sub_hw_modules->push_back(proximity_module);
     }
     pthread_mutex_unlock(&init_modules_mutex);
 }

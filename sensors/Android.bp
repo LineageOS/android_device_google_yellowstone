@@ -3,6 +3,7 @@ cc_library_static {
     vendor: true,
     srcs: [
         "multihal.cpp",
+        "proximity.cpp",
         "SensorEventQueue.cpp",
     ],
     shared_libs: [

@@ -186,7 +186,6 @@ PRODUCT_PACKAGES += \
 
 # Ramdisk
 PRODUCT_PACKAGES += \
-    fstab.yellowstone \
     init.communications.rc \
     init.icera.rc \
     init.icera.common.rc \
@@ -194,11 +193,12 @@ PRODUCT_PACKAGES += \
     init.nv_dev_board.usb.rc \
     init.t124.rc \
     init.tlk.rc \
-    init.yellowstone.rc \
-    ueventd.yellowstone.rc
+    init.yellowstone.rc
 
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/rootdir/fstab.yellowstone:$(TARGET_COPY_OUT_RAMDISK)/fstab.yellowstone
+    $(LOCAL_PATH)/rootdir/fstab.yellowstone:$(TARGET_COPY_OUT_RAMDISK)/fstab.yellowstone \
+    $(LOCAL_PATH)/rootdir/fstab.yellowstone:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.yellowstone \
+    $(LOCAL_PATH)/rootdir/ueventd.yellowstone.rc:$(TARGET_COPY_OUT_VENDOR)/ueventd.rc
 
 # RenderScript
 PRODUCT_PACKAGES += \
@@ -231,6 +231,10 @@ PRODUCT_PACKAGES += \
     libnvcpl \
     libphs \
     libw
+
+# Soong namespaces
+PRODUCT_SOONG_NAMESPACES += \
+    $(LOCAL_PATH)
 
 # System Properties
 -include $(LOCAL_PATH)/system_prop.mk

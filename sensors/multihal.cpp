@@ -403,18 +403,24 @@ int sensors_poll_context_t::batch(int handle, int flags, int64_t period_ns, int6
                 return -EINVAL;
             }
 
-            // The HAL should silently clamp period_ns. Here it is assumed
-            // that maxDelay and minDelay are set properly
-            int sub_index = get_module_index(handle);
-            int maxDelay = global_sensors_list[sub_index].maxDelay;
-            int minDelay = global_sensors_list[sub_index].minDelay;
-            if (period_ns < minDelay) {
-                period_ns = minDelay;
-            } else if (period_ns > maxDelay) {
-                period_ns = maxDelay;
+            // The HAL should silently clamp period_ns. The delays are in
+            // microseconds, and HALs older than 1.3 leave maxDelay at 0.
+            for (int i = 0; i < global_sensors_count; i++) {
+                const struct sensor_t& sensor = global_sensors_list[i];
+                if (sensor.handle != handle) {
+                    continue;
+                }
+                int64_t minDelay = (int64_t) sensor.minDelay * 1000;
+                int64_t maxDelay = (int64_t) sensor.maxDelay * 1000;
+                if (period_ns < minDelay) {
+                    period_ns = minDelay;
+                } else if (maxDelay > 0 && period_ns > maxDelay) {
+                    period_ns = maxDelay;
+                }
+                break;
             }
 
-            retval = v1->setDelay((sensors_poll_device_t*)v1, handle, period_ns);
+            retval = v1->setDelay((sensors_poll_device_t*)v1, local_handle, period_ns);
 
             // Batch should only fail for internal errors
             if (retval < 0) {

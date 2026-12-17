@@ -4,13 +4,14 @@
 //
 
 // Wraps the stock hwcomposer.tegra to close the framebuffer target
-// acquire fence it leaks in set().
+// acquire fence it leaks in set() and release its context afterwards.
 cc_library_shared {
     name: "hwcomposer.yellowstone",
     relative_install_path: "hw",
     proprietary: true,
     srcs: ["HwcWrapper.cpp"],
     shared_libs: [
+        "libEGL",
         "libdl",
         "liblog",
     ],

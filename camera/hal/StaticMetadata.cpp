@@ -249,6 +249,11 @@ camera_metadata_t* buildStaticMetadata(const camera_metadata_t* stock, int facin
         // raw, processed (non-stalling), stalling
         b.set(ANDROID_REQUEST_MAX_NUM_OUTPUT_STREAMS, std::vector<int32_t>{0, 3, 1});
     }
+    // Added after 3.0; CameraX needs it to pick a timebase for video.
+    if (!b.has(ANDROID_SENSOR_INFO_TIMESTAMP_SOURCE)) {
+        b.set(ANDROID_SENSOR_INFO_TIMESTAMP_SOURCE,
+              std::vector<uint8_t>{ANDROID_SENSOR_INFO_TIMESTAMP_SOURCE_UNKNOWN});
+    }
     if (!b.has(ANDROID_SCALER_CROPPING_TYPE)) {
         b.set(ANDROID_SCALER_CROPPING_TYPE,
               std::vector<uint8_t>{ANDROID_SCALER_CROPPING_TYPE_CENTER_ONLY});

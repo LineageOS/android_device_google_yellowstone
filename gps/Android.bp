@@ -1,0 +1,22 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// Presents the stock Broadcom GPS HAL, with NMEA sentences that end at
+// their NUL.
+cc_library_shared {
+    name: "gps.yellowstone",
+    relative_install_path: "hw",
+    proprietary: true,
+    srcs: ["GpsWrapper.cpp"],
+    shared_libs: [
+        "libdl",
+        "liblog",
+    ],
+    header_libs: ["libhardware_headers"],
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+}

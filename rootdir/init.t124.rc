@@ -24,7 +24,7 @@ on post-fs-data
     mount ext4 /dev/block/platform/sdhci-tegra.3/by-name/FCT /mnt/factory ro
 
     # Create HDCP SRM folder and set its permissions
-    setprop hdcp.srm.path       "/etc/hdcpsrm"
+    setprop hdcp.srm.path       "/vendor/etc/hdcpsrm"
     setprop hdcp1x.srm.name     "hdcp1x.srm"
     setprop hdcp2x.srm.name     "hdcp2x.srm"
     setprop hdcp2xtest.srm.name "hdcp2xtest.srm"

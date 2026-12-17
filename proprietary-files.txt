@@ -115,10 +115,10 @@ vendor/firmware/nvavp_os_eff00000.bin|8359b23a1ca53376501ab1eb9a69b5b5cc4b035d
 vendor/firmware/nvavp_os_f7e00000.bin|28f67e247ffdda205f01e442db89b88dfa4cbee5
 vendor/firmware/nvavp_vid_ucode_alt.bin|7b8dfd662e1acd515f9e3ba98c3a9c1769550fb7
 
-# HDCP - from nvidia/wx_un_do/shieldtablet:7.0/NRD90M/1928188_1065.2559:user/release-keys
-etc/hdcpsrm/hdcp1x.srm|0400191806ba29268d43f43dd8266158da1e32a7
-etc/hdcpsrm/hdcp2x.srm|941eec23bda2d058926d75806ce5f69b01fedfaf
-etc/hdcpsrm/hdcp2xtest.srm|aa717d06be5bac1171dc34eeb7d2715f58b95701
+# HDCP - from NVIDIA/foster_e_hdd/foster:11/RQ1A.210105.003/13961457_4387.0822:user/release-keys
+vendor/etc/hdcpsrm/hdcp1x.srm|d8872174ff889f47e17908c44e0fac1b8061a8db
+vendor/etc/hdcpsrm/hdcp2x.srm|2057e5d24496d9bd90bd0876486f47ad781b9f83
+vendor/etc/hdcpsrm/hdcp2xtest.srm|aa717d06be5bac1171dc34eeb7d2715f58b95701
 
 # Keystore - from nvidia/wx_un_do/shieldtablet:7.0/NRD90M/1928188_1065.2559:user/release-keys
 #vendor/lib/hw/keystore.tegra.so

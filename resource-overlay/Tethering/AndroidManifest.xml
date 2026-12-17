@@ -4,7 +4,7 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.android.networkstack.tethering.overlay.yellowstone">
+          package="com.android.networkstack.tethering.overlay.yellowstone">
     <overlay android:targetPackage="com.android.networkstack.tethering"
              android:targetName="TetheringConfig"
              android:isStatic="true"

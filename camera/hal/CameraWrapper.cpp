@@ -213,6 +213,9 @@ int loadKkModule() {
 
 /* Device */
 
+/* Far more frames than are ever in flight: the stock HAL holds at most 7 buffers a stream. */
+constexpr uint32_t kFramesInFlight = 64;
+
 struct WrappedDevice {
     camera3_device_t device;  // must be first: the framework's handle
     camera3_device_t* kk;
@@ -234,7 +237,22 @@ struct WrappedDevice {
     // Converted request templates, which must live as long as the device.
     std::mutex templateLock;
     std::array<camera_metadata_t*, CAMERA3_TEMPLATE_COUNT> templates{};
+    /*
+     * The camera service numbers a request before it gets its buffers, and
+     * drops it if it cannot, so its frame numbers can skip. The stock HAL
+     * then waits for the skipped frames forever, so it gets consecutive
+     * numbers of its own, and results map back through these.
+     */
+    std::mutex frameLock;
+    uint32_t nextKkFrame = 0;
+    std::array<uint32_t, kFramesInFlight> frameworkFrames{};
 };
+
+/* Returns the framework's frame number for one of the stock HAL's. */
+uint32_t toFrameworkFrame(WrappedDevice* w, uint32_t kkFrame) {
+    std::lock_guard<std::mutex> lock(w->frameLock);
+    return w->frameworkFrames[kkFrame % kFramesInFlight];
+}
 
 WrappedDevice* fromDevice(const camera3_device_t* device) {
     return (WrappedDevice*)device;
@@ -344,13 +362,15 @@ void kkProcessCaptureResult(const camera3_callback_ops_t* ops,
 
     camera_metadata_t* metadata = gMetadata.toPie(r->result);
     if (r->result && !metadata) {
-        ALOGE("%s: cannot convert the metadata of frame %u", __func__, r->frame_number);
+        ALOGE("%s: cannot convert the metadata of frame %u", __func__,
+              toFrameworkFrame(w, r->frame_number));
     }
 
     if (metadata) fixUp3aState(w, &metadata);
 
+    uint32_t frame = toFrameworkFrame(w, r->frame_number);
     camera3_capture_result_t result = {};
-    result.frame_number = r->frame_number;
+    result.frame_number = frame;
     result.result = metadata;
     result.num_output_buffers = r->num_output_buffers;
     result.output_buffers = r->output_buffers;
@@ -376,7 +396,7 @@ void kkProcessCaptureResult(const camera3_callback_ops_t* ops,
     // The flash's still capture is done once its image is.
     if (w->hasFlash && r->num_output_buffers) {
         std::lock_guard<std::mutex> lock(w->torchLock);
-        if (w->flashFrame == r->frame_number) {
+        if (w->flashFrame == frame) {
             w->flashFrame = -1;
             w->preflash = false;
             updateTorch(w);
@@ -387,7 +407,13 @@ void kkProcessCaptureResult(const camera3_callback_ops_t* ops,
 void kkNotify(const camera3_callback_ops_t* ops, const camera3_notify_msg_t* msg) {
     // camera3_notify_msg has the same layout in 3.0 and 3.2.
     WrappedDevice* w = fromKkOps(ops);
-    w->frameworkOps->notify(w->frameworkOps, msg);
+    camera3_notify_msg_t m = *msg;
+    if (m.type == CAMERA3_MSG_SHUTTER) {
+        m.message.shutter.frame_number = toFrameworkFrame(w, m.message.shutter.frame_number);
+    } else if (m.type == CAMERA3_MSG_ERROR && m.message.error.error_code != CAMERA3_MSG_ERROR_DEVICE) {
+        m.message.error.frame_number = toFrameworkFrame(w, m.message.error.frame_number);
+    }
+    w->frameworkOps->notify(w->frameworkOps, &m);
 }
 
 int deviceInitialize(const camera3_device_t* device, const camera3_callback_ops_t* ops) {
@@ -467,8 +493,22 @@ int deviceProcessCaptureRequest(const camera3_device_t* device,
     if (request->settings && !settings) return -ENOMEM;
     kkRequest.settings = settings;
 
+    // The framework sends one request at a time, so only results race with this.
+    uint32_t kkFrame;
+    {
+        std::lock_guard<std::mutex> lock(w->frameLock);
+        kkFrame = w->nextKkFrame;
+        w->frameworkFrames[kkFrame % kFramesInFlight] = request->frame_number;
+    }
+    kkRequest.frame_number = kkFrame;
+
     int ret = w->kk->ops->process_capture_request(w->kk, &kkRequest);
     gMetadata.freeKk(settings);
+    // A request the stock HAL turns down does not use up its number.
+    if (!ret) {
+        std::lock_guard<std::mutex> lock(w->frameLock);
+        w->nextKkFrame++;
+    }
     return ret;
 }
 

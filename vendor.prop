@@ -7,7 +7,7 @@
 ro.bt.bdaddr_path=/persist/bt_mac.txt
 
 # GPS
-ro.hardware.gps=brcm
+ro.hardware.gps=yellowstone
 
 # Graphics
 # Use glcomposer as the default compositor

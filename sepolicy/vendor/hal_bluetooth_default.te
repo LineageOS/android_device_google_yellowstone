@@ -1,0 +1,9 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# The HAL reads the Bluetooth address from /persist, a link to /mnt/vendor/persist.
+allow hal_bluetooth_default mnt_vendor_file:dir search;
+allow hal_bluetooth_default persist_file:dir search;
+allow hal_bluetooth_default persist_file:file r_file_perms;

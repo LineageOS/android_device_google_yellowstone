@@ -25,14 +25,10 @@ PRODUCT_PACKAGES += \
     audio.a2dp.default \
     audio.r_submix.default \
     audio.usb.default \
-    libaudio-resampler \
-    libaudiospdif \
     libstagefrighthw \
     libtinyalsa \
     libtinycompress \
-    libxml2 \
-    tinycap \
-    tinyplay
+    libxml2
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/audio/audio_effects.conf:$(TARGET_COPY_OUT_VENDOR)/etc/audio_effects.conf \
@@ -270,7 +266,6 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.wifi@1.0-service.legacy \
     hostapd \
-    libwpa_client \
     wpa_supplicant \
     wpa_supplicant.conf
 

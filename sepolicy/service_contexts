@@ -5,4 +5,3 @@
 
 android.display.hwcomposer    u:object_r:hwcomposer_service:s0
 raydium.ts_service            u:object_r:touch_service:s0
-PHS                             u:object_r:phs_service:s0

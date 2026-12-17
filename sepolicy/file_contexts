@@ -91,12 +91,6 @@
 /system/bin/rm_ts_server        u:object_r:rm_ts_exec:s0
 /mnt/vendor/persist/touchscreen(/.*)?   u:object_r:touch_data_file:s0
 
-# Performance (PHS)
-/dev/socket/phsd                u:object_r:phs_socket:s0
-/data/misc/phs(/.*)?            u:object_r:phs_data_file:s0
-/(vendor|system/vendor)/bin/ussrd                        u:object_r:ussrd_exec:s0
-/(vendor|system/vendor)/bin/ussr_setup\.sh               u:object_r:ussr_setup_exec:s0
-
 # Trusted OS
 /dev/tlk_device                 u:object_r:tee_device:s0
 /data/tlk(/.*)?                 u:object_r:tlk_data_file:s0

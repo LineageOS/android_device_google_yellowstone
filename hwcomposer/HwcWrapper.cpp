@@ -11,6 +11,7 @@
 #include <string.h>
 #include <unistd.h>
 
+#include <EGL/egl.h>
 #include <hardware/hardware.h>
 #include <hardware/hwcomposer.h>
 #include <log/log.h>
@@ -21,6 +22,10 @@
  * HWC. SurfaceFlinger leaks one fence per GLES-composed frame until it
  * runs out of file descriptors. Wrap the stock module and close that
  * fence once set() returns.
+ *
+ * It also leaves its composition context current on whichever composer
+ * binder thread called set(), so the next set() on another thread fails
+ * to make it current and drops the frame. Release it after each set().
  */
 
 namespace {
@@ -44,6 +49,11 @@ int wrapPrepare(hwc_composer_device_1_t* dev, size_t numDisplays,
 int wrapSet(hwc_composer_device_1_t* dev, size_t numDisplays,
             hwc_display_contents_1_t** displays) {
     int ret = real(dev)->set(real(dev), numDisplays, displays);
+
+    EGLDisplay eglDisplay = eglGetCurrentDisplay();
+    if (eglDisplay != EGL_NO_DISPLAY) {
+        eglMakeCurrent(eglDisplay, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT);
+    }
 
     for (size_t i = 0; i < numDisplays; i++) {
         hwc_display_contents_1_t* contents = displays[i];

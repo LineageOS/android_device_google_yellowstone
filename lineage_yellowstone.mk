@@ -42,3 +42,18 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
 
 # Inherit Proprietary Vendor Blobs
 $(call inherit-product-if-exists, vendor/google/yellowstone/yellowstone-vendor.mk)
+
+# Require all requested packages to exist
+$(call enforce-product-packages-exist, \
+    android.hidl.memory@1.0-impl.vendor \
+    Browser2 \
+    Calendar \
+    Email \
+    Exchange2 \
+    fonts_customization.xml \
+    Launcher3QuickStep \
+    Music \
+    MusicFX \
+    product_manifest.xml \
+    QuickSearchBox \
+    vndk_apex_snapshot_package)

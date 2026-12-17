@@ -50,6 +50,7 @@ TARGET_ADDITIONAL_GRALLOC_10_USAGE_BITS := 0x00002000U
 # Kernel
 TARGET_KERNEL_SOURCE := kernel/google/yellowstone
 TARGET_KERNEL_CONFIG := yellowstone_defconfig
+BOARD_KERNEL_CMDLINE := androidboot.hardware=yellowstone
 BOARD_KERNEL_IMAGE_NAME := zImage
 BOARD_RAMDISK_USE_XZ := true
 

@@ -3,6 +3,102 @@
 // SPDX-License-Identifier: Apache-2.0
 //
 
+cc_library_shared {
+    name: "libcutils_shim",
+    srcs: ["socket_loopback_client.c"],
+    shared_libs: ["libcutils"],
+    compile_multilib: "32",
+}
+
+cc_library_shared {
+    name: "libs",
+    srcs: ["stdio_vsnprintf.cpp"],
+    include_dirs: ["bionic/libc/stdio"],
+    shared_libs: ["liblog"],
+}
+
+// Shims for the stock camera stack in /vendor/lib/camera-kk
+cc_library_shared {
+    name: "libshim_camera",
+    srcs: ["camera_shim.cpp"],
+    shared_libs: [
+        "libcamera_metadata",
+        "libdl",
+        "liblog",
+        "libsensor",
+        "libui",
+        "libutils",
+    ],
+    relative_install_path: "camera-kk",
+    vendor: true,
+    compile_multilib: "32",
+}
+
+cc_library_shared {
+    name: "libshim_nvgr",
+    srcs: ["nvgr_shim.cpp"],
+    shared_libs: [
+        "libcutils",
+        "liblog",
+    ],
+    relative_install_path: "camera-kk",
+    vendor: true,
+    compile_multilib: "32",
+}
+
+cc_library_shared {
+    name: "libshim_nvos",
+    srcs: ["nvos_shim.c"],
+    relative_install_path: "camera-kk",
+    vendor: true,
+    compile_multilib: "32",
+}
+
+cc_library_shared {
+    name: "libshim_binder",
+    srcs: ["libbinder_interface.cpp"],
+    shared_libs: [
+        "libbinder",
+        "libutils",
+    ],
+    vendor: true,
+}
+
+cc_library_shared {
+    name: "libshim_gps",
+    srcs: ["ssl_shim.cpp"],
+    shared_libs: ["libssl"],
+    vendor: true,
+    compile_multilib: "32",
+}
+
+cc_library_shared {
+    name: "libshim_ui",
+    srcs: ["ui_shim.cpp"],
+    shared_libs: ["libui"],
+    vendor: true,
+    compile_multilib: "32",
+}
+
+cc_library_shared {
+    name: "libw",
+    shared_libs: ["libcutils"],
+    vendor: true,
+    multilib: {
+        lib32: {
+            srcs: ["intrinsics_shim.s"],
+        },
+        lib64: {
+            srcs: ["intrinsics_shim.cpp"],
+        },
+    },
+    arch: {
+        arm: {
+            version_script: "intrinsics_shim.arm.map",
+        },
+    },
+}
+
 // libw for recovery, where the Raydium touch library needs it
 cc_library_shared {
     name: "libw_recovery",
@@ -11,4 +107,17 @@ cc_library_shared {
     srcs: ["intrinsics_shim.s"],
     version_script: "intrinsics_shim.arm.map",
     compile_multilib: "32",
+}
+
+// Stand-in for the stock libnvcpl
+cc_library_shared {
+    name: "libnvcpl",
+    srcs: ["nvcpl.c"],
+    vendor: true,
+}
+
+cc_library_shared {
+    name: "libphs",
+    srcs: ["phs.c"],
+    vendor: true,
 }

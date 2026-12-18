@@ -198,7 +198,7 @@
   </card>
  
   <card name="Tegra">
-        <pcm_config name="aux"
+        <pcm_config name="hdmi-playback"
                 device_id="3"
                 rate="48000"
                 channels="2"

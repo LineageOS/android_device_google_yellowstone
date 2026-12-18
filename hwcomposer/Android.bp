@@ -21,3 +21,48 @@ cc_library_shared {
         "-Werror",
     ],
 }
+
+// The composer service, with a copy of HWC2On1Adapter that prepares and
+// sets one display at a time, as SurfaceFlinger validates and presents.
+cc_binary {
+    name: "android.hardware.graphics.composer@2.1-service.yellowstone",
+    defaults: ["hidl_defaults"],
+    vendor: true,
+    relative_install_path: "hw",
+    srcs: [
+        "service.cpp",
+        "hwc2on1adapter/HWC2On1Adapter.cpp",
+        "hwc2on1adapter/MiniFence.cpp",
+    ],
+    local_include_dirs: ["hwc2on1adapter/include"],
+    init_rc: ["android.hardware.graphics.composer@2.1-service.yellowstone.rc"],
+    header_libs: [
+        // Only for HwcHal.h: our adapter's include dir comes first, and the
+        // platform libhwc2on1adapter is never linked.
+        "android.hardware.graphics.composer@2.1-passthrough",
+        "libhardware_headers",
+    ],
+    shared_libs: [
+        "android.hardware.graphics.composer@2.1",
+        "android.hardware.graphics.composer@2.1-resources",
+        "libbase",
+        "libbinder",
+        "libcutils",
+        "libfmq",
+        "libhardware",
+        "libhidlbase",
+        "liblog",
+        "libsync",
+        "libutils",
+    ],
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+    cppflags: [
+        "-Wextra",
+        "-Wunused",
+        "-Wunreachable-code",
+        "-Wno-sign-compare",
+    ],
+}

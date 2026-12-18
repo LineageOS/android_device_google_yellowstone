@@ -8,10 +8,3 @@
 dontaudit system_server self:process execmem;
 
 allow system_server tegra_cpu_device:chr_file rw_file_perms;
-
-# The in-process sensors HAL reads its calibration from /persist, a link
-# to /mnt/vendor/persist.
-typeattribute system_server system_writes_mnt_vendor_violators;
-allow system_server mnt_vendor_file:dir search;
-allow system_server persist_file:dir search;
-allow system_server persist_file:file r_file_perms;

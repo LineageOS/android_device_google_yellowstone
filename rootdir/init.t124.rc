@@ -29,7 +29,9 @@ on init
     chmod 0664 /dev/cpuset/camera-daemon/tasks
 
     # The kernel has no schedtune: background tasks go to a low share
-    # cpuctl group instead, as Android did before schedtune
+    # cpuctl group instead, as Android did before schedtune. Only system
+    # moves tasks between them, as with stune
+    chmod 0664 /dev/cpuctl/tasks
     mkdir /dev/cpuctl/background
     chown system system /dev/cpuctl/background
     chown system system /dev/cpuctl/background/tasks

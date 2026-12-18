@@ -8,5 +8,5 @@ recovery_only(`
   allow recovery touch_device:chr_file rw_file_perms;
   typeattribute recovery system_writes_mnt_vendor_violators;
   allow recovery mnt_vendor_file:dir r_dir_perms;
-  r_dir_file(recovery, persist_file)
+  r_dir_file(recovery, { persist_file touch_data_file })
 ')

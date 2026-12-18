@@ -17,4 +17,6 @@ dontaudit init kernel:system module_request;
 recovery_only(`
   # Files in the recovery ramdisk are labeled rootfs.
   domain_trans(init, rootfs, watchdogd)
+  # Touch calibration lives on persist.
+  allow init persist_file:dir mounton;
 ')

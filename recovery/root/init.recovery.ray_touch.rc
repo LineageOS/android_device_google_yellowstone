@@ -20,6 +20,5 @@ on boot
 service rm-wrapper    /system/bin/rm-wrapper
     setenv TOUCH_CONF_DIR /mnt/vendor/persist/touchscreen
     setenv TOUCH_DATA_DIR /mnt/vendor/persist/touchscreen
-    setenv LD_LIBRARY_PATH /system/lib/hw:/system/lib
     seclabel  u:r:recovery:s0
     disabled

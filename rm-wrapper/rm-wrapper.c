@@ -57,7 +57,11 @@ int main() {
     /* Nothing reads stdout until it is flushed, and this never exits. */
     setvbuf(stdout, NULL, _IONBF, 0);
 
-    void* dl = dlopen("ts.default.so", RTLD_NOW | RTLD_GLOBAL);
+    /*
+     * Init starts us with AT_SECURE set, so the linker ignores
+     * LD_LIBRARY_PATH: name the library's path instead.
+     */
+    void* dl = dlopen("/system/lib/hw/ts.default.so", RTLD_NOW | RTLD_GLOBAL);
     if (!dl) {
         printf("Failed to load library: %s\n", dlerror());
         return 1;

@@ -13,3 +13,8 @@ allow init system_file:file mounton;
 
 # 3.10 asks for modules nobody ships.
 dontaudit init kernel:system module_request;
+
+recovery_only(`
+  # Files in the recovery ramdisk are labeled rootfs.
+  domain_trans(init, rootfs, watchdogd)
+')

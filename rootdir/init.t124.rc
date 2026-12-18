@@ -231,9 +231,6 @@ on property:ro.boot.touch_vendor_id=0
 on property:ro.boot.modem=none
     setprop ro.tether.denied "true"
 
-on property:dev.bootcomplete=1
-    start mactool
-
 on fs
    # Mount console ramooops
    mount pstore pstore /sys/fs/pstore

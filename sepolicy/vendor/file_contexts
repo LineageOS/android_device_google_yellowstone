@@ -33,6 +33,7 @@
 /dev/nvhost-tsec                u:object_r:tsec_device:s0
 /dev/tegra_dc_[0-9]+            u:object_r:graphics_device:s0
 /dev/tegra_dc_ctrl              u:object_r:graphics_device:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.graphics\.composer@2\.1-service\.yellowstone    u:object_r:hal_graphics_composer_default_exec:s0
 
 # AVP media firmware channel
 /dev/tegra_avpchannel           u:object_r:avp_device:s0

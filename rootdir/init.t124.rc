@@ -28,6 +28,16 @@ on init
     chown system system /dev/cpuset/camera-daemon/tasks
     chmod 0664 /dev/cpuset/camera-daemon/tasks
 
+    # The kernel has no schedtune: background tasks go to a low share
+    # cpuctl group instead, as Android did before schedtune
+    mkdir /dev/cpuctl/background
+    chown system system /dev/cpuctl/background
+    chown system system /dev/cpuctl/background/tasks
+    chmod 0664 /dev/cpuctl/background/tasks
+    write /dev/cpuctl/background/cpu.shares 52
+    write /dev/cpuctl/background/cpu.rt_period_us 1000000
+    write /dev/cpuctl/background/cpu.rt_runtime_us 700000
+
 on post-fs-data
     # Mount factory partition
     mount ext4 /dev/block/platform/sdhci-tegra.3/by-name/FCT /mnt/factory ro

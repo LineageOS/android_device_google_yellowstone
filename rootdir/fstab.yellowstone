@@ -13,5 +13,6 @@
 /dev/block/platform/sdhci-tegra.3/by-name/SOS           /recovery           emmc      defaults                                               defaults
 /devices/platform/sdhci-tegra.2/mmc_host*               auto                vfat      defaults                                               voldmanaged=sdcard1:auto,encryptable=userdata
 /devices/tegra-ehci.0/usb*                              auto                vfat      defaults                                               voldmanaged=usb:auto
+/devices/platform/tegra-xhci/usb*                       auto                vfat      defaults                                               voldmanaged=usb:auto
 /dev/block/platform/sdhci-tegra.2/by-num/p1             /sdcard             vfat      defaults                                               recoveryonly
 /dev/block/zram0                                        none                swap      defaults                                               zramsize=536870912,notrim,max_comp_streams=4

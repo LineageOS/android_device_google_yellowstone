@@ -87,7 +87,10 @@ Return<Status> Light::setLight(Type type, const LightState& state) {
     auto it = lights.find(type);
 
     if (it == lights.end()) {
-        return Status::LIGHT_NOT_SUPPORTED;
+        // The framework turns the button and keyboard lights off on every
+        // screen change whether or not they exist; turning off a light the
+        // tablet doesn't have trivially succeeds.
+        return getBrightness(state) == 0 ? Status::SUCCESS : Status::LIGHT_NOT_SUPPORTED;
     }
 
     /*

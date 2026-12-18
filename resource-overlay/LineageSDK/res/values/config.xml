@@ -5,6 +5,9 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <resources>
+    <!-- Button backlight control -->
+    <dimen name="config_buttonBrightnessSettingDefaultFloat">0.0</dimen>
+
     <!-- Default values for LiveDisplay -->
     <integer name="config_defaultLiveDisplayMode">0</integer>
 
